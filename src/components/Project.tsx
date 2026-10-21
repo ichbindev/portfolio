@@ -1,6 +1,7 @@
 import type { WorkItem } from '../types';
 
-const linkStyle = { paddingRight: '0 0.25rem' };
+/** Spaces the source-code icon from the project name that follows it. */
+const linkStyle = { paddingRight: '0.25rem' };
 
 type ProjectProps = Pick<WorkItem, 'link' | 'image' | 'name'> & {
   code?: string;

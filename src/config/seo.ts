@@ -23,6 +23,18 @@ const escapeAttr = (value: string) =>
     .replace(/>/g, '&gt;')
     .replace(/"/g, '&quot;');
 
+/** [attribute, attribute value, content] for one <meta> tag. */
+type Meta = [string, string, string];
+
+interface MetaOptions {
+  /**
+   * `false` for the catch-all 404 page, which a static host serves for every
+   * unmatched path: it must not claim a canonical URL (that would make /404
+   * the canonical version of every mistyped URL) and must not be indexed.
+   */
+  indexable?: boolean;
+}
+
 /**
  * Builds the <head> metadata for a route as an HTML string.
  *
@@ -34,7 +46,10 @@ const escapeAttr = (value: string) =>
  * entered by direct URL (the site has no internal links), so the build is the
  * right place to own this.
  */
-export function renderMetaTags(pathname: string): string {
+export function renderMetaTags(
+  pathname: string,
+  { indexable = true }: MetaOptions = {}
+): string {
   const route = ROUTE_SEO[pathname] ?? {};
 
   const title = route.title || siteConfig.title;
@@ -42,10 +57,12 @@ export function renderMetaTags(pathname: string): string {
   const image = `${siteConfig.siteUrl}${route.image || siteConfig.image}`;
   const url = `${siteConfig.siteUrl}${pathname}`;
 
-  const metas: [string, string, string][] = [
+  const metas: Meta[] = [
     ['name', 'description', description],
     ['name', 'image', image],
-    ['property', 'og:url', url],
+    ...(indexable
+      ? ([['property', 'og:url', url]] as Meta[])
+      : ([['name', 'robots', 'noindex']] as Meta[])),
     ['property', 'og:type', route.article ? 'article' : 'website'],
     ['property', 'og:title', title],
     ['property', 'og:description', description],
@@ -59,7 +76,7 @@ export function renderMetaTags(pathname: string): string {
 
   return [
     `<title>${escapeAttr(title)}</title>`,
-    `<link rel="canonical" href="${escapeAttr(url)}"/>`,
+    ...(indexable ? [`<link rel="canonical" href="${escapeAttr(url)}"/>`] : []),
     ...metas.map(
       ([attr, key, value]) =>
         `<meta ${attr}="${key}" content="${escapeAttr(value)}"/>`

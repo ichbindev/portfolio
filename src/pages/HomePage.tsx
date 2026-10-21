@@ -28,17 +28,24 @@ const HomePage = ({ article: initialArticle = '' }: HomePageProps) => {
    * The staged open/close transitions used to leak: the class component fired
    * nested setTimeouts that nothing ever cleared. Track them so unmount can.
    */
-  const timers = useRef<ReturnType<typeof setTimeout>[]>([]);
+  const timers = useRef<Set<ReturnType<typeof setTimeout>>>(new Set());
 
   const schedule = useCallback((fn: () => void, delay: number) => {
-    timers.current.push(setTimeout(fn, delay));
+    // Each timer drops itself once it has run, so repeated open/close cycles
+    // (or Escape presses, which fire the close path even with no article open)
+    // cannot grow the set without bound.
+    const id = setTimeout(() => {
+      timers.current.delete(id);
+      fn();
+    }, delay);
+    timers.current.add(id);
   }, []);
 
   useEffect(() => {
     const timersOnMount = timers.current;
     return () => {
       timersOnMount.forEach(clearTimeout);
-      timersOnMount.length = 0;
+      timersOnMount.clear();
     };
   }, []);
 

@@ -28,6 +28,13 @@ describe('renderMetaTags', () => {
     expect(renderMetaTags('/').match(/<title>/g)).toHaveLength(1);
   });
 
+  it('omits the canonical url and noindexes the catch-all 404 page', () => {
+    const html = renderMetaTags('/404-not-found', { indexable: false });
+    expect(html).not.toContain('rel="canonical"');
+    expect(html).not.toContain('og:url');
+    expect(html).toContain('<meta name="robots" content="noindex"/>');
+  });
+
   it('escapes quotes in metadata values', () => {
     expect(renderMetaTags('/contact')).not.toMatch(/content="[^"]*"[^/>]/);
   });

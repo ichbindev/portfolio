@@ -8,7 +8,13 @@
  * <meta> to the front of the rendered string on its own, so splitting them off
  * into <head> is all that is actually needed.
  */
-import { mkdirSync, readFileSync, writeFileSync, rmSync } from 'node:fs';
+import {
+  existsSync,
+  mkdirSync,
+  readFileSync,
+  writeFileSync,
+  rmSync,
+} from 'node:fs';
 import { dirname, resolve } from 'node:path';
 
 const ROOT = resolve(import.meta.dirname, '..');
@@ -27,14 +33,57 @@ const { render, renderMetaTags } = await import(
   resolve(SERVER_DIR, 'entry-server.js')
 );
 
-for (const route of ROUTES) {
-  const html = template
-    // Drop the template's dev-only defaults before injecting route metadata.
-    .replace('<title>Chris Mlinac - Portfolio</title>', '')
-    .replace('<meta name="description" content="My Portfolio" />', '')
-    .replace('</head>', `${renderMetaTags(route)}</head>`)
-    .replace('<div id="root"></div>', `<div id="root">${render(route)}</div>`);
+/**
+ * `String.replace` silently no-ops when the marker is missing, which would
+ * ship a page with two <title> tags (or no app markup) and a green build.
+ * Fail the build instead.
+ */
+const replaceOnce = (html, marker, replacement) => {
+  if (!html.includes(marker)) {
+    throw new Error(`prerender: marker not found in index.html: ${marker}`);
+  }
+  return html.replace(marker, replacement);
+};
 
+/** Applies a route's SSR markup and <head> metadata to the built template. */
+const renderPage = (route, options = {}) => {
+  let html = template;
+  // Drop the template's dev-only defaults before injecting route metadata.
+  html = replaceOnce(html, '<title>Chris Mlinac - Portfolio</title>', '');
+  html = replaceOnce(
+    html,
+    '<meta name="description" content="My Portfolio" />',
+    ''
+  );
+  html = replaceOnce(
+    html,
+    '</head>',
+    `${renderMetaTags(route, options)}</head>`
+  );
+  return replaceOnce(
+    html,
+    '<div id="root"></div>',
+    `<div id="root">${render(route)}</div>`
+  );
+};
+
+/**
+ * og:image is an absolute URL that has to resolve on the deployed host, so a
+ * stale path (this repo shipped one for years) costs nothing at build time and
+ * just yields a blank social card. Check the file is actually in dist/.
+ */
+const assertMetaImageExists = (html) => {
+  const url = html.match(/property="og:image" content="([^"]+)"/)?.[1];
+  if (!url?.startsWith(HOSTNAME)) {
+    throw new Error(`prerender: unexpected og:image url: ${url}`);
+  }
+  const path = url.slice(HOSTNAME.length);
+  if (!existsSync(resolve(DIST, path.replace(/^\//, '')))) {
+    throw new Error(`prerender: og:image ${url} has no file at dist${path}`);
+  }
+};
+
+for (const route of ROUTES) {
   // Flat files (dist/info.html), not dist/info/index.html: static hosts
   // (Netlify, Vercel, Cloudflare Pages, GitHub Pages) all serve /info from
   // info.html, and unlike the directory form it also resolves under
@@ -44,6 +93,8 @@ for (const route of ROUTES) {
       ? resolve(DIST, 'index.html')
       : resolve(DIST, `${route.slice(1)}.html`);
 
+  const html = renderPage(route);
+  if (route === '/') assertMetaImageExists(html);
 
   mkdirSync(dirname(outFile), { recursive: true });
   writeFileSync(outFile, html);
@@ -51,17 +102,11 @@ for (const route of ROUTES) {
 }
 
 // Static hosts serve 404.html for unmatched paths; render the catch-all route
-// through a path that cannot match any real route.
+// through a path that cannot match any real route. It gets no canonical url —
+// it stands in for every mistyped path, not for /404-not-found.
 writeFileSync(
   resolve(DIST, '404.html'),
-  template
-    .replace('<title>Chris Mlinac - Portfolio</title>', '')
-    .replace('<meta name="description" content="My Portfolio" />', '')
-    .replace('</head>', `${renderMetaTags('/404')}</head>`)
-    .replace(
-      '<div id="root"></div>',
-      `<div id="root">${render('/404-not-found')}</div>`
-    )
+  renderPage('/404-not-found', { indexable: false })
 );
 console.log('prerendered 404.html');
 
