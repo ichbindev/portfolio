@@ -1,0 +1,17 @@
+# Netlify's site settings still pointed at the Gatsby toolchain (gatsby build ->
+# public/). Pinning the build here keeps the deploy in sync with package.json
+# instead of the dashboard.
+[build]
+  command = "pnpm build"
+  publish = "dist"
+
+[build.environment]
+  # Matches .nvmrc and the upper end of the CI matrix.
+  NODE_VERSION = "24"
+
+# The build prerenders one HTML file per route, so unknown paths should fall
+# through to dist/404.html rather than being rewritten to the SPA shell.
+[[headers]]
+  for = "/assets/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
