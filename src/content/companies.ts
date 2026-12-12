@@ -35,7 +35,7 @@ const companies: WorkItem[] = [
       'Node',
       'GraphQL',
       'Python',
-      'Typescript',
+      'TypeScript',
       'Postgres',
     ],
     id: 1,

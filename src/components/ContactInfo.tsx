@@ -15,12 +15,12 @@ const ContactInfo = () => (
       </a>
     </div>
     <div>
-      Github:{' '}
+      GitHub:{' '}
       <a href="https://github.com/ichbindev" target="_blank" rel="noreferrer">
         ichbindev
       </a>
     </div>
-    <div>Discord: @CasAttack#7645</div>
+    <div>Discord: casattack</div>
   </div>
 );
 

@@ -5,7 +5,7 @@ const PogoPage = () => (
     <h2 style={{ letterSpacing: 0 }}>PoGo Friends</h2>
     <div>Reach out if you'd like to coordinate a time to hit Best Friends.</div>
     <div>Feel free to open gifts for Ultra Friend whenever.</div>
-    <div>Discord: @CasAttack#7645</div>
+    <div>Discord: casattack</div>
     <div>Phone: +1 (512) 436-0321</div>
   </Layout>
 );

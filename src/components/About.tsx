@@ -55,7 +55,7 @@ const About = ({ article, articleTimeout, close }: ArticleProps) => {
         Trove Recommerce. I worked on custom warehouse management software geared towards resale, perfect for reselling used clothing goods with unique descriptions, 
         extending their life and keeping them out of the landfill. I worked the full stack there as 
         well, focusing on the software used by warehouse staff to pick and ship merchandise, as well 
-        admin tools that handled shipping and transferring items between warehouses. Unfortunately, 
+        as admin tools that handled shipping and transferring items between warehouses. Unfortunately, 
         Trove was forced to cut staff and did so on a last-in, first-out basis and I was their 
         newest developer.
       </p>
