@@ -6,7 +6,8 @@ export const siteConfig = {
   title: 'Chris Mlinac - Portfolio',
   titleTemplate: '%s',
   author: 'Christopher Mlinac',
-  description: 'Portfolio of Chris Mlinac, a senior software engineer based in Munich, Germany.',
+  description:
+    'Portfolio of Chris Mlinac, a senior software engineer based in Munich, Germany.',
   /** No trailing slash. */
   siteUrl: 'https://www.mlin.ac',
   image: '/img/avatar/avatar.jpg',

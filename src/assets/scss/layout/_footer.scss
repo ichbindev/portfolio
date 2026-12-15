@@ -9,7 +9,10 @@
 /* Footer */
 
 #footer {
-  transition: transform #{duration(article)} ease-in-out, filter #{duration(article)} ease-in-out, opacity #{duration(article)} ease-in-out;
+  transition:
+    transform #{duration(article)} ease-in-out,
+    filter #{duration(article)} ease-in-out,
+    opacity #{duration(article)} ease-in-out;
   width: 100%;
   max-width: 100%;
   margin-top: 2rem;

@@ -23,11 +23,7 @@ const Project = ({ link, image, name, code, onHover }: ProjectProps) => (
     onFocus={onHover}
   >
     <a href={link} target="_blank" rel="noreferrer">
-      <img
-        src={image}
-        alt={name}
-        style={{ width: '220px', height: '110px' }}
-      />
+      <img src={image} alt={name} style={{ width: '220px', height: '110px' }} />
     </a>
     <h4>
       {code ? (
