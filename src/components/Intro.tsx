@@ -1,4 +1,4 @@
-import headshot from '../images/headshot.jpg';
+import headshot from '../images/headshot.webp';
 import type { ArticleProps } from '../types';
 
 const Intro = ({ article, articleTimeout, close }: ArticleProps) => {
