@@ -35,5 +35,4 @@ describe('routing', () => {
       screen.getByRole('heading', { name: 'NOT FOUND' })
     ).toBeInTheDocument();
   });
-
 });

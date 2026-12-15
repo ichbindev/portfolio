@@ -17,13 +17,13 @@ pnpm dev
 
 The dev server runs at [`localhost:5173`](http://localhost:5173).
 
-| Command | What it does |
-| --- | --- |
-| `pnpm dev` | Vite dev server |
-| `pnpm build` | Client build, SSR build, then prerender to `dist/` |
-| `pnpm preview` | Serve the built `dist/` locally |
-| `pnpm test` | Vitest suite |
-| `pnpm lint` / `pnpm typecheck` | ESLint / `tsc --noEmit` |
+| Command                        | What it does                                       |
+| ------------------------------ | -------------------------------------------------- |
+| `pnpm dev`                     | Vite dev server                                    |
+| `pnpm build`                   | Client build, SSR build, then prerender to `dist/` |
+| `pnpm preview`                 | Serve the built `dist/` locally                    |
+| `pnpm test`                    | Vitest suite                                       |
+| `pnpm lint` / `pnpm typecheck` | ESLint / `tsc --noEmit`                            |
 
 ## How the build works
 
@@ -38,7 +38,7 @@ Pages are emitted as flat files (`dist/info.html`, not `dist/info/index.html`) s
 `/info` resolves both on static hosts and under `pnpm preview`.
 
 `<head>` metadata is generated at build time by `src/config/seo.ts`, not by a React
-component. React's `renderToString` hoists `<title>`/`<meta>` into the *container*
+component. React's `renderToString` hoists `<title>`/`<meta>` into the _container_
 markup and expects them there when hydrating, while a client render hoists them into
 `<head>` — so rendering metadata through React and relocating it for crawlers causes a
 hydration mismatch. Every route here is entered by direct URL, so the build owns it.
