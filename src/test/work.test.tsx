@@ -19,14 +19,14 @@ describe('Work', () => {
 
     expect(screen.getByText(/Previous Companies/)).toBeInTheDocument();
     expect(
-      screen.getByAltText(`link to ${companies[0].name}`)
+      screen.getByAltText(companies[0].name)
     ).toBeInTheDocument();
 
     await user.click(screen.getByRole('button', { name: 'See Projects', hidden: true }));
 
     expect(screen.getByText(/Work - Projects/)).toBeInTheDocument();
     expect(
-      screen.getByAltText(`link to ${projects[0].name}`)
+      screen.getByAltText(projects[0].name)
     ).toBeInTheDocument();
   });
 
@@ -39,7 +39,7 @@ describe('Work', () => {
       screen.getByText('Hover over a company or project for more information.')
     ).toBeInTheDocument();
 
-    await user.hover(screen.getByAltText(`link to ${first.name}`));
+    await user.hover(screen.getByAltText(first.name));
 
     expect(screen.getByText(first.description)).toBeInTheDocument();
     expect(
@@ -51,12 +51,32 @@ describe('Work', () => {
     const user = userEvent.setup();
     renderWork();
 
-    await user.hover(screen.getByAltText(`link to ${companies[0].name}`));
+    await user.hover(screen.getByAltText(companies[0].name));
     await user.click(screen.getByRole('button', { name: 'See Projects', hidden: true }));
 
     expect(
       screen.getByText('Hover over a company or project for more information.')
     ).toBeInTheDocument();
     expect(screen.queryByText(/Technologies Used:/)).not.toBeInTheDocument();
+  });
+  it('names each project link by the project itself', () => {
+    renderWork();
+
+    // The <a> wraps only the image, so the alt text is the link's accessible
+    // name. It used to read "link to X", announced as "link, link to X".
+    const link = screen.getByRole('link', {
+      name: companies[0].name,
+      hidden: true,
+    });
+    expect(link).toHaveAttribute('href', companies[0].link);
+  });
+
+  it('marks the description as a live region', () => {
+    const { container } = renderWork();
+    const description = container.querySelector('p[aria-live="polite"]');
+
+    expect(description).toHaveTextContent(
+      'Hover over a company or project for more information.'
+    );
   });
 });
