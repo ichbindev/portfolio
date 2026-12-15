@@ -1,0 +1,5 @@
+// Single entry point for the theme's tokens, functions and mixins, so partials
+// can `@use '../abstracts' as *;` instead of chaining several @use rules.
+@forward 'variables';
+@forward 'functions';
+@forward 'mixins';

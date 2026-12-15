@@ -7,25 +7,6 @@ export default defineConfig({
   // fallback (index.html) for every path and hides prerender/hydration bugs.
   appType: 'mpa',
   plugins: [react()],
-  css: {
-    preprocessorOptions: {
-      scss: {
-        // The vendored HTML5 UP / skel stylesheets under src/assets/scss/libs
-        // still use `@import` and `100% / $columns` slash division. Both are
-        // deprecated in Dart Sass and removed in 3.0. Rewriting ~1000 lines of
-        // vendored code is out of scope; silence the noise until then.
-        silenceDeprecations: [
-          'import',
-          'slash-div',
-          'global-builtin',
-          'color-functions',
-          'if-function',
-          'elseif',
-          'new-global',
-        ],
-      },
-    },
-  },
   server: {
     proxy: {
       '/lambda': {
