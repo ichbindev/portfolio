@@ -36,7 +36,10 @@ const Work = ({ article, articleTimeout, close }: ArticleProps) => {
       <h2 className="major">
         Work - {showingCompanies ? 'Previous Companies' : 'Projects'}
       </h2>
-      <span className="image main">
+      {/* A div, not a span: it wraps the flex grid below, and a <span>
+          cannot legally contain block content. `.image` is display:inline-block,
+          so this renders identically. */}
+      <div className="image main">
         <div
           style={{
             display: 'flex',
@@ -55,13 +58,13 @@ const Work = ({ article, articleTimeout, close }: ArticleProps) => {
             />
           ))}
         </div>
-      </span>
+      </div>
       <div style={{ paddingBottom: '2rem' }}>
         <button onClick={toggleSelectedWork}>
           {showingCompanies ? 'See Projects' : 'See Previous Companies'}
         </button>
       </div>
-      <p>{description}</p>
+      <p aria-live="polite">{description}</p>
       {!!techUsed.length && <p>Technologies Used: {techUsed.join(', ')}</p>}
       {close}
     </article>
