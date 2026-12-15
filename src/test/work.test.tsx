@@ -18,16 +18,14 @@ describe('Work', () => {
     renderWork();
 
     expect(screen.getByText(/Previous Companies/)).toBeInTheDocument();
-    expect(
-      screen.getByAltText(companies[0].name)
-    ).toBeInTheDocument();
+    expect(screen.getByAltText(companies[0].name)).toBeInTheDocument();
 
-    await user.click(screen.getByRole('button', { name: 'See Projects', hidden: true }));
+    await user.click(
+      screen.getByRole('button', { name: 'See Projects', hidden: true })
+    );
 
     expect(screen.getByText(/Work - Projects/)).toBeInTheDocument();
-    expect(
-      screen.getByAltText(projects[0].name)
-    ).toBeInTheDocument();
+    expect(screen.getByAltText(projects[0].name)).toBeInTheDocument();
   });
 
   it('shows the item description and tech list on hover', async () => {
@@ -52,7 +50,9 @@ describe('Work', () => {
     renderWork();
 
     await user.hover(screen.getByAltText(companies[0].name));
-    await user.click(screen.getByRole('button', { name: 'See Projects', hidden: true }));
+    await user.click(
+      screen.getByRole('button', { name: 'See Projects', hidden: true })
+    );
 
     expect(
       screen.getByText('Hover over a company or project for more information.')

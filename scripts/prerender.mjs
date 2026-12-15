@@ -44,7 +44,6 @@ for (const route of ROUTES) {
       ? resolve(DIST, 'index.html')
       : resolve(DIST, `${route.slice(1)}.html`);
 
-
   mkdirSync(dirname(outFile), { recursive: true });
   writeFileSync(outFile, html);
   console.log(`prerendered ${route}`);

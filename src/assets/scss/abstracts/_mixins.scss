@@ -30,5 +30,6 @@
   }
 
   padding: ($tb + list.nth($pad, 1)) ($lr + list.nth($pad, 2))
-    math.max($floor, $tb - $margin + list.nth($pad, 3)) ($lr + list.nth($pad, 4));
+    math.max($floor, $tb - $margin + list.nth($pad, 3))
+    ($lr + list.nth($pad, 4));
 }
