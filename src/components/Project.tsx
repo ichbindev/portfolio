@@ -1,6 +1,9 @@
+import { GitHubIcon } from './icons/BrandIcons';
 import type { WorkItem } from '../types';
 
-const linkStyle = { paddingRight: '0 0.25rem' };
+// Was `paddingRight: '0 0.25rem'`, which is two values on a single-value
+// property and was therefore ignored, leaving the icon flush against the name.
+const linkStyle = { marginRight: '0.4rem' };
 
 type ProjectProps = Pick<WorkItem, 'link' | 'image' | 'name'> & {
   code?: string;
@@ -27,11 +30,13 @@ const Project = ({ link, image, name, code, onHover }: ProjectProps) => (
         <a
           href={code}
           style={linkStyle}
-          className="icon fa-github"
+          className="icon"
           target="_blank"
           rel="noreferrer"
           aria-label={`${name} source code on GitHub`}
-        />
+        >
+          <GitHubIcon />
+        </a>
       ) : null}
       {name}
     </h4>
