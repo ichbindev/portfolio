@@ -43,6 +43,22 @@ markup and expects them there when hydrating, while a client render hoists them 
 `<head>` — so rendering metadata through React and relocating it for crawlers causes a
 hydration mismatch. Every route here is entered by direct URL, so the build owns it.
 
+## Stylesheets
+
+The theme is HTML5 UP's "Dimension". Its original `libs/skel` framework has been
+removed in favour of plain Sass modules under `abstracts/`:
+
+- `abstracts/_variables.scss` holds the design tokens and breakpoints.
+- `abstracts/_functions.scss` exposes `palette()`, `size()`, `duration()` and
+  `font()`. These are deliberately not prefixed with `_`, which would make them
+  private to their module and invisible to `@use`.
+- `abstracts/_mixins.scss` has `breakpoint()` and `padding()`.
+- `base/_reset.scss` is the reset skel used to generate, emitted verbatim.
+
+Partials pull all of that in with `@use '../abstracts' as *;`. Vendor prefixes
+are no longer generated: only `-webkit-user-select` and `-webkit-appearance` are
+written by hand, because those are still required by shipping Safari versions.
+
 ## Deployment
 
 The host must be configured to build with `pnpm build` and publish the `dist/`
