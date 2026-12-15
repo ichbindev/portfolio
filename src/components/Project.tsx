@@ -11,17 +11,21 @@ type ProjectProps = Pick<WorkItem, 'link' | 'image' | 'name'> & {
 };
 
 const Project = ({ link, image, name, code, onHover }: ProjectProps) => (
+  // No ARIA role: this is a card containing a link, not a tooltip. The old
+  // role="tooltip" told assistive tech it was a popup describing another
+  // element. onFocus is kept alongside onMouseEnter so keyboard users moving
+  // through the links get the same description updates; focusin bubbles, so it
+  // fires for the links inside.
   <div
     className="project"
     style={{ margin: '1rem auto' }}
     onMouseEnter={onHover}
     onFocus={onHover}
-    role="tooltip"
   >
     <a href={link} target="_blank" rel="noreferrer">
       <img
         src={image}
-        alt={`link to ${name}`}
+        alt={name}
         style={{ width: '220px', height: '110px' }}
       />
     </a>
