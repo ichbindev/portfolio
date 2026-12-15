@@ -7,11 +7,21 @@
 /* Icon */
 
 	.icon {
-		@include icon;
 		border-bottom: none;
 		position: relative;
+		text-decoration: none;
 
 		> .label {
 			display: none;
+		}
+
+		// Inline SVG brand icons (see components/icons/BrandIcons.tsx), which
+		// replaced the FontAwesome webfont. currentColor keeps them inheriting
+		// link colour exactly as the font glyphs did.
+		svg {
+			width: 1.25em;
+			height: 1.25em;
+			vertical-align: -0.3em;
+			fill: currentColor;
 		}
 	}
