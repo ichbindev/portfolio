@@ -1,8 +1,8 @@
-import cvent from '../images/companies/cvent.png';
-import trove from '../images/companies/trove.png';
-import vrbo from '../images/companies/vrbo.png';
-import zenbusiness from '../images/companies/zenbusiness.png';
-import saffronSharkLabs from '../images/companies/saffronSharkLabs.png';
+import cvent from '../images/companies/cvent.webp';
+import trove from '../images/companies/trove.webp';
+import vrbo from '../images/companies/vrbo.webp';
+import zenbusiness from '../images/companies/zenbusiness.webp';
+import saffronSharkLabs from '../images/companies/saffronSharkLabs.webp';
 import type { WorkItem } from '../types';
 
 const companies: WorkItem[] = [
