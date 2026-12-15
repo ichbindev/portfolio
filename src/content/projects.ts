@@ -1,10 +1,10 @@
-import esistblog from '../images/projects/esistblog.png';
-import fiveStarProspects from '../images/projects/fiveStarProspects.png';
-import psych from '../images/projects/psych.png';
-import trainmethod from '../images/projects/trainmethod.png';
-import newtritious from '../images/projects/newtritious.png';
-import whichCat from '../images/projects/whichCat.png';
-import saffronSharkLabs from '../images/companies/saffronSharkLabs.png';
+import esistblog from '../images/projects/esistblog.webp';
+import fiveStarProspects from '../images/projects/fiveStarProspects.webp';
+import psych from '../images/projects/psych.webp';
+import trainmethod from '../images/projects/trainmethod.webp';
+import newtritious from '../images/projects/newtritious.webp';
+import whichCat from '../images/projects/whichCat.webp';
+import saffronSharkLabs from '../images/companies/saffronSharkLabs.webp';
 import type { WorkItem } from '../types';
 
 const projects: WorkItem[] = [
