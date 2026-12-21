@@ -1,0 +1,15 @@
+# Build output
+dist
+dist-server
+coverage
+
+# Dependencies and lockfiles
+node_modules
+pnpm-lock.yaml
+
+# Claude Code checks branches out here; these are full copies of the repo.
+.claude
+
+# Emitted verbatim from the stylesheet framework it replaced; reformatting it
+# would obscure that it is a straight copy.
+src/assets/scss/base/_reset.scss

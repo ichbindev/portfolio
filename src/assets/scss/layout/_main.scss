@@ -9,105 +9,108 @@
 
 /* Main */
 
-	#main {
-		flex-grow: 1;
-		flex-shrink: 1;
-		display: flex;
-		align-items: center;
-		justify-content: center;
-		flex-direction: column;
-		position: relative;
-		max-width: 100%;
-		z-index: 3;
-		display: none;
+#main {
+  flex-grow: 1;
+  flex-shrink: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  position: relative;
+  max-width: 100%;
+  z-index: 3;
+  display: none;
 
-		article {
-			transform: translateY(0.25rem);
-			transition: opacity #{duration(article)} ease-in-out, transform #{duration(article)} ease-in-out;
-			@include padding(2.5rem, 2.5rem, (2rem, 0, 1rem, 0));
-			position: relative;
-			width: 40rem;
-			max-width: 100%;
-			background-color: color.adjust(palette(bg), $alpha: -0.15);
-			border-radius: size(border-radius);
-			opacity: 0;
+  article {
+    transform: translateY(0.25rem);
+    transition:
+      opacity #{duration(article)} ease-in-out,
+      transform #{duration(article)} ease-in-out;
+    @include padding(2.5rem, 2.5rem, (2rem, 0, 1rem, 0));
+    position: relative;
+    width: 40rem;
+    max-width: 100%;
+    background-color: color.adjust(palette(bg), $alpha: -0.15);
+    border-radius: size(border-radius);
+    opacity: 0;
 
-			&.timeout {
-				display: none;
-			}
+    &.timeout {
+      display: none;
+    }
 
-			&.active.timeout {
-				transform: translateY(0);
-				opacity: 1;
-			}
+    &.active.timeout {
+      transform: translateY(0);
+      opacity: 1;
+    }
 
-			&.active {
-				display: block !important;
-			}
+    &.active {
+      display: block !important;
+    }
 
-			.close {
-				display: block;
-				position: absolute;
-				top: 0;
-				right: 0;
-				width: 4rem;
-				height: 4rem;
-				cursor: pointer;
-				text-indent: 4rem;
-				overflow: hidden;
-				white-space: nowrap;
+    .close {
+      display: block;
+      position: absolute;
+      top: 0;
+      right: 0;
+      width: 4rem;
+      height: 4rem;
+      cursor: pointer;
+      text-indent: 4rem;
+      overflow: hidden;
+      white-space: nowrap;
 
-				&:before {
-					transition: background-color #{duration(transition)} ease-in-out;
-					content: '';
-					display: block;
-					position: absolute;
-					top: 0.75rem;
-					left: 0.75rem;
-					width: 2.5rem;
-					height: 2.5rem;
-					border-radius: 100%;
-					background-position: center;
-					background-image: svg-url('<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="20px" height="20px" viewBox="0 0 20 20" zoomAndPan="disable"><style>line { stroke: #{palette(border)}; stroke-width: 1; }</style><line x1="2" y1="2" x2="18" y2="18" /><line x1="18" y1="2" x2="2" y2="18" /></svg>');
-					background-size: 20px 20px;
-					background-repeat: no-repeat;
-				}
+      &:before {
+        transition: background-color #{duration(transition)} ease-in-out;
+        content: '';
+        display: block;
+        position: absolute;
+        top: 0.75rem;
+        left: 0.75rem;
+        width: 2.5rem;
+        height: 2.5rem;
+        border-radius: 100%;
+        background-position: center;
+        background-image: svg-url(
+          '<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="20px" height="20px" viewBox="0 0 20 20" zoomAndPan="disable"><style>line { stroke: #{palette(border)}; stroke-width: 1; }</style><line x1="2" y1="2" x2="18" y2="18" /><line x1="18" y1="2" x2="2" y2="18" /></svg>'
+        );
+        background-size: 20px 20px;
+        background-repeat: no-repeat;
+      }
 
-				&:hover {
-					&:before {
-						background-color: palette(border-bg);
-					}
-				}
+      &:hover {
+        &:before {
+          background-color: palette(border-bg);
+        }
+      }
 
-				&:active {
-					&:before {
-						background-color: palette(border-bg-alt);
-					}
-				}
-			}
+      &:active {
+        &:before {
+          background-color: palette(border-bg-alt);
+        }
+      }
+    }
+  }
 
-		}
+  @include breakpoint(small) {
+    article {
+      @include padding(2rem, 2rem, (1.5rem, 0, 0.5rem, 0));
+      width: 100%;
+      .close {
+        &:before {
+          top: 0.875rem;
+          left: 0.875rem;
+          width: 2.25rem;
+          height: 2.25rem;
+          background-size: 14px 14px;
+        }
+      }
+    }
+  }
 
-		@include breakpoint(small) {
-			article {
-				@include padding(2rem, 2rem, (1.5rem, 0, 0.5rem, 0));
-        width: 100%;
-				.close {
-					&:before {
-						top: 0.875rem;
-						left: 0.875rem;
-						width: 2.25rem;
-						height: 2.25rem;
-						background-size: 14px 14px;
-					}
-				}
-			}
-		}
-
-		@include breakpoint(xsmall) {
-			article {
-				@include padding(2rem, 1.5rem, (1rem, 0, 0.5rem, 0));
-        width: 100%;
-			}
-		}
-	}
+  @include breakpoint(xsmall) {
+    article {
+      @include padding(2rem, 1.5rem, (1rem, 0, 0.5rem, 0));
+      width: 100%;
+    }
+  }
+}

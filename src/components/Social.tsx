@@ -6,7 +6,11 @@ const LINKS: {
   label: string;
   Icon: ComponentType<SVGProps<SVGSVGElement>>;
 }[] = [
-  { href: 'https://twitter.com/ichbindev', label: 'Twitter', Icon: TwitterIcon },
+  {
+    href: 'https://twitter.com/ichbindev',
+    label: 'Twitter',
+    Icon: TwitterIcon,
+  },
   {
     href: 'https://linkedin.com/in/cmlinac',
     label: 'LinkedIn',

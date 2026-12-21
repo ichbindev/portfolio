@@ -12,7 +12,10 @@
   display: flex;
   flex-direction: column;
   align-items: center;
-  transition: transform #{duration(article)} ease-in-out, filter #{duration(article)} ease-in-out, opacity #{duration(article)} ease-in-out;
+  transition:
+    transform #{duration(article)} ease-in-out,
+    filter #{duration(article)} ease-in-out,
+    opacity #{duration(article)} ease-in-out;
   background-image: -moz-radial-gradient(
     rgba(0, 0, 0, 0.25) 25%,
     rgba(0, 0, 0, 0) 55%
@@ -79,7 +82,10 @@
     max-width: 100%;
 
     .inner {
-      transition: max-height #{duration(intro)} ease, padding #{duration(intro)} ease, opacity #{duration(article)} ease-in-out;
+      transition:
+        max-height #{duration(intro)} ease,
+        padding #{duration(intro)} ease,
+        opacity #{duration(article)} ease-in-out;
       transition-delay: 0.25s;
       padding: 3rem 2rem;
       max-height: 40rem;

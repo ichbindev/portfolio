@@ -8,31 +8,33 @@
 
 /* Basic */
 
-	// MSIE: Required for IEMobile.
-		@-ms-viewport {
-			width: device-width;
-		}
+// MSIE: Required for IEMobile.
+@-ms-viewport {
+  width: device-width;
+}
 
-	// Ensures page width is always >=320px.
-		@include breakpoint(xsmall) {
-			html, body {
-				min-width: 320px;
-			}
-		}
+// Ensures page width is always >=320px.
+@include breakpoint(xsmall) {
+  html,
+  body {
+    min-width: 320px;
+  }
+}
 
-	body {
-		background: palette(bg);
+body {
+  background: palette(bg);
 
-		// Prevents animation/transition "flicker" on page load.
-		// Automatically added/removed by js/main.js.
-			&.is-loading,
-			.body.is-loading,
-			&.is-switching {
-				*, *:before, *:after {
-					animation: none !important;
-					transition: none !important;
-					transition-delay: none !important;
-				}
-			}
-
-	}
+  // Prevents animation/transition "flicker" on page load.
+  // Automatically added/removed by js/main.js.
+  &.is-loading,
+  .body.is-loading,
+  &.is-switching {
+    *,
+    *:before,
+    *:after {
+      animation: none !important;
+      transition: none !important;
+      transition-delay: none !important;
+    }
+  }
+}
