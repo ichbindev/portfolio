@@ -15,3 +15,11 @@
   for = "/assets/*"
   [headers.values]
     Cache-Control = "public, max-age=31536000, immutable"
+
+# Netlify types .webmanifest from its own table and serves it as
+# application/octet-stream, which is not the type the spec defines for
+# rel="manifest".
+[[headers]]
+  for = "/manifest.webmanifest"
+  [headers.values]
+    Content-Type = "application/manifest+json"
