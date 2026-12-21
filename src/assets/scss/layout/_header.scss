@@ -100,6 +100,7 @@
       text-transform: uppercase;
       letter-spacing: font(letter-spacing);
       font-size: 0.8rem;
+      font-weight: font(weight-medium);
       line-height: 2;
     }
   }
@@ -130,6 +131,7 @@
           text-transform: uppercase;
           letter-spacing: font(letter-spacing);
           font-size: 0.8rem;
+          font-weight: font(weight-medium);
           font-family: font(family);
           border: none;
           box-shadow: none;
