@@ -1,0 +1,63 @@
+@use 'sass:map';
+@use 'sass:string';
+@use 'variables' as *;
+
+// Token accessors. These replace skel's `val()` helper, which walked a map with
+// a variadic key list; every call site in this theme passes a single key, so
+// these take one and fail loudly on a typo instead of returning null.
+
+@function duration($key) {
+  @return _token($duration, $key, 'duration');
+}
+
+@function font($key) {
+  @return _token($font, $key, 'font');
+}
+
+@function palette($key) {
+  @return _token($palette, $key, 'palette');
+}
+
+@function size($key) {
+  @return _token($size, $key, 'size');
+}
+
+@function _token($source, $key, $name) {
+  @if not map.has-key($source, $key) {
+    @error 'Unknown #{$name} token: #{$key}.';
+  }
+
+  @return map.get($source, $key);
+}
+
+/// Replaces every occurrence of $search within $subject.
+@function str-replace($subject, $search, $replace: '') {
+  $index: string.index($subject, $search);
+
+  @if $index {
+    @return string.slice($subject, 1, $index - 1) + $replace +
+      str-replace(
+        string.slice($subject, $index + string.length($search)),
+        $search,
+        $replace
+      );
+  }
+
+  @return $subject;
+}
+
+/// Percent-encodes an inline SVG for use in url(). Keeps the close button's
+/// cross as markup rather than a committed asset.
+@function svg-url($svg) {
+  $svg: str-replace($svg, '"', "'");
+  $svg: str-replace($svg, '%', '%25');
+  $svg: str-replace($svg, '<', '%3C');
+  $svg: str-replace($svg, '>', '%3E');
+  $svg: str-replace($svg, '&', '%26');
+  $svg: str-replace($svg, '#', '%23');
+  $svg: str-replace($svg, '{', '%7B');
+  $svg: str-replace($svg, '}', '%7D');
+  $svg: str-replace($svg, ';', '%3B');
+
+  @return url('data:image/svg+xml;charset=utf8,#{$svg}');
+}

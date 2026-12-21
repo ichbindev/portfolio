@@ -1,0 +1,34 @@
+@use 'sass:list';
+@use 'sass:map';
+@use 'sass:math';
+@use 'variables' as *;
+@use 'functions' as *;
+
+/// Wraps @content in a media query for a named breakpoint.
+/// Replaces skel's `breakpoint()`, minus the unused extra-queries argument.
+@mixin breakpoint($name) {
+  @if not map.has-key($breakpoints, $name) {
+    @error 'Unknown breakpoint: #{$name}.';
+  }
+
+  @media screen and #{map.get($breakpoints, $name)} {
+    @content;
+  }
+}
+
+/// Applies padding, subtracting the element margin from the bottom so stacked
+/// elements do not double up their spacing.
+/// @param {mixed} $tb Top/bottom padding.
+/// @param {mixed} $lr Left/right padding.
+/// @param {list} $pad Extra padding, as (top, right, bottom, left).
+@mixin padding($tb, $lr, $pad: (0, 0, 0, 0)) {
+  $margin: size(element-margin);
+  $floor: 0.1em;
+
+  @if math.unit($margin) == 'rem' {
+    $floor: 0.1rem;
+  }
+
+  padding: ($tb + list.nth($pad, 1)) ($lr + list.nth($pad, 2))
+    math.max($floor, $tb - $margin + list.nth($pad, 3)) ($lr + list.nth($pad, 4));
+}

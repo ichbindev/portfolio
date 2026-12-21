@@ -1,3 +1,5 @@
+@use '../abstracts' as *;
+
 ///
 /// Dimension by HTML5 UP
 /// html5up.net | @ajlkn
@@ -7,7 +9,7 @@
 /* BG */
 
 #bg {
-  @include vendor('transform', 'scale(1.0)');
+  transform: scale(1.0);
   -webkit-backface-visibility: hidden;
   position: fixed;
   top: 0;
@@ -28,15 +30,12 @@
   }
 
   &:before {
-    @include vendor(
-      'transition',
-      'background-color #{_duration(bg)} ease-in-out'
-    );
-    @include vendor('transition-delay', '#{_duration(intro)}');
+    transition: background-color #{duration(bg)} ease-in-out;
+    transition-delay: #{duration(intro)};
     background-image: linear-gradient(
         to top,
-        #{_palette(bg-overlay)},
-        #{_palette(bg-overlay)}
+        #{palette(bg-overlay)},
+        #{palette(bg-overlay)}
       ),
       url('/images/overlay.png');
     background-size: auto, 256px 256px;
@@ -46,14 +45,8 @@
   }
 
   &:after {
-    @include vendor('transform', 'scale(1.125)');
-    @include vendor(
-      'transition',
-      (
-        'transform #{_duration(article)} ease-in-out',
-        'filter #{_duration(article)} ease-in-out'
-      )
-    );
+    transform: scale(1.125);
+    transition: transform #{duration(article)} ease-in-out, filter #{duration(article)} ease-in-out;
     background-image: url('/images/bg.webp');
     background-position: center;
     background-size: cover;
@@ -63,14 +56,14 @@
 
   .body.is-article-visible & {
     &:after {
-      @include vendor('transform', 'scale(1.0825)');
-      // @include vendor('filter', 'blur(0.2rem)');
+      transform: scale(1.0825);
+      // filter: blur(0.2rem);
     }
   }
 
   .body.is-loading & {
     &:before {
-      background-color: _palette(bg-alt);
+      background-color: palette(bg-alt);
     }
   }
 }
