@@ -1,27 +1,26 @@
-const LINKS = [
-  {
-    href: 'https://twitter.com/ichbindev',
-    className: 'icon fa-twitter',
-    label: 'Twitter',
-  },
+import type { ComponentType, SVGProps } from 'react';
+import { GitHubIcon, LinkedInIcon, TwitterIcon } from './icons/BrandIcons';
+
+const LINKS: {
+  href: string;
+  label: string;
+  Icon: ComponentType<SVGProps<SVGSVGElement>>;
+}[] = [
+  { href: 'https://twitter.com/ichbindev', label: 'Twitter', Icon: TwitterIcon },
   {
     href: 'https://linkedin.com/in/cmlinac',
-    className: 'icon fa-linkedin',
     label: 'LinkedIn',
+    Icon: LinkedInIcon,
   },
-  {
-    href: 'https://github.com/ichbindev',
-    className: 'icon fa-github',
-    label: 'GitHub',
-  },
+  { href: 'https://github.com/ichbindev', label: 'GitHub', Icon: GitHubIcon },
 ];
 
 const Social = () => (
   <ul className="icons" style={{ margin: 0 }}>
-    {LINKS.map(({ href, className, label }) => (
+    {LINKS.map(({ href, label, Icon }) => (
       <li key={label}>
-        <a href={href} className={className}>
-          <span className="label">{label}</span>
+        <a href={href} className="icon" aria-label={label}>
+          <Icon />
         </a>
       </li>
     ))}
