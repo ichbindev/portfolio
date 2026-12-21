@@ -195,7 +195,7 @@
 		&:checked + label {
 			// Was FontAwesome's check (\f00c), now drawn inline.
 			&:before {
-				background: palette(fg-bold) !important;
+				background-color: palette(fg-bold) !important;
 				border-color: palette(fg-bold) !important;
 				background-image: svg-url('<svg xmlns="http://www.w3.org/2000/svg" width="12px" height="12px" viewBox="0 0 12 12"><path d="M2.5 6.5 L5 9 L9.5 3.5" fill="none" stroke="#{palette(bg)}" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" /></svg>');
 				background-position: center;
@@ -206,7 +206,7 @@
 
 		&:focus + label {
 			&:before {
-				background: palette(border-bg);
+				background-color: palette(border-bg);
 				border-color: palette(fg-bold);
 				box-shadow: 0 0 0 size(border-width) palette(fg-bold);
 			}
