@@ -13,7 +13,10 @@ export default tseslint.config(
     extends: [
       js.configs.recommended,
       ...tseslint.configs.recommended,
-      reactHooks.configs['recommended-latest'],
+      // eslint-plugin-react-hooks 7 moved its flat presets under `configs.flat`;
+      // the top-level `configs.recommended` is now the legacy eslintrc preset and
+      // throws under flat config ("plugins" as an array of strings).
+      reactHooks.configs.flat.recommended,
       jsxA11y.flatConfigs.recommended,
     ],
     languageOptions: {
