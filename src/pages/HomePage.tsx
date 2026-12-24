@@ -17,7 +17,20 @@ interface HomePageProps {
 }
 
 const HomePage = ({ article: initialArticle = '' }: HomePageProps) => {
-  const [isArticleVisible, setIsArticleVisible] = useState(false);
+  // Routes like /contact open straight to an article. Seed that from the prop
+  // rather than opening it from an effect, which would setState during the
+  // first commit: a cascading render, and `react-hooks/set-state-in-effect`.
+  //
+  // This only settles the wrapper's `is-article-visible` class before
+  // hydration. #main still carries inline `display: none` until the `timeout`
+  // flag flips 250ms in, so the prerendered HTML does not show the panel.
+  //
+  // Because this is a useState initializer it runs on mount only. App.tsx
+  // gives / and /contact distinct keys so switching between them remounts
+  // rather than reusing one instance with stale state.
+  const [isArticleVisible, setIsArticleVisible] = useState(
+    Boolean(initialArticle)
+  );
   const [timeout, setTimeoutFlag] = useState(false);
   const [articleTimeout, setArticleTimeout] = useState(false);
   const [article, setArticle] = useState<ArticleName>(initialArticle);
@@ -72,12 +85,14 @@ const HomePage = ({ article: initialArticle = '' }: HomePageProps) => {
     }, ARTICLE_TIMEOUT_DELAY);
   }, [schedule]);
 
-  // Open the article requested by the route (e.g. /contact) on first render.
+  // The panel itself is already open (see useState above); this only runs the
+  // staged transitions that reveal it. These fire from timers, not during the
+  // effect body, so they do not cascade a render.
   useEffect(() => {
-    if (initialArticle) {
-      handleOpenArticle(initialArticle);
-    }
-  }, [initialArticle, handleOpenArticle]);
+    if (!initialArticle) return;
+    schedule(() => setTimeoutFlag(true), TIMEOUT_DELAY);
+    schedule(() => setArticleTimeout(true), ARTICLE_TIMEOUT_DELAY);
+  }, [initialArticle, schedule]);
 
   useEffect(() => {
     const handleClickOutside = (event: MouseEvent) => {
