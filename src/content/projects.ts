@@ -13,9 +13,9 @@ const projects: WorkItem[] = [
     image: saffronSharkLabs,
     name: 'SSL Marketing Site',
     description:
-      'This is the marketing page for my freelance web development company, Saffron Shark Labs. I built this site using Next.js and TypeScript to showcase my skills with modern web development tools and practices and chose to use Astro for its speed and flexibility, as well as a chance to learn something new.',
+      'The marketing site for my consulting business. I chose Astro for its speed and flexibility, and for the chance to learn something new.',
     code: 'https://github.com/ichbindev/saffron-shark-labs',
-    tech: ['Next.js', 'TypeScript', 'Astro', 'Tailwind', 'Web Components'],
+    tech: ['Astro', 'TypeScript', 'Web Components'],
     id: 6,
   },
   {
@@ -23,7 +23,7 @@ const projects: WorkItem[] = [
     image: newtritious,
     name: 'Newtritious',
     description:
-      'Newtritious was an app that let you search, save and share recipes. I mentored a team of bootcamp graduates who did most of the coding on this app. I made sure industry best practices were taught and followed. I also gave detailed feedback on their code via code reviews and taught them agile principles with weekly planning meetings and twice weekly standup. Unfortunately, Heroku has retired their free hosting tier that this site used to host, build and deploy, but the code lives on.',
+      'An app for searching, saving and sharing recipes. I mentored the team of bootcamp graduates who wrote most of it, with detailed code reviews, weekly planning and regular standups. The app is retired, but the code lives on.',
     code: 'https://github.com/newtritious/Newtritious',
     tech: ['React', 'JavaScript', 'Node', 'Express', 'Mongo'],
     id: 0,
@@ -33,7 +33,7 @@ const projects: WorkItem[] = [
     image: trainmethod,
     name: 'trainmethod',
     description:
-      "TrainMethod was a webapp that created a custom running schedule to train for your big run, whether it's a casual 5k or a competitive marathon, based on your current activity level and race date. Unfortunately, Heroku has retired their free hosting tier that this site used to host, build and deploy, but the code lives on. The training algorithm has also been nerfed, since one of our collaborators used it to aid his run coaching business and wanted it to remain a trade secret.",
+      'Built a custom running schedule for your race, from a casual 5k to a competitive marathon, based on your current activity and race date. The app is retired and the public algorithm is deliberately simplified: one of our collaborators used the real one in his coaching business.',
     code: 'https://github.com/ichbindev/joglogs/',
     tech: ['React', 'JavaScript', 'Node', 'Express', 'MySQL'],
     id: 1,
@@ -43,7 +43,7 @@ const projects: WorkItem[] = [
     image: whichCat,
     name: 'whichCat',
     description:
-      "WhichCatIsThat is an iOS app able to correctly identify my cats using a machine learning model I trained. I used Python and TensorFlow to train the original model based on pictures I took of my cats, then created a more accurate model with TeachableMachine. After creating the model, I created a simple browser app that used my webcam to test it live. Finally, I created an iOS app that was able to use the phone's camera and the TensorFlow model to correctly identify my cats to shocking accuracy. It was even able to identify a painting of my cat!",
+      'An iOS app that tells my cats apart. I trained the first model in Python and TensorFlow on my own photos, built a better one with Teachable Machine, tested it live in the browser, then put it on a phone. It even recognized a painting of one of them.',
     code: 'https://github.com/ichbindev/whichCat.js',
     tech: [
       'AI',
@@ -61,7 +61,7 @@ const projects: WorkItem[] = [
     image: psych,
     name: 'Psych',
     description:
-      'Psych is a memory game I made with visuals based on the TV show Psych. The goal is to click all nine characters exactly once. If you get it wrong, you get a sassy quote and must start over.',
+      'A memory game based on the TV show Psych. Click all nine characters exactly once. Get it wrong and you get a sassy quote and start over.',
     code: 'https://github.com/ichbindev/Psych',
     tech: ['React', 'JavaScript', 'CSS'],
     id: 3,
@@ -71,7 +71,7 @@ const projects: WorkItem[] = [
     image: esistblog,
     name: 'ichbindev blog',
     description:
-      "Ichbindev blog was a bare-bones blog I made from scratch to play around with Gatsby, Tailwind, and other libraries that caught my interest, like react-dnd. I chronicled my 100 days of code here as well. Though I loved having the ichbin.dev/ domain, it wasn't worth the $32/year for a blog that I wasn't interested in growing.",
+      'A bare-bones blog I built from scratch to try out Gatsby, Tailwind and react-dnd, and to write up my 100 days of code.',
     code: 'https://github.com/ichbindev/ichbindev/',
     tech: ['React', 'JavaScript', 'GraphQL', 'Gatsby', 'Tailwind'],
     id: 4,
@@ -80,7 +80,7 @@ const projects: WorkItem[] = [
     image: fiveStarProspects,
     name: 'FiveStar Prospects',
     description:
-      'FiveStar Prospects was a tool officially certified by the NCAA for the 2021-2022 college football season that helped coaches find under-the-radar talent. Players could upload their height, weight, stats and highlight reels to their personal pages that they could share. Coaches could then search the student athlete database based on a variety of filters, including position, stats, measurables, school division and graduation year. This was a contract job and the owner has taken the site down, but I am still proud of the work I did to not only get this project up and running, but to conform to the required privacy and security standards to get this app certified by the NCAA.',
+      "A recruiting tool, certified by the NCAA for the 2021-2022 college football season, that helped coaches find under-the-radar players. Athletes shared stats and highlight reels, and coaches searched by position, measurables, school and graduation year. I got it running and through the NCAA's privacy and security requirements. The owner has since retired it.",
     tech: ['JavaScript', 'jQuery', 'Node', 'Express', 'MySQL'],
     id: 5,
   },
