@@ -7,6 +7,9 @@ coverage
 node_modules
 pnpm-lock.yaml
 
+# Local working notes, never committed.
+.scratch
+
 # Claude Code checks branches out here; these are full copies of the repo.
 .claude
 
