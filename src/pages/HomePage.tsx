@@ -18,9 +18,16 @@ interface HomePageProps {
 
 const HomePage = ({ article: initialArticle = '' }: HomePageProps) => {
   // Routes like /contact open straight to an article. Seed that from the prop
-  // instead of opening it from an effect: an effect would setState during the
-  // first commit (a cascading render, and `react-hooks/set-state-in-effect`),
-  // and it would leave the prerendered HTML showing the panel closed.
+  // rather than opening it from an effect, which would setState during the
+  // first commit: a cascading render, and `react-hooks/set-state-in-effect`.
+  //
+  // This only settles the wrapper's `is-article-visible` class before
+  // hydration. #main still carries inline `display: none` until the `timeout`
+  // flag flips 250ms in, so the prerendered HTML does not show the panel.
+  //
+  // Because this is a useState initializer it runs on mount only. App.tsx
+  // gives / and /contact distinct keys so switching between them remounts
+  // rather than reusing one instance with stale state.
   const [isArticleVisible, setIsArticleVisible] = useState(
     Boolean(initialArticle)
   );
