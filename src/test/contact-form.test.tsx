@@ -1,5 +1,5 @@
 import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
-import { render, screen, waitFor } from '@testing-library/react';
+import { render, screen, waitFor, fireEvent } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import ContactForm from '../components/ContactForm';
 
@@ -140,7 +140,16 @@ describe('ContactForm', () => {
       'input[name="bot-field"]'
     );
     expect(honeypot).not.toBeNull();
-    await user.type(honeypot as HTMLInputElement, 'i am a bot');
+
+    // The honeypot lives inside a `hidden` subtree, so a real person cannot
+    // reach it -- that is the whole point, and user-event rightly refuses to
+    // type into it. Drive it the way an actual bot does: set the value and let
+    // React see the change. `fireEvent` skips the visibility checks that
+    // `user.type` enforces.
+    fireEvent.change(honeypot as HTMLInputElement, {
+      target: { value: 'i am a bot' },
+    });
+    expect(honeypot).toHaveValue('i am a bot');
 
     await user.click(screen.getByRole('button', { name: 'Send Message' }));
 
