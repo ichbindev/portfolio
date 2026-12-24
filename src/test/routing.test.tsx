@@ -10,6 +10,11 @@ describe('routing', () => {
     ).toBeInTheDocument();
   });
 
+  it('renders a single wrapper on /contact', () => {
+    renderAt('/contact');
+    expect(document.querySelectorAll('#wrapper')).toHaveLength(1);
+  });
+
   it('renders the info page business card', () => {
     renderAt('/info');
     expect(
@@ -32,7 +37,10 @@ describe('routing', () => {
   it('renders the 404 page for an unknown route', () => {
     renderAt('/does-not-exist');
     expect(
-      screen.getByRole('heading', { name: 'NOT FOUND' })
+      screen.getByRole('heading', { name: 'Not found' })
     ).toBeInTheDocument();
+    expect(
+      screen.getByRole('link', { name: 'Back to the site' })
+    ).toHaveAttribute('href', '/');
   });
 });

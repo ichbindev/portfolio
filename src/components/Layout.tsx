@@ -1,21 +1,17 @@
 import type { ReactNode } from 'react';
-import { useLocation } from 'react-router';
 
 import '../assets/scss/main.scss';
 
 interface LayoutProps {
   children: ReactNode;
+  /** Set by HomePage, which renders its own #wrapper around the header. */
+  bare?: boolean;
 }
 
-const Layout = ({ children }: LayoutProps) => {
-  // Gatsby injected `location` as a prop into page components; react-router
-  // exposes it through a hook instead.
-  const { pathname } = useLocation();
-  const isHomePage = pathname === '/';
-
+const Layout = ({ children, bare = false }: LayoutProps) => {
   return (
     <>
-      {isHomePage ? (
+      {bare ? (
         <div>{children}</div>
       ) : (
         <div id="wrapper" className="page">

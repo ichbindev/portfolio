@@ -92,6 +92,9 @@
   }
 
   @include breakpoint(small) {
+    // Without this the panel shrinks to fit short content, such as Contact.
+    width: 100%;
+
     article {
       @include padding(2rem, 2rem, (1.5rem, 0, 0.5rem, 0));
       width: 100%;
