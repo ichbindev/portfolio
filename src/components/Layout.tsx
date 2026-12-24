@@ -1,5 +1,10 @@
 import type { ReactNode } from 'react';
 
+// Served from this site rather than Google Fonts, so no visitor data goes to
+// a third party. Latin only, and only the weights the theme uses.
+import '@fontsource/source-sans-pro/latin-300.css';
+import '@fontsource/source-sans-pro/latin-400.css';
+import '@fontsource/source-sans-pro/latin-600.css';
 import '../assets/scss/main.scss';
 
 interface LayoutProps {
