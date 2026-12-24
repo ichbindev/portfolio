@@ -7,13 +7,4 @@ export default defineConfig({
   // fallback (index.html) for every path and hides prerender/hydration bugs.
   appType: 'mpa',
   plugins: [react()],
-  server: {
-    proxy: {
-      '/lambda': {
-        target: 'https://d5o2rd8lqa.execute-api.us-east-1.amazonaws.com',
-        changeOrigin: true,
-        rewrite: (path) => path.replace(/^\/lambda/, ''),
-      },
-    },
-  },
 });
