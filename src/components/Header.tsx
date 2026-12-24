@@ -29,7 +29,8 @@ const Header = ({ onOpenArticle, timeout }: HeaderProps) => (
     <div className="content">
       <div className="inner">
         <h1>Chris Mlinac</h1>
-        <p>Full Stack Developer</p>
+        <p>Senior Product Engineer</p>
+        <p>Climate tech · Munich</p>
       </div>
     </div>
     <nav>
