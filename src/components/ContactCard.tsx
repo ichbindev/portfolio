@@ -1,5 +1,6 @@
 import { useLocation } from 'react-router';
 import ContactInfo from './ContactInfo';
+import ContactForm from './ContactForm';
 import type { ArticleProps } from '../types';
 
 const ContactCard = ({ article, articleTimeout, close }: ArticleProps) => {
@@ -20,6 +21,7 @@ const ContactCard = ({ article, articleTimeout, close }: ArticleProps) => {
       style={{ display: 'none' }}
     >
       <h2 className="major">Contact</h2>
+      <ContactForm />
       <ContactInfo />
       {!isStandaloneContactPage && close}
     </article>

@@ -263,3 +263,18 @@ input[type='radio'] {
   color: palette(fg-light) !important;
   opacity: 1;
 }
+
+// Validation and submission messages. The theme shipped no error style — the
+// old contact form used an inline `color: red` <h4>, which failed contrast
+// against the panel and announced itself as a heading.
+.form-error {
+  display: block;
+  margin: 0.5rem 0 0 0;
+  color: palette(accent-error);
+  font-size: 0.8rem;
+  letter-spacing: font(letter-spacing);
+
+  &:empty {
+    display: none;
+  }
+}
