@@ -19,6 +19,30 @@
   </head>
   <body class="is-preload">
     <div id="root"></div>
+
+    <!--
+      Netlify Forms detection stub.
+
+      Netlify scans the deployed HTML at build time and never sees a form that
+      only exists in React output, so the real form in ContactForm.tsx would be
+      invisible to it. This static copy declares the form and its field names;
+      Netlify strips `data-netlify` and `netlify-honeypot` on deploy. It sits
+      outside #root so React never tries to hydrate it, and `hidden` keeps it
+      out of the rendered page and the accessibility tree.
+
+      Field names here must stay in step with ContactForm.tsx.
+    -->
+    <form
+      name="contact"
+      data-netlify="true"
+      netlify-honeypot="bot-field"
+      hidden
+    >
+      <input type="text" name="name" />
+      <input type="email" name="email" />
+      <textarea name="message"></textarea>
+      <input type="text" name="bot-field" />
+    </form>
     <script type="module" src="/src/entry-client.tsx"></script>
   </body>
 </html>

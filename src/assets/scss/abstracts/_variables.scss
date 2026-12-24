@@ -51,4 +51,8 @@ $palette: (
   border: #ffffff,
   border-bg: rgba(255, 255, 255, 0.075),
   border-bg-alt: rgba(255, 255, 255, 0.175),
+  // Validation messages. 8.1:1 against the panel's overlay and 6.0:1 against
+  // the lightest backdrop it composites to, so it clears AA everywhere and
+  // AAA over the usual background.
+  accent-error: #ff8a8a,
 );
