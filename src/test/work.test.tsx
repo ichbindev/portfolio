@@ -12,58 +12,37 @@ import projects from '../content/projects';
 const renderWork = () =>
   renderWithRouter(<Work article="work" articleTimeout={false} close={null} />);
 
+const button = (name: string) =>
+  screen.getByRole('button', { name, hidden: true });
+
 describe('Work', () => {
-  it('shows companies first and toggles to projects', async () => {
-    const user = userEvent.setup();
+  it('shows every company description without needing a hover', () => {
     renderWork();
 
-    expect(screen.getByText(/Previous Companies/)).toBeInTheDocument();
-    expect(screen.getByAltText(companies[0].name)).toBeInTheDocument();
-
-    await user.click(
-      screen.getByRole('button', { name: 'See Projects', hidden: true })
-    );
-
-    expect(screen.getByText(/Work - Projects/)).toBeInTheDocument();
-    expect(screen.getByAltText(projects[0].name)).toBeInTheDocument();
+    for (const { name, description, tech } of companies) {
+      expect(screen.getByText(name)).toBeInTheDocument();
+      expect(screen.getByText(description)).toBeInTheDocument();
+      expect(screen.getAllByText(tech.join(' · '))).not.toHaveLength(0);
+    }
   });
 
-  it('shows the item description and tech list on hover', async () => {
+  it('switches between companies and projects', async () => {
     const user = userEvent.setup();
     renderWork();
+    expect(button('Companies')).toHaveAttribute('aria-pressed', 'true');
 
-    const [first] = companies;
+    await user.click(button('Projects'));
+
+    expect(button('Projects')).toHaveAttribute('aria-pressed', 'true');
+    expect(button('Companies')).toHaveAttribute('aria-pressed', 'false');
+    expect(screen.getByText(projects[0].description)).toBeInTheDocument();
     expect(
-      screen.getByText('Hover over a company or project for more information.')
-    ).toBeInTheDocument();
-
-    await user.hover(screen.getByAltText(first.name));
-
-    expect(screen.getByText(first.description)).toBeInTheDocument();
-    expect(
-      screen.getByText(`Technologies Used: ${first.tech.join(', ')}`)
-    ).toBeInTheDocument();
+      screen.queryByText(companies[0].description)
+    ).not.toBeInTheDocument();
   });
 
-  it('resets the description when toggling lists', async () => {
-    const user = userEvent.setup();
+  it('names each link by the item itself', () => {
     renderWork();
-
-    await user.hover(screen.getByAltText(companies[0].name));
-    await user.click(
-      screen.getByRole('button', { name: 'See Projects', hidden: true })
-    );
-
-    expect(
-      screen.getByText('Hover over a company or project for more information.')
-    ).toBeInTheDocument();
-    expect(screen.queryByText(/Technologies Used:/)).not.toBeInTheDocument();
-  });
-  it('names each project link by the project itself', () => {
-    renderWork();
-
-    // The <a> wraps only the image, so the alt text is the link's accessible
-    // name. It used to read "link to X", announced as "link, link to X".
     const link = screen.getByRole('link', {
       name: companies[0].name,
       hidden: true,
@@ -71,12 +50,18 @@ describe('Work', () => {
     expect(link).toHaveAttribute('href', companies[0].link);
   });
 
-  it('marks the description as a live region', () => {
-    const { container } = renderWork();
-    const description = container.querySelector('p[aria-live="polite"]');
+  it('renders an item with no live site as plain text', async () => {
+    const user = userEvent.setup();
+    renderWork();
+    await user.click(button('Projects'));
 
-    expect(description).toHaveTextContent(
-      'Hover over a company or project for more information.'
-    );
+    const retired = projects.filter(({ link }) => !link);
+    expect(retired).not.toHaveLength(0);
+    for (const { name } of retired) {
+      expect(screen.getByText(name)).toBeInTheDocument();
+      expect(
+        screen.queryByRole('link', { name, hidden: true })
+      ).not.toBeInTheDocument();
+    }
   });
 });

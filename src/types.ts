@@ -16,11 +16,12 @@ export interface ArticleProps {
   close: ReactNode;
 }
 
-/** An entry in either the "Previous Companies" or "Projects" grid. */
+/** An entry in either the "Companies" or "Projects" grid. */
 export interface WorkItem {
   id: number;
   name: string;
-  link: string;
+  /** Omitted when the site no longer exists. */
+  link?: string;
   image: string;
   description: string;
   tech: string[];

@@ -77,7 +77,6 @@ const projects: WorkItem[] = [
     id: 4,
   },
   {
-    link: 'http://www.fivestarprospects.com/',
     image: fiveStarProspects,
     name: 'FiveStar Prospects',
     description:

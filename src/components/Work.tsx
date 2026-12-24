@@ -4,26 +4,16 @@ import projects from '../content/projects';
 import companies from '../content/companies';
 import type { ArticleProps, WorkItem } from '../types';
 
-const initialDescription =
-  'Hover over a company or project for more information.';
+type View = 'companies' | 'projects';
+
+const VIEWS: { id: View; label: string; items: WorkItem[] }[] = [
+  { id: 'companies', label: 'Companies', items: companies },
+  { id: 'projects', label: 'Projects', items: projects },
+];
 
 const Work = ({ article, articleTimeout, close }: ArticleProps) => {
-  const [description, setDescription] = useState(initialDescription);
-  const [techUsed, setTechUsed] = useState<string[]>([]);
-  const [showingCompanies, setShowingCompanies] = useState(true);
-
-  const selectedWork: WorkItem[] = showingCompanies ? companies : projects;
-
-  const toggleSelectedWork = () => {
-    setShowingCompanies((showing) => !showing);
-    setDescription(initialDescription);
-    setTechUsed([]);
-  };
-
-  const onHover = (item: WorkItem) => {
-    setDescription(item.description);
-    setTechUsed(item.tech);
-  };
+  const [view, setView] = useState<View>('companies');
+  const items = VIEWS.find(({ id }) => id === view)?.items ?? [];
 
   return (
     <article
@@ -33,39 +23,26 @@ const Work = ({ article, articleTimeout, close }: ArticleProps) => {
       }`}
       style={{ display: 'none' }}
     >
-      <h2 className="major">
-        Work - {showingCompanies ? 'Previous Companies' : 'Projects'}
-      </h2>
-      {/* A div, not a span: it wraps the flex grid below, and a <span>
-          cannot legally contain block content. `.image` is display:inline-block,
-          so this renders identically. */}
-      <div className="image main">
-        <div
-          style={{
-            display: 'flex',
-            flexFlow: 'row wrap',
-            justifyContent: 'space-between',
-          }}
-        >
-          {selectedWork.map((item) => (
-            <Project
-              key={item.id}
-              link={item.link}
-              image={item.image}
-              name={item.name}
-              code={item.code}
-              onHover={() => onHover(item)}
-            />
-          ))}
-        </div>
+      <h2 className="major">Work</h2>
+      <div className="work-toggle" role="group" aria-label="Show">
+        {VIEWS.map(({ id, label }) => (
+          <button
+            key={id}
+            type="button"
+            aria-pressed={view === id}
+            onClick={() => setView(id)}
+          >
+            {label}
+          </button>
+        ))}
       </div>
-      <div style={{ paddingBottom: '2rem' }}>
-        <button onClick={toggleSelectedWork}>
-          {showingCompanies ? 'See Projects' : 'See Previous Companies'}
-        </button>
-      </div>
-      <p aria-live="polite">{description}</p>
-      {!!techUsed.length && <p>Technologies Used: {techUsed.join(', ')}</p>}
+      {/* Keyed by view so switching lists replaces the cards outright: ids
+          are only unique within a list. */}
+      <ul className="work-list" key={view}>
+        {items.map(({ id, ...item }) => (
+          <Project key={id} {...item} />
+        ))}
+      </ul>
       {close}
     </article>
   );
