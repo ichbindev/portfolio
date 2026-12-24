@@ -1,0 +1,184 @@
+@use '../abstracts' as *;
+
+/* Motion */
+
+// The one signature moment: on load the header draws itself from the avatar
+// down, following its own connecting lines. Everything after that is quiet
+// feedback. The whole entrance is over in about 1.2 seconds, and nothing
+// waits on it: links and buttons work from the start.
+//
+// `.is-loading` holds the starting state. HomePage removes it just after
+// mount and these transitions run to the finished layout.
+
+$ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+
+#header {
+  .logo {
+    transition:
+      opacity 0.4s $ease,
+      transform 0.4s $ease;
+  }
+
+  > * {
+    &:before {
+      transform-origin: top;
+      transition: transform 0.25s $ease;
+    }
+  }
+
+  // The two rules open outward from the connecting line. Clipping leaves 1px
+  // either side of center, and room above, so the connector stays visible.
+  .content {
+    clip-path: inset(-4rem 0 0 0);
+    transition: clip-path 0.5s $ease 0.3s;
+
+    &:before {
+      transition-delay: 0.15s;
+    }
+
+    .inner {
+      transition:
+        max-height 0.6s $ease 0.35s,
+        padding 0.6s $ease 0.35s,
+        opacity 0.5s ease-out 0.45s;
+    }
+  }
+
+  nav {
+    transition: opacity 0.4s ease-out 0.7s;
+
+    &:before {
+      transition-delay: 0.65s;
+    }
+  }
+
+  .body.is-loading & {
+    .logo {
+      transform: scale(0.9);
+    }
+
+    > *:before {
+      transform: scaleY(0);
+    }
+
+    .content {
+      opacity: 1;
+      clip-path: inset(-4rem calc(50% - 1px) 0 calc(50% - 1px));
+    }
+  }
+}
+
+.body .icons {
+  transition: opacity 0.4s ease-out 0.8s;
+}
+
+.body.is-loading .icons {
+  opacity: 0;
+}
+
+// Panels repeat the idea in miniature: the heading's underline draws in.
+#main article {
+  transform: translateY(0.75rem);
+  transition:
+    opacity #{duration(article)} ease-out,
+    transform 0.45s $ease;
+
+  .major {
+    position: relative;
+    border-bottom-color: transparent;
+
+    &:after {
+      content: '';
+      position: absolute;
+      right: 0;
+      bottom: size(border-width) * -1;
+      left: 0;
+      height: size(border-width);
+      background: palette(border);
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform 0.5s $ease 0.1s;
+    }
+  }
+
+  &.active.timeout .major:after {
+    transform: scaleX(1);
+  }
+}
+
+// Each marker grows from the edge nearest its neighbor, so switching lists
+// reads as one marker sliding across.
+.work-toggle button {
+  position: relative;
+
+  &[aria-pressed='true'] {
+    box-shadow: none;
+  }
+
+  &:after {
+    content: '';
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    height: 2px;
+    background: palette(accent);
+    transform: scaleX(0);
+    transform-origin: right;
+    transition: transform 0.25s $ease;
+  }
+
+  &:last-child:after {
+    transform-origin: left;
+  }
+
+  &[aria-pressed='true']:after {
+    transform: scaleX(1);
+  }
+}
+
+@keyframes card-in {
+  from {
+    opacity: 0;
+    transform: translateY(0.5rem);
+  }
+}
+
+.work-card {
+  animation: card-in 0.4s $ease backwards;
+
+  // Only the first few are on screen, so only they need staggering.
+  @for $i from 2 through 4 {
+    &:nth-child(#{$i}) {
+      animation-delay: ($i - 1) * 0.06s;
+    }
+  }
+
+  img {
+    transition: box-shadow #{duration(transition)} ease-out;
+  }
+}
+
+// Touch screens fake hover on tap and then leave it stuck on.
+@media (hover: hover) {
+  .work-card:has(.work-card-link:hover) {
+    img {
+      box-shadow: 0 0 0 2px palette(accent);
+    }
+
+    .work-card-link {
+      color: palette(accent);
+    }
+  }
+}
+
+// The reset already zeroes durations. Delays need it too, or the entrance
+// would still hold content back for people who asked for no motion.
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-delay: 0s !important;
+    transition-delay: 0s !important;
+  }
+}

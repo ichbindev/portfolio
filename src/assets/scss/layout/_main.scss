@@ -31,6 +31,9 @@
     width: 40rem;
     max-width: 100%;
     background-color: color.adjust(palette(bg), $alpha: -0.15);
+    // Softens the photo's edges behind the text.
+    -webkit-backdrop-filter: blur(6px);
+    backdrop-filter: blur(6px);
     border-radius: size(border-radius);
     opacity: 0;
 
