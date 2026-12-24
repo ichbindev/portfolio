@@ -47,6 +47,8 @@ $palette: (
   bg-alt: #000000,
   bg-overlay: rgba(19, 21, 25, 0.5),
   bg-overlay-page: rgba(19, 21, 25, 0.65),
+  // The blue behind the avatar. Used sparingly: focus, selection, highlights.
+  accent: #65c9ff,
   fg: #ffffff,
   fg-bold: #ffffff,
   fg-light: rgba(255, 255, 255, 0.5),
