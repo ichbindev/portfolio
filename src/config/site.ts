@@ -3,11 +3,11 @@
  * was read through a `useStaticQuery` GraphQL query in the SEO component.
  */
 export const siteConfig = {
-  title: 'Chris Mlinac - Senior Product Engineer',
+  title: 'Chris Mlinac - Portfolio',
   titleTemplate: '%s',
   author: 'Christopher Mlinac',
   description:
-    'Chris Mlinac is a senior product engineer in Munich with over 10 years of experience, working full stack at a climate tech startup.',
+    'Portfolio of Chris Mlinac, a senior software engineer based in Munich, Germany.',
   /** No trailing slash. */
   siteUrl: 'https://www.mlin.ac',
   /**

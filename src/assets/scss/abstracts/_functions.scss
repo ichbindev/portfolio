@@ -14,8 +14,28 @@
   @return _token($font, $key, 'font');
 }
 
+/// Returns a colour as `var(--color-<key>)` rather than a literal, so themes
+/// can be overridden at runtime. See base/_tokens.scss, which emits the custom
+/// properties this refers to.
+///
+/// The key is still validated against `$palette`, so a typo fails the build
+/// instead of silently emitting a `var()` that resolves to nothing.
+///
+/// Because the result is a `var()` reference and not a colour, it cannot be
+/// passed to Sass colour functions such as `color.adjust`. Add a named token to
+/// `$palette` for a derived shade instead -- `bg-translucent` is the example.
 @function palette($key) {
-  @return _token($palette, $key, 'palette');
+  @if not map.has-key($palette, $key) {
+    @error 'Unknown palette token: #{$key}.';
+  }
+
+  @return var(--color-#{$key});
+}
+
+/// The raw colour map, for base/_tokens.scss to emit. Nothing else should need
+/// the literal values.
+@function palette-map() {
+  @return $palette;
 }
 
 @function size($key) {

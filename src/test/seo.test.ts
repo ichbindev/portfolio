@@ -20,7 +20,7 @@ describe('renderMetaTags', () => {
 
   it('falls back to the site title for unknown routes', () => {
     expect(renderMetaTags('/404')).toContain(
-      '<title>Chris Mlinac - Senior Product Engineer</title>'
+      '<title>Chris Mlinac - Portfolio</title>'
     );
   });
 

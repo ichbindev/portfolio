@@ -1,0 +1,22 @@
+@use '../abstracts' as *;
+
+// Publishes the Sass colour map as CSS custom properties.
+//
+// `$palette` stays the single source of truth; this loop is the only place the
+// literal values reach the stylesheet. `palette()` now returns
+// `var(--color-<key>)`, so every colour in the theme resolves here at runtime
+// instead of being inlined at build time.
+//
+// The point is that colours become overridable after the build: a media query,
+// a class on <html>, or a few lines of inline CSS can retheme the whole site
+// without recompiling. That is the prerequisite for honouring
+// `prefers-color-scheme`, which this theme currently cannot do at all because
+// every colour is frozen into the compiled output.
+//
+// Nothing consumes that yet -- this change only moves the values to where an
+// override can reach them.
+:root {
+  @each $name, $value in palette-map() {
+    --color-#{$name}: #{$value};
+  }
+}

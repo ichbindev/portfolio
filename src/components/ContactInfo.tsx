@@ -5,17 +5,8 @@ const ContactInfo = () => (
       Email: <a href="mailto:chris@mlin.ac">chris@mlin.ac</a>
     </div>
     <div>
-      Phone: <a href="tel:+15124360321">+1 (512) 436-0321</a>
-    </div>
-    <div>
-      LinkedIn:{' '}
-      <a
-        href="https://linkedin.com/in/cmlinac"
-        target="_blank"
-        rel="noreferrer"
-      >
-        cmlinac
-      </a>
+      Phone: +1<span> (512) </span>
+      <span>436-0321</span>
     </div>
     <div>
       Twitter:{' '}
