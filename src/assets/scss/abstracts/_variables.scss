@@ -61,4 +61,11 @@ $palette: (
   // the lightest backdrop it composites to, so it clears AA everywhere and
   // AAA over the usual background.
   accent-error: #ff8a8a,
+  // `bg` at 85%, for the article panel that floats over the background image.
+  // Previously computed inline with `color.adjust($alpha: -0.15)`, which only
+  // works on a literal colour and so could not survive the move to custom
+  // properties. Naming it keeps every colour reachable through `palette()`.
+  bg-translucent: rgba(27, 31, 34, 0.85),
+  // `bg` at 90%, for the close button that text scrolls under on phones.
+  bg-translucent-strong: rgba(27, 31, 34, 0.9),
 );
