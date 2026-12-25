@@ -38,3 +38,15 @@ body {
     }
   }
 }
+
+// The theme removed focus outlines without a replacement. :focus-visible keeps
+// the ring to keyboard users, so mouse clicks look the same as before.
+:focus-visible {
+  outline: 2px solid palette(accent);
+  outline-offset: 3px;
+}
+
+::selection {
+  background: palette(accent);
+  color: palette(bg);
+}

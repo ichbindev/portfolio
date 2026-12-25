@@ -33,7 +33,11 @@
     transition: background-color #{duration(bg)} ease-in-out;
     transition-delay: #{duration(intro)};
     background-image:
-      linear-gradient(to top, #{palette(bg-overlay)}, #{palette(bg-overlay)}),
+      linear-gradient(
+        to top,
+        #{palette(bg-overlay-page)},
+        #{palette(bg-overlay-page)}
+      ),
       url('/images/overlay.png');
     background-size:
       auto,

@@ -9,6 +9,9 @@ dist-server
 # Test output
 coverage
 
+# Local working notes, reports and screenshots
+.scratch/
+
 # Local env
 .env
 .env.local

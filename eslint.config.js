@@ -7,7 +7,7 @@ import jsxA11y from 'eslint-plugin-jsx-a11y';
 export default tseslint.config(
   // .claude/worktrees holds full repo copies; linting them means linting
   // stale duplicates (115 of 153 files, before this).
-  { ignores: ['dist', 'coverage', 'node_modules', '.claude'] },
+  { ignores: ['dist', 'coverage', 'node_modules', '.claude', '.scratch'] },
   {
     files: ['**/*.{ts,tsx}'],
     extends: [
