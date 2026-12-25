@@ -1,5 +1,4 @@
 import cvent from '../images/companies/cvent.webp';
-import tanso from '../images/companies/tanso.webp';
 import trove from '../images/companies/trove.webp';
 import vrbo from '../images/companies/vrbo.webp';
 import zenbusiness from '../images/companies/zenbusiness.webp';
@@ -8,20 +7,11 @@ import type { WorkItem } from '../types';
 
 const companies: WorkItem[] = [
   {
-    link: 'https://www.tanso.de/en',
-    image: tanso,
-    name: 'Tanso',
-    description:
-      'Tanso helps industrial companies measure and cut their carbon emissions, keep up with ESG and packaging rules, and produce reports that hold up in an audit. I work full stack, and I build the agent orchestration, skills and guardrails that help the whole engineering team ship better code with AI.',
-    tech: ['TypeScript', 'Next.js', 'Postgres', 'Claude', 'Cursor'],
-    id: 7,
-  },
-  {
     link: 'https://www.saffronsharklabs.com',
     image: saffronSharkLabs,
     name: 'Saffron Shark Labs',
     description:
-      "My own consulting business, building modern web applications for startups looking to get off the ground, including an EdTech startup's first product.",
+      "Saffron Shark Labs is a freelance web development business, specializing in developing modern web applications for startups looking to get off the ground. I'm currently working with an EdTech startup to launch their initial product offering. Check out Saffron Shark Labs and reach out if you need any web development services!",
     tech: [
       'Next.js',
       'TypeScript',
@@ -36,9 +26,9 @@ const companies: WorkItem[] = [
   {
     link: 'https://www.trove.com/',
     image: trove,
-    name: 'Trove',
+    name: 'Trove Recommerce',
     description:
-      'Trove builds resale and returns software for retail brands, so used and returned products get sold again instead of going to waste. I worked on the warehouse management system, plus admin tools for warehouse managers and customer service.',
+      'Trove creates scalable, branded resale solutions for brands, allowing them to create additional revenue by selling gently used product. I worked on their warehouse management SaaS solution, as well as administration tools used by warehouse managers and customer service.',
     tech: ['React', 'JavaScript', 'Node', 'Express', 'GraphQL', 'Postgres'],
     id: 0,
   },
@@ -47,7 +37,7 @@ const companies: WorkItem[] = [
     image: zenbusiness,
     name: 'ZenBusiness',
     description:
-      'ZenBusiness helps people start, protect and run a small business. I worked on customer registration, the business dashboards, and a custom chat tool that became the main way customers talked to us. I was promoted to Staff Engineer and led a team of six.',
+      'ZenBusiness helps customers go from idea to small business owner, with tools to create and register their business at the beginning and manage their business, from first sale to first employee and beyond. I worked on our customer registration page and business management dashboards, as well as our custom chat solution that became the go-to for customer interaction with our products.',
     tech: [
       'React',
       'JavaScript',
@@ -64,7 +54,7 @@ const companies: WorkItem[] = [
     image: cvent,
     name: 'Cvent',
     description:
-      'Cvent is an event platform for in-person, virtual and hybrid events. I worked on the custom website builder, the customer portal, and a tool for requesting one-on-one meetings.',
+      'Cvent is an all-in-one event management SaaS platform. I worked on the custom site builder, customizable customer portal, and a solution to allow customers to request 1-on-1 meetings with our clients.',
     tech: ['React', 'JavaScript', 'Java', 'C#', 'Postgres'],
     id: 2,
   },
@@ -73,7 +63,7 @@ const companies: WorkItem[] = [
     image: vrbo,
     name: 'Vrbo',
     description:
-      'Vrbo, part of Expedia, is a marketplace for vacation rentals. I worked on machine translation, image storage and serving, destination landing pages, and the service behind all of the property content.',
+      'Vrbo, an Expedia brand, is a marketplace for full-property vacation rentals. You may know it as Vrbo, HomeAway, FeWo-Direkt, or many other of their global brands. I worked on a large variety of products here, including machine translation solutions, image storage and serving, destination specific landing pages, and the service that served all content related to the vacation rental properties.',
     tech: ['Java', 'Spring', 'Mongo', 'Scala', 'Python'],
     id: 3,
   },

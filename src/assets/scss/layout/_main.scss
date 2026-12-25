@@ -1,4 +1,3 @@
-@use 'sass:color';
 @use '../abstracts' as *;
 
 ///
@@ -30,7 +29,7 @@
     position: relative;
     width: 40rem;
     max-width: 100%;
-    background-color: color.adjust(palette(bg), $alpha: -0.15);
+    background-color: palette(bg-translucent);
     // Softens the photo's edges behind the text.
     -webkit-backdrop-filter: blur(6px);
     backdrop-filter: blur(6px);
