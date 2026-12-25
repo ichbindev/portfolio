@@ -56,6 +56,12 @@
     background-size: cover;
     background-repeat: no-repeat;
     z-index: 1;
+
+    // The center of the same photo at full height. A portrait phone only
+    // ever shows that part, so it looks the same for less download.
+    @media (orientation: portrait) and (max-width: 736px) {
+      background-image: url('/images/bg-portrait.webp');
+    }
   }
 
   .body.is-article-visible & {
