@@ -10,6 +10,7 @@ const Intro = ({ article, articleTimeout, close }: ArticleProps) => {
       }`}
       style={{ display: 'none' }}
     >
+      {close}
       <h2 className="major">Intro</h2>
       <span className="image main">
         <img
@@ -41,7 +42,6 @@ const Intro = ({ article, articleTimeout, close }: ArticleProps) => {
         working on my German, or listening to podcasts about movies I've never
         seen. Home is my wife, Haley, and our cats, Jackson and Johnny.
       </p>
-      {close}
     </article>
   );
 };

@@ -24,6 +24,12 @@
     font-weight: font(weight-medium);
     margin-bottom: 0;
     text-transform: uppercase;
+
+    @include breakpoint(small) {
+      font-size: 0.75rem;
+      // Balances the trailing letter-spacing, so the line sits centered.
+      text-indent: font(letter-spacing);
+    }
   }
 
   .body.is-article-visible & {

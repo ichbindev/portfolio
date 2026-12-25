@@ -21,6 +21,9 @@
   @include breakpoint(xsmall) {
     button {
       flex: 1;
+      // Lets "Companies" fit beside "Projects" at 320px.
+      min-width: 0;
+      padding: 0 0.5rem;
     }
   }
 }
@@ -80,6 +83,19 @@
   // Sits above the card-wide link so it stays clickable.
   .icon {
     z-index: 1;
+
+    // A 44px hit area around the small glyph, without moving it.
+    @include breakpoint(small) {
+      &::before {
+        content: '';
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        width: 2.75rem;
+        height: 2.75rem;
+        transform: translate(-50%, -50%);
+      }
+    }
   }
 
   .work-card-tech {

@@ -20,7 +20,7 @@ const LINKS: {
 ];
 
 const Social = () => (
-  <ul className="icons" style={{ margin: 0 }}>
+  <ul className="icons social">
     {LINKS.map(({ href, label, Icon }) => (
       <li key={label}>
         <a href={href} className="icon" aria-label={label}>

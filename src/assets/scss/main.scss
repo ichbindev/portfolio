@@ -5,6 +5,7 @@
 */
 
 // Base.
+@use 'base/tokens';
 @use 'base/reset';
 @use 'base/page';
 @use 'base/typography';
@@ -25,3 +26,6 @@
 @use 'layout/header';
 @use 'layout/main';
 @use 'layout/footer';
+
+// Last, so it can override the theme's own transitions.
+@use 'layout/motion';

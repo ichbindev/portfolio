@@ -71,7 +71,27 @@ ul {
         &:active {
           background-color: palette(border-bg-alt);
         }
+
+        @include breakpoint(small) {
+          height: 2.75rem;
+          line-height: 2.75rem;
+          width: 2.75rem;
+        }
       }
+    }
+  }
+
+  // The footer icons. Where the page is short they would otherwise sit flush
+  // against the nav or the open panel.
+  &.social {
+    margin: 0;
+
+    @include breakpoint(small) {
+      margin-top: 2rem;
+    }
+
+    @media screen and (max-height: 500px) and (orientation: landscape) {
+      margin-top: 2rem;
     }
   }
 

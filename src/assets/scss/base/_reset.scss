@@ -9,100 +9,113 @@
 // Behaviour the theme depends on is preserved deliberately — see the notes on
 // each block. The rules are wrapped in `:where()` so the reset contributes zero
 // specificity and theme rules always win without needing to out-specify it.
+//
+// The rules also sit in a `reset` cascade layer. Because this is the first
+// layer the stylesheet creates and every other partial is unlayered, and
+// unlayered styles always beat layered ones, the reset can no longer outrank a
+// theme rule at any specificity. That is a structural guarantee rather than the
+// convention `:where()` relies on, and it is what the previous reset got wrong:
+// zeroing `border` on `div` was load-bearing precisely because the reset and
+// the theme were competing in one flat cascade.
+//
+// Both mechanisms are kept. `:where()` still governs conflicts *within* the
+// reset, and keeps it well-behaved if the layer is ever removed.
 
-/* Box model */
-*,
-*::before,
-*::after {
-  box-sizing: border-box;
-}
-
-/* Strip the UA's default spacing and type scale.
-   The theme sets its own in base/_typography.scss, and relies on `font:
-   inherit` so headings, form controls and table cells all start from the body
-   font rather than the UA's. */
-:where(
-  body,
-  h1, h2, h3, h4, h5, h6,
-  p, blockquote, pre,
-  dl, dd, ol, ul, li, menu,
-  figure, figcaption,
-  fieldset, legend,
-  table, caption, th, td,
-  hr
-) {
-  margin: 0;
-  padding: 0;
-}
-
-// `div` and `span` matter here: #header .content sets only `border-top-width`
-// and `border-bottom-width` on top of `border-style: solid`, and relies on the
-// reset to have zeroed the left and right. Drop them and the UA's `medium`
-// (3px) default reappears down each side of the header.
-:where(
-  html, body, div, span,
-  h1, h2, h3, h4, h5, h6,
-  p, blockquote, pre,
-  a, abbr, address, cite, code, del, dfn, em, img, ins, kbd, q, s, samp,
-  small, strong, sub, sup, var, b, u, i, mark, time, output, ruby,
-  dl, dt, dd, ol, ul, li,
-  // Form controls were absent from the old Meyer reset, so `button` fell back
-  // to the UA font. components/_button.scss sets size, weight and tracking but
-  // never family, which left the Work toggle rendering in Arial while the rest
-  // of the page used Source Sans Pro. Inheriting here fixes that.
-  fieldset, form, label, legend, button, input, select, textarea,
-  table, caption, tbody, tfoot, thead, tr, th, td,
-  article, aside, canvas, details, embed, figure, figcaption, footer,
-  header, hgroup, menu, nav, section, summary, audio, video, iframe, object
-) {
-  border: 0;
-  font: inherit;
-  font-size: 100%;
-  vertical-align: baseline;
-}
-
-/* The theme styles every list itself and never wants UA bullets. */
-:where(ol, ul, menu) {
-  list-style: none;
-}
-
-/* The theme supplies its own quotation marks where it wants them. */
-:where(blockquote, q) {
-  quotes: none;
-
-  &::before,
-  &::after {
-    content: none;
-  }
-}
-
-:where(table) {
-  border-collapse: collapse;
-  border-spacing: 0;
-}
-
-:where(body) {
-  // The theme sets real line heights per element in base/_typography.scss;
-  // this is the inherited floor, as it was under the old reset.
-  line-height: 1;
-
-  // Stops mobile WebKit/Blink inflating text in landscape. `100%` is the
-  // standardised spelling of what the old reset wrote as `none`, and unlike
-  // `none` it leaves the user's own pinch-zoom alone.
-  -webkit-text-size-adjust: 100%;
-  text-size-adjust: 100%;
-}
-
-/* Honour an explicit request for less motion. The theme animates panel
-   transitions and the background fade on load; this is additive and changes
-   nothing for users who have not asked for it. */
-@media (prefers-reduced-motion: reduce) {
+@layer reset {
+  /* Box model */
   *,
   *::before,
   *::after {
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: 0.01ms !important;
-    scroll-behavior: auto !important;
+    box-sizing: border-box;
+  }
+
+  /* Strip the UA's default spacing and type scale.
+     The theme sets its own in base/_typography.scss, and relies on `font:
+     inherit` so headings, form controls and table cells all start from the body
+     font rather than the UA's. */
+  :where(
+    body,
+    h1, h2, h3, h4, h5, h6,
+    p, blockquote, pre,
+    dl, dd, ol, ul, li, menu,
+    figure, figcaption,
+    fieldset, legend,
+    table, caption, th, td,
+    hr
+  ) {
+    margin: 0;
+    padding: 0;
+  }
+
+  // `div` and `span` matter here: #header .content sets only `border-top-width`
+  // and `border-bottom-width` on top of `border-style: solid`, and relies on the
+  // reset to have zeroed the left and right. Drop them and the UA's `medium`
+  // (3px) default reappears down each side of the header.
+  :where(
+    html, body, div, span,
+    h1, h2, h3, h4, h5, h6,
+    p, blockquote, pre,
+    a, abbr, address, cite, code, del, dfn, em, img, ins, kbd, q, s, samp,
+    small, strong, sub, sup, var, b, u, i, mark, time, output, ruby,
+    dl, dt, dd, ol, ul, li,
+    // Form controls were absent from the old Meyer reset, so `button` fell back
+    // to the UA font. components/_button.scss sets size, weight and tracking but
+    // never family, which left the Work toggle rendering in Arial while the rest
+    // of the page used Source Sans Pro. Inheriting here fixes that.
+    fieldset, form, label, legend, button, input, select, textarea,
+    table, caption, tbody, tfoot, thead, tr, th, td,
+    article, aside, canvas, details, embed, figure, figcaption, footer,
+    header, hgroup, menu, nav, section, summary, audio, video, iframe, object
+  ) {
+    border: 0;
+    font: inherit;
+    font-size: 100%;
+    vertical-align: baseline;
+  }
+
+  /* The theme styles every list itself and never wants UA bullets. */
+  :where(ol, ul, menu) {
+    list-style: none;
+  }
+
+  /* The theme supplies its own quotation marks where it wants them. */
+  :where(blockquote, q) {
+    quotes: none;
+
+    &::before,
+    &::after {
+      content: none;
+    }
+  }
+
+  :where(table) {
+    border-collapse: collapse;
+    border-spacing: 0;
+  }
+
+  :where(body) {
+    // The theme sets real line heights per element in base/_typography.scss;
+    // this is the inherited floor, as it was under the old reset.
+    line-height: 1;
+
+    // Stops mobile WebKit/Blink inflating text in landscape. `100%` is the
+    // standardised spelling of what the old reset wrote as `none`, and unlike
+    // `none` it leaves the user's own pinch-zoom alone.
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+  }
+
+  /* Honour an explicit request for less motion. The theme animates panel
+     transitions and the background fade on load; this is additive and changes
+     nothing for users who have not asked for it. */
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
   }
 }

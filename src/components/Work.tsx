@@ -23,6 +23,7 @@ const Work = ({ article, articleTimeout, close }: ArticleProps) => {
       }`}
       style={{ display: 'none' }}
     >
+      {close}
       <h2 className="major">Work</h2>
       <div className="work-toggle" role="group" aria-label="Show">
         {VIEWS.map(({ id, label }) => (
@@ -43,7 +44,6 @@ const Work = ({ article, articleTimeout, close }: ArticleProps) => {
           <Project key={id} {...item} />
         ))}
       </ul>
-      {close}
     </article>
   );
 };
