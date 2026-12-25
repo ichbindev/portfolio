@@ -1,5 +1,5 @@
 import { describe, it, expect, beforeEach, afterEach, vi } from 'vitest';
-import { act, screen } from '@testing-library/react';
+import { act, fireEvent, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { renderAt } from './utils';
 
@@ -82,18 +82,50 @@ describe('home page article interactions', () => {
     expect(workArticle()).not.toHaveClass('active');
   });
 
-  it('closes the open article when clicking outside the wrapper', async () => {
+  // #main fills the page around a short panel, so it has to count as outside.
+  it.each(['#wrapper', '#main'])(
+    'closes the open article when clicking %s around it',
+    async (selector) => {
+      renderAt('/');
+      await openArticle(user);
+
+      await user.click(document.querySelector(selector) as Element);
+      await settle();
+
+      expect(workArticle()).not.toHaveClass('active');
+    }
+  );
+
+  it('stays open when clicking inside the article', async () => {
     renderAt('/');
     await openArticle(user);
 
-    await act(async () => {
-      document.body.dispatchEvent(
-        new MouseEvent('mousedown', { bubbles: true })
-      );
-    });
+    await user.click(workArticle()?.querySelector('h2') as Element);
     await settle();
 
-    expect(workArticle()).not.toHaveClass('active');
+    expect(workArticle()).toHaveClass('active');
+  });
+
+  it('stays open when a drag starts inside and ends outside', async () => {
+    renderAt('/');
+    await openArticle(user);
+
+    // The browser sends the click to the closest shared ancestor.
+    const wrapper = document.querySelector('#wrapper') as Element;
+    fireEvent.pointerDown(workArticle()?.querySelector('h2') as Element);
+    fireEvent.pointerUp(wrapper);
+    fireEvent.click(wrapper);
+    await settle();
+
+    expect(workArticle()).toHaveClass('active');
+  });
+
+  it('stays open after a double click on the nav', async () => {
+    renderAt('/');
+    await user.dblClick(screen.getByRole('button', { name: 'Work' }));
+    await settle();
+
+    expect(workArticle()).toHaveClass('active');
   });
 
   it('opens straight to the contact article on /contact', async () => {
