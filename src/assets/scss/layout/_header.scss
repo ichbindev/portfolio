@@ -302,4 +302,15 @@
       }
     }
   }
+
+  // Phones held sideways: keeps the nav above the fold. Both limits, so a
+  // short desktop window is left alone.
+  @media screen and (max-width: 736px) and (max-height: 500px) and (orientation: landscape) {
+    .content {
+      .inner {
+        padding-top: 1.25rem;
+        padding-bottom: 1.25rem;
+      }
+    }
+  }
 }

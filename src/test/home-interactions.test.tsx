@@ -22,11 +22,14 @@ describe('home page article interactions', () => {
 
   beforeEach(() => {
     vi.useFakeTimers({ shouldAdvanceTime: true });
+    // jsdom has no layout, so it does not implement scrolling.
+    vi.spyOn(window, 'scrollTo').mockImplementation(() => {});
     user = userEvent.setup({ advanceTimers: vi.advanceTimersByTime });
   });
 
   afterEach(() => {
     vi.useRealTimers();
+    vi.restoreAllMocks();
   });
 
   it('opens an article from the header nav', async () => {
@@ -48,6 +51,19 @@ describe('home page article interactions', () => {
     await settle();
 
     expect(workArticle()).not.toHaveClass('active');
+  });
+
+  // The close control follows the reader down a panel, so closing part way is
+  // normal and must not leave the next view scrolled.
+  it('returns to the top when a panel opens and when it closes', async () => {
+    renderAt('/');
+    await openArticle(user);
+    expect(window.scrollTo).toHaveBeenCalledTimes(1);
+    expect(window.scrollTo).toHaveBeenLastCalledWith(0, 0);
+
+    await user.keyboard('{Escape}');
+    await settle();
+    expect(window.scrollTo).toHaveBeenCalledTimes(2);
   });
 
   /**
