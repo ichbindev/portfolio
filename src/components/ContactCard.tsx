@@ -20,10 +20,10 @@ const ContactCard = ({ article, articleTimeout, close }: ArticleProps) => {
       }`}
       style={{ display: 'none' }}
     >
+      {!isStandaloneContactPage && close}
       <h2 className="major">Contact</h2>
       <ContactForm />
       <ContactInfo />
-      {!isStandaloneContactPage && close}
     </article>
   );
 };

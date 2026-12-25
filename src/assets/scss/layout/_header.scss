@@ -239,6 +239,24 @@
 
       p {
         line-height: 1.875;
+        text-indent: font(letter-spacing);
+      }
+    }
+
+    // Balances the trailing letter-spacing, so the text sits centered.
+    h1 {
+      text-indent: font(letter-spacing-heading);
+    }
+
+    // Narrow enough for all four to share a row just above xsmall.
+    nav {
+      ul {
+        li {
+          button {
+            min-width: 6.75rem;
+            padding: 0 0.75rem 0 (0.75rem + font(letter-spacing));
+          }
+        }
       }
     }
   }
@@ -248,7 +266,8 @@
 
     .content {
       .inner {
-        padding: 2.5rem 0;
+        // Tight enough that the whole nav clears the fold on a small phone.
+        padding: 1.75rem 0;
       }
     }
 
@@ -266,7 +285,8 @@
             border-top: 0;
           }
 
-          a {
+          // The whole stacked cell is the target, not just its middle.
+          button {
             height: 3rem;
             line-height: 3rem;
             min-width: 0;

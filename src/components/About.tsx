@@ -9,6 +9,7 @@ const About = ({ article, articleTimeout, close }: ArticleProps) => {
       }`}
       style={{ display: 'none' }}
     >
+      {close}
       <h2 className="major">About</h2>
       <p>
         I started programming in 7th grade, on a graphing calculator. First came
@@ -56,7 +57,6 @@ const About = ({ article, articleTimeout, close }: ArticleProps) => {
         get to do my favorite part of the job: helping the engineers around me
         grow.
       </p>
-      {close}
     </article>
   );
 };

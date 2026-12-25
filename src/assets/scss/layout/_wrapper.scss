@@ -30,6 +30,9 @@
 
   @include breakpoint(small) {
     padding: 2rem 1rem;
+    // 100vh is the height with the browser toolbar hidden, which pushes the
+    // footer under it. The 100vh above stays as the fallback.
+    min-height: 100svh;
   }
 
   @include breakpoint(xsmall) {
@@ -38,5 +41,14 @@
 
   &.page {
     justify-content: center;
+
+    // Wrapped lines stay centered with the rest; cards keep left-aligned text.
+    @include breakpoint(small) {
+      text-align: center;
+
+      article {
+        text-align: left;
+      }
+    }
   }
 }
