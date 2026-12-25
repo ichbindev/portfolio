@@ -32,6 +32,13 @@
   @return var(--color-#{$key});
 }
 
+/// Returns the literal colour, for the one place `var()` cannot reach: an SVG
+/// inside `url()` is a separate document and never sees the page's custom
+/// properties. Use `palette()` everywhere else.
+@function palette-literal($key) {
+  @return _token($palette, $key, 'palette');
+}
+
 /// The raw colour map, for base/_tokens.scss to emit. Nothing else should need
 /// the literal values.
 @function palette-map() {
@@ -69,6 +76,10 @@
 /// Percent-encodes an inline SVG for use in url(). Keeps the close button's
 /// cross as markup rather than a committed asset.
 @function svg-url($svg) {
+  @if string.index($svg, 'var(') {
+    @error 'svg-url() cannot use var(). Use palette-literal() for colours.';
+  }
+
   $svg: str-replace($svg, '"', "'");
   $svg: str-replace($svg, '%', '%25');
   $svg: str-replace($svg, '<', '%3C');
