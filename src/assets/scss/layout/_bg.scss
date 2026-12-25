@@ -31,7 +31,6 @@
 
   &:before {
     transition: background-color #{duration(bg)} ease-in-out;
-    transition-delay: #{duration(intro)};
     background-image:
       linear-gradient(
         to top,
