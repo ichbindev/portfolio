@@ -67,6 +67,12 @@
     border: solid size(border-width) palette(border);
     border-radius: 100%;
 
+    // Opts out of the global dotted link underline, which showed up as a
+    // stray line below the avatar.
+    a {
+      border-bottom: 0;
+    }
+
     .icon {
       &:before {
         font-size: 2rem;

@@ -108,7 +108,7 @@ const HomePage = ({ article: initialArticle = '' }: HomePageProps) => {
   }, [isArticleVisible, handleCloseArticle]);
 
   return (
-    <Layout>
+    <Layout bare>
       <div
         className={`body ${loading} ${isArticleVisible ? 'is-article-visible' : ''}`}
       >

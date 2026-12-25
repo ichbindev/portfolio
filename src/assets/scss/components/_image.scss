@@ -14,21 +14,6 @@
   display: inline-block;
   position: relative;
 
-  &:before {
-    pointer-events: none;
-    background-image: url('/images/overlay.png');
-    background-color: palette(bg-overlay);
-    border-radius: size(border-radius);
-    content: '';
-    display: block;
-    height: 100%;
-    left: 0;
-    opacity: 0.5;
-    position: absolute;
-    top: 0;
-    width: 100%;
-  }
-
   img {
     border-radius: size(border-radius);
     display: block;

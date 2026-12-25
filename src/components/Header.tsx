@@ -18,10 +18,7 @@ interface HeaderProps {
 const Header = ({ onOpenArticle, timeout }: HeaderProps) => (
   <header id="header" style={timeout ? { display: 'none' } : {}}>
     <div className="logo">
-      <a
-        href="https://www.github.com/ichbindev"
-        style={{ textDecoration: 'none' }}
-      >
+      <a href="https://www.github.com/ichbindev">
         <img
           src={avatar}
           alt="animated headshot of myself, a white man with brown hair and a beard, wearing a blue hoodie"
@@ -32,7 +29,7 @@ const Header = ({ onOpenArticle, timeout }: HeaderProps) => (
     <div className="content">
       <div className="inner">
         <h1>Chris Mlinac</h1>
-        <p style={{ width: '50%', margin: '0 auto' }}>Full Stack Developer</p>
+        <p>Full Stack Developer</p>
       </div>
     </div>
     <nav>

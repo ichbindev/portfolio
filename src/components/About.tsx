@@ -7,7 +7,7 @@ const About = ({ article, articleTimeout, close }: ArticleProps) => {
       className={`${article === 'about' ? 'active' : ''} ${
         articleTimeout ? 'timeout' : ''
       }`}
-      style={{ display: 'none', textIndent: '1rem' }}
+      style={{ display: 'none' }}
     >
       <h2 className="major">About</h2>
       <p>
