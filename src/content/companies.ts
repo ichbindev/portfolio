@@ -1,4 +1,5 @@
 import cvent from '../images/companies/cvent.webp';
+import tanso from '../images/companies/tanso.webp';
 import trove from '../images/companies/trove.webp';
 import vrbo from '../images/companies/vrbo.webp';
 import zenbusiness from '../images/companies/zenbusiness.webp';
@@ -6,6 +7,15 @@ import saffronSharkLabs from '../images/companies/saffronSharkLabs.webp';
 import type { WorkItem } from '../types';
 
 const companies: WorkItem[] = [
+  {
+    link: 'https://www.tanso.de/en',
+    image: tanso,
+    name: 'Tanso',
+    description:
+      'Tanso helps industrial companies measure and cut their carbon emissions, keep up with ESG and packaging rules, and produce reports that hold up in an audit. I work full stack, and I build the agent orchestration, skills and guardrails that help the whole engineering team ship better code with AI.',
+    tech: ['TypeScript', 'Next.js', 'Postgres', 'Claude', 'Cursor'],
+    id: 7,
+  },
   {
     link: 'https://www.saffronsharklabs.com',
     image: saffronSharkLabs,
@@ -26,9 +36,9 @@ const companies: WorkItem[] = [
   {
     link: 'https://www.trove.com/',
     image: trove,
-    name: 'Trove Recommerce',
+    name: 'Trove',
     description:
-      'Trove runs branded resale programs, so brands can sell gently used products instead of losing them to landfill. I worked on the warehouse management software, plus admin tools for warehouse managers and customer service.',
+      'Trove builds resale and returns software for retail brands, so used and returned products get sold again instead of going to waste. I worked on the warehouse management system, plus admin tools for warehouse managers and customer service.',
     tech: ['React', 'JavaScript', 'Node', 'Express', 'GraphQL', 'Postgres'],
     id: 0,
   },
@@ -37,7 +47,7 @@ const companies: WorkItem[] = [
     image: zenbusiness,
     name: 'ZenBusiness',
     description:
-      'ZenBusiness helps people start and run a small business, from registration to first sale to first employee. I worked on customer registration, the business dashboards, and a custom chat tool that became the main way customers talked to us.',
+      'ZenBusiness helps people start, protect and run a small business. I worked on customer registration, the business dashboards, and a custom chat tool that became the main way customers talked to us. I was promoted to Staff Engineer and led a team of six.',
     tech: [
       'React',
       'JavaScript',
@@ -54,7 +64,7 @@ const companies: WorkItem[] = [
     image: cvent,
     name: 'Cvent',
     description:
-      'Cvent is an all-in-one event management platform. I worked on the custom website builder, the customer portal, and a tool for requesting one-on-one meetings.',
+      'Cvent is an event platform for in-person, virtual and hybrid events. I worked on the custom website builder, the customer portal, and a tool for requesting one-on-one meetings.',
     tech: ['React', 'JavaScript', 'Java', 'C#', 'Postgres'],
     id: 2,
   },
