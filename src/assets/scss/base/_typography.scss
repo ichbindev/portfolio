@@ -16,12 +16,10 @@ html {
     font-size: 12pt;
   }
 
+  // 16px. Phones are read up close but not that close, and iOS Safari zooms
+  // the page when a focused field is any smaller.
   @include breakpoint(small) {
-    font-size: 11pt;
-  }
-
-  @include breakpoint(xxsmall) {
-    font-size: 10pt;
+    font-size: 12pt;
   }
 }
 
@@ -47,6 +45,29 @@ a {
 
   &:hover {
     border-bottom-color: transparent;
+  }
+}
+
+// Contact details are stacked links, so each needs a finger-sized row. The
+// underline moves from the border to the text so padding does not push it away.
+.contact-row {
+  @include breakpoint(small) {
+    a {
+      display: inline-block;
+      padding: 0.6rem 0;
+      border-bottom: 0;
+      text-decoration: underline dotted palette(fg-light);
+      text-underline-offset: 0.3em;
+
+      &:hover {
+        text-decoration-color: transparent;
+      }
+    }
+
+    // Rows without a link keep the same rhythm.
+    &:not(:has(a)) {
+      padding: 0.6rem 0;
+    }
   }
 }
 

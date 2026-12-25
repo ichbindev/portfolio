@@ -66,4 +66,6 @@ $palette: (
   // works on a literal colour and so could not survive the move to custom
   // properties. Naming it keeps every colour reachable through `palette()`.
   bg-translucent: rgba(27, 31, 34, 0.85),
+  // `bg` at 90%, for the close button that text scrolls under on phones.
+  bg-translucent-strong: rgba(27, 31, 34, 0.9),
 );

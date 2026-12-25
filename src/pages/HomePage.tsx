@@ -11,6 +11,13 @@ const LOADING_DELAY = 100;
 const TIMEOUT_DELAY = 250;
 const ARTICLE_TIMEOUT_DELAY = 275;
 
+/**
+ * Runs just before the header and panel swap, while both are faded out. On a
+ * phone either can be taller than the screen, and the browser would otherwise
+ * carry the old scroll position over and open a panel below its heading.
+ */
+const scrollToTop = () => window.scrollTo(0, 0);
+
 interface HomePageProps {
   /** Opens straight to this article, used by the /contact route. */
   article?: ArticleName;
@@ -70,7 +77,10 @@ const HomePage = ({ article: initialArticle = '' }: HomePageProps) => {
     (next: ArticleName) => {
       setIsArticleVisible(true);
       setArticle(next);
-      schedule(() => setTimeoutFlag(true), TIMEOUT_DELAY);
+      schedule(() => {
+        scrollToTop();
+        setTimeoutFlag(true);
+      }, TIMEOUT_DELAY);
       schedule(() => setArticleTimeout(true), ARTICLE_TIMEOUT_DELAY);
     },
     [schedule]
@@ -78,7 +88,10 @@ const HomePage = ({ article: initialArticle = '' }: HomePageProps) => {
 
   const handleCloseArticle = useCallback(() => {
     setArticleTimeout(false);
-    schedule(() => setTimeoutFlag(false), TIMEOUT_DELAY);
+    schedule(() => {
+      scrollToTop();
+      setTimeoutFlag(false);
+    }, TIMEOUT_DELAY);
     schedule(() => {
       setIsArticleVisible(false);
       setArticle('');
