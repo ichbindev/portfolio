@@ -1,5 +1,4 @@
 import { useEffect } from 'react';
-import type { Ref } from 'react';
 import Intro from './Intro';
 import Work from './Work';
 import About from './About';
@@ -11,8 +10,6 @@ interface MainProps {
   articleTimeout: boolean;
   timeout: boolean;
   onCloseArticle: () => void;
-  /** React 19 passes `ref` as an ordinary prop to function components. */
-  ref?: Ref<HTMLDivElement>;
 }
 
 const Main = ({
@@ -20,7 +17,6 @@ const Main = ({
   articleTimeout,
   timeout,
   onCloseArticle,
-  ref,
 }: MainProps) => {
   /**
    * The class version defined `handleKeyDown` as a local const inside
@@ -63,11 +59,7 @@ const Main = ({
   const articleProps = { article, articleTimeout, close };
 
   return (
-    <div
-      ref={ref}
-      id="main"
-      style={timeout ? { display: 'flex' } : { display: 'none' }}
-    >
+    <div id="main" style={timeout ? { display: 'flex' } : { display: 'none' }}>
       <Intro {...articleProps} />
       <Work {...articleProps} />
       <About {...articleProps} />

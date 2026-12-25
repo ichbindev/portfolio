@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
+import type { MouseEvent } from 'react';
 import Layout from '../components/Layout';
 import Header from '../components/Header';
 import Main from '../components/Main';
@@ -17,6 +18,9 @@ const ARTICLE_TIMEOUT_DELAY = 275;
  * carry the old scroll position over and open a panel below its heading.
  */
 const scrollToTop = () => window.scrollTo(0, 0);
+
+const isOutsidePanel = (target: EventTarget) =>
+  target instanceof Element && !target.closest('article');
 
 interface HomePageProps {
   /** Opens straight to this article, used by the /contact route. */
@@ -43,7 +47,7 @@ const HomePage = ({ article: initialArticle = '' }: HomePageProps) => {
   const [article, setArticle] = useState<ArticleName>(initialArticle);
   const [loading, setLoading] = useState('is-loading');
 
-  const wrapperRef = useRef<HTMLDivElement>(null);
+  const pressStartedOutside = useRef(false);
   /**
    * The staged open/close transitions used to leak: the class component fired
    * nested setTimeouts that nothing ever cleared. Track them so unmount can.
@@ -107,28 +111,44 @@ const HomePage = ({ article: initialArticle = '' }: HomePageProps) => {
     schedule(() => setArticleTimeout(true), ARTICLE_TIMEOUT_DELAY);
   }, [initialArticle, schedule]);
 
-  useEffect(() => {
-    const handleClickOutside = (event: MouseEvent) => {
-      const wrapper = wrapperRef.current;
-      if (!wrapper || wrapper.contains(event.target as Node)) return;
-      if (isArticleVisible) {
-        handleCloseArticle();
-      }
-    };
-
-    document.addEventListener('mousedown', handleClickOutside);
-    return () => document.removeEventListener('mousedown', handleClickOutside);
-  }, [isArticleVisible, handleCloseArticle]);
+  /**
+   * Closes on a click anywhere but the panel. Measured against the article and
+   * not #main, which stretches to fill the page around a short panel.
+   *
+   * This is a click on an element and not a mousedown on the document because
+   * iOS Safari sends no mouse events for a tap on plain content unless
+   * something below the document listens for them. A click also fires when a
+   * drag, such as selecting text, starts in the panel and ends outside it, so
+   * the press has to have started outside too.
+   *
+   * Ignored until the panel is fully open, so that a double click on the nav
+   * does not open a panel and close it again.
+   */
+  const handleClickOutside = (event: MouseEvent<HTMLDivElement>) => {
+    const startedOutside = pressStartedOutside.current;
+    pressStartedOutside.current = false;
+    if (articleTimeout && startedOutside && isOutsidePanel(event.target)) {
+      handleCloseArticle();
+    }
+  };
 
   return (
     <Layout bare>
       <div
         className={`body ${loading} ${isArticleVisible ? 'is-article-visible' : ''}`}
       >
-        <div id="wrapper">
+        {/* A pointer shortcut only: Escape and the close control are the
+            keyboard ways out of a panel. */}
+        {/* eslint-disable-next-line jsx-a11y/click-events-have-key-events, jsx-a11y/no-static-element-interactions */}
+        <div
+          id="wrapper"
+          onPointerDown={(event) => {
+            pressStartedOutside.current = isOutsidePanel(event.target);
+          }}
+          onClick={handleClickOutside}
+        >
           <Header onOpenArticle={handleOpenArticle} timeout={timeout} />
           <Main
-            ref={wrapperRef}
             timeout={timeout}
             articleTimeout={articleTimeout}
             article={article}
