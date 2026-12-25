@@ -40,10 +40,10 @@ const About = ({ article, articleTimeout, close }: ArticleProps) => {
         reorganization I was the team's Engineering Manager too.
       </p>
       <p>
-        At Trove Recommerce I worked across the stack on warehouse software for
-        resale, which keeps used clothing out of the landfill. I built tools
-        that warehouse staff use to pick and ship orders, and admin tools for
-        moving items between warehouses.
+        At Trove I worked across the stack on warehouse software for resale,
+        which gives used products a second life. I built tools that warehouse
+        staff use to pick and ship orders, and admin tools for moving items
+        between warehouses.
       </p>
       <p>
         Then my wife and I made a move we'd been planning for years, from Austin
@@ -51,10 +51,11 @@ const About = ({ article, articleTimeout, close }: ArticleProps) => {
         paperwork, and steadily better German.
       </p>
       <p>
-        Now I'm at Tanso, building sustainability and carbon accounting software
-        for manufacturers. The work matters, I learn from the team, and I still
-        get to do my favorite part of the job: helping the engineers around me
-        grow.
+        Now I'm at Tanso, building carbon accounting and ESG software for
+        manufacturers. I also work on how we use AI to write code: agent
+        orchestration, shared skills, and the guardrails that keep quality up.
+        It's a new version of my favorite part of the job, helping the engineers
+        around me do better work.
       </p>
       {close}
     </article>
