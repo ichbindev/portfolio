@@ -1,46 +1,49 @@
 import { GitHubIcon } from './icons/BrandIcons';
 import type { WorkItem } from '../types';
 
-// Was `paddingRight: '0 0.25rem'`, which is two values on a single-value
-// property and was therefore ignored, leaving the icon flush against the name.
-const linkStyle = { marginRight: '0.4rem' };
+type ProjectProps = Omit<WorkItem, 'id'>;
 
-type ProjectProps = Pick<WorkItem, 'link' | 'image' | 'name'> & {
-  code?: string;
-  onHover: () => void;
-};
-
-const Project = ({ link, image, name, code, onHover }: ProjectProps) => (
-  // No ARIA role: this is a card containing a link, not a tooltip. The old
-  // role="tooltip" told assistive tech it was a popup describing another
-  // element. onFocus is kept alongside onMouseEnter so keyboard users moving
-  // through the links get the same description updates; focusin bubbles, so it
-  // fires for the links inside.
-  <div
-    className="project"
-    style={{ margin: '1rem auto' }}
-    onMouseEnter={onHover}
-    onFocus={onHover}
-  >
-    <a href={link} target="_blank" rel="noreferrer">
-      <img src={image} alt={name} style={{ width: '220px', height: '110px' }} />
-    </a>
-    <h4>
-      {code ? (
-        <a
-          href={code}
-          style={linkStyle}
-          className="icon"
-          target="_blank"
-          rel="noreferrer"
-          aria-label={`${name} source code on GitHub`}
-        >
-          <GitHubIcon />
-        </a>
-      ) : null}
-      {name}
-    </h4>
-  </div>
+const Project = ({
+  link,
+  image,
+  name,
+  description,
+  tech,
+  code,
+}: ProjectProps) => (
+  <li className="work-card">
+    {/* Decorative: the heading right beside it already names the item. */}
+    <img src={image} alt="" width={220} height={110} />
+    <div className="work-card-body">
+      <h3>
+        {link ? (
+          <a
+            className="work-card-link"
+            href={link}
+            target="_blank"
+            rel="noreferrer"
+          >
+            {name}
+          </a>
+        ) : (
+          name
+        )}
+        {code ? (
+          <a
+            href={code}
+            className="icon"
+            target="_blank"
+            rel="noreferrer"
+            aria-label={`${name} source code on GitHub`}
+          >
+            <GitHubIcon />
+          </a>
+        ) : null}
+      </h3>
+      <p>{description}</p>
+      <p className="work-card-tech">{tech.join(' · ')}</p>
+    </div>
+  </li>
 );
 
 export default Project;

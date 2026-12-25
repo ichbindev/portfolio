@@ -51,6 +51,8 @@ $palette: (
   accent: #65c9ff,
   fg: #ffffff,
   fg-bold: #ffffff,
+  // Secondary text. fg-light is for hairlines and too faint to read.
+  fg-muted: rgba(255, 255, 255, 0.75),
   fg-light: rgba(255, 255, 255, 0.5),
   border: #ffffff,
   border-bg: rgba(255, 255, 255, 0.075),
