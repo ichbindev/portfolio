@@ -25,8 +25,10 @@ const About = ({ article, articleTimeout, close }: ArticleProps) => {
         My first job, in 2014, was at Vrbo, then called HomeAway. I started full
         stack and moved toward the backend, building high-throughput Java APIs
         and owning the service behind all the machine-translated text on the
-        site. I also led DevJr, a group for junior developers with monthly talks
-        on tech and careers. That's where I learned how much I like mentoring.
+        site. I also acted as engineering manager and scrum master for an
+        offshore team of four, and led DevJr, a group for junior developers with
+        monthly talks on tech and careers. That's where I learned how much I
+        like mentoring.
       </p>
       <p>
         At Cvent I went back to full stack, working on a drag-and-drop website
@@ -36,9 +38,11 @@ const About = ({ article, articleTimeout, close }: ArticleProps) => {
       </p>
       <p>
         I joined ZenBusiness as a Senior Engineer focused on the front end, and
-        was promoted to Staff. I led a team of six, designed new services, wrote
-        the one-pagers behind them, and helped shape the roadmap. After a
-        reorganization I was the team's Engineering Manager too.
+        was promoted to Staff. I set technical direction for a team of 11,
+        designed new services, wrote the one-pagers behind them, and helped
+        shape the roadmap. After a reorganization I was also Engineering Manager
+        for five of them. The onboarding docs I wrote were used as engineering
+        grew from 20 people to 100.
       </p>
       <p>
         At Trove I worked across the stack on warehouse software for resale,

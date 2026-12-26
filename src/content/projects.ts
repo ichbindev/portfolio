@@ -23,7 +23,7 @@ const projects: WorkItem[] = [
     image: newtritious,
     name: 'Newtritious',
     description:
-      'An app for searching, saving and sharing recipes. I mentored the team of bootcamp graduates who wrote most of it, with detailed code reviews, weekly planning and regular standups. The app is retired, but the code lives on.',
+      'An app for searching, saving and sharing recipes. I mentored the six bootcamp graduates who wrote most of it, with detailed code reviews, weekly planning and regular standups, and coached three of them into full-time developer jobs. The app is retired, but the code lives on.',
     code: 'https://github.com/newtritious/Newtritious',
     tech: ['React', 'JavaScript', 'Node', 'Express', 'Mongo'],
     id: 0,

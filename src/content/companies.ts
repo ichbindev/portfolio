@@ -21,7 +21,7 @@ const companies: WorkItem[] = [
     image: saffronSharkLabs,
     name: 'Saffron Shark Labs',
     description:
-      "My own consulting business, building modern web applications for startups looking to get off the ground, including an EdTech startup's first product.",
+      "My own consulting business. I advise founders of early-stage startups on product and technology, then design and build the web applications they need, including an EdTech startup's first product.",
     tech: [
       'Next.js',
       'TypeScript',
@@ -39,6 +39,12 @@ const companies: WorkItem[] = [
     name: 'Trove',
     description:
       'Trove builds resale and returns software for retail brands, so used and returned products get sold again instead of going to waste. I worked on the warehouse management system, the in-house device software for scanning, picking and shipping, and online storefronts for used goods.',
+    highlights: [
+      "Designed an inventory label around a prospective client's existing workflow, cutting warehouse integration from 8 days to 2 and helping win a high-value contract.",
+      'Built a dashboard that lets warehouse admins move up to 20,000 items at a time, a job that used to need an engineer.',
+      'Combined five separate pop-ups in the customer service return process into one, saving 4 minutes on each of about 200 returns a week.',
+      'Improved search in the in-house CRM, cutting support tickets from the customer service team by 17%.',
+    ],
     tech: ['React', 'JavaScript', 'Node', 'Express', 'GraphQL', 'Postgres'],
     id: 0,
   },
@@ -47,7 +53,13 @@ const companies: WorkItem[] = [
     image: zenbusiness,
     name: 'ZenBusiness',
     description:
-      'ZenBusiness helps people start, protect and run a small business. I worked on customer registration, the business dashboards, and a custom chat tool that became the main way customers talked to us. I was promoted to Staff Engineer and led a team of six.',
+      'ZenBusiness helps people start, protect and run a small business. I worked on customer registration, checkout, the business dashboards, and a chat service I designed that became the main way customers talked to us. I was promoted to Staff Engineer and set technical direction for a team of 11.',
+    highlights: [
+      'Built the front end of an A/B test that led directly to an 8.5% increase in yearly revenue.',
+      'Reworked checkout for mobile, raising conversion by 14% overall and 27% on mobile devices.',
+      'Automated the creation of test accounts, giving developers across the company back more than 120 hours a week.',
+      'Made more than 15 payment pages PCI compliant with Stripe, a month ahead of schedule. The work passed investor due diligence for our Series C.',
+    ],
     tech: [
       'React',
       'JavaScript',
@@ -65,7 +77,12 @@ const companies: WorkItem[] = [
     name: 'Cvent',
     description:
       'Cvent is an event platform for in-person, virtual and hybrid events. I worked on the custom website builder, the customer portal, and a tool for requesting one-on-one meetings.',
-    tech: ['React', 'JavaScript', 'Java', 'C#', 'Postgres'],
+    highlights: [
+      "Cut our main product's page load time by 25%, from 6.4 to 4.8 seconds, by running network calls in parallel.",
+      'Moved user-submitted content out of a legacy C# monolith and into a Java microservice, making retrieval 30% faster.',
+      'Led the push for unit tests in a large React app, raising coverage by 32% and cutting reported bugs by 11%.',
+    ],
+    tech: ['React', 'JavaScript', 'Next.js', 'Java', 'C#', 'MySQL', 'Postgres'],
     id: 2,
   },
   {
@@ -74,7 +91,13 @@ const companies: WorkItem[] = [
     name: 'Vrbo',
     description:
       "Vrbo, called HomeAway when I joined, is Expedia's marketplace for vacation rentals. I worked on machine translation, image storage and serving, destination landing pages, and the service behind all of the property content.",
-    tech: ['Java', 'Spring', 'Mongo', 'Scala', 'Python'],
+    highlights: [
+      'Built a translation memory service that stopped us paying for the same translation twice, freeing over $750,000 for new content.',
+      'Cleared a two-year translation backlog in six months by changing how the work was prioritized.',
+      'Built a content portal that let SEO writers update pages in less than half the time.',
+      'Wrote pipelines that handled over 250,000 content events and 150,000 image transformations a day.',
+    ],
+    tech: ['Java', 'Spring', 'Mongo', 'Kafka', 'AWS', 'Scala', 'Python'],
     id: 3,
   },
 ];
