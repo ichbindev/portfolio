@@ -38,7 +38,7 @@ const companies: WorkItem[] = [
     image: trove,
     name: 'Trove',
     description:
-      'Trove builds resale and returns software for retail brands, so used and returned products get sold again instead of going to waste. I worked on the warehouse management system, plus admin tools for warehouse managers and customer service.',
+      'Trove builds resale and returns software for retail brands, so used and returned products get sold again instead of going to waste. I worked on the warehouse management system, the in-house device software for scanning, picking and shipping, and online storefronts for used goods.',
     tech: ['React', 'JavaScript', 'Node', 'Express', 'GraphQL', 'Postgres'],
     id: 0,
   },
@@ -73,7 +73,7 @@ const companies: WorkItem[] = [
     image: vrbo,
     name: 'Vrbo',
     description:
-      'Vrbo, part of Expedia, is a marketplace for vacation rentals. I worked on machine translation, image storage and serving, destination landing pages, and the service behind all of the property content.',
+      "Vrbo, called HomeAway when I joined, is Expedia's marketplace for vacation rentals. I worked on machine translation, image storage and serving, destination landing pages, and the service behind all of the property content.",
     tech: ['Java', 'Spring', 'Mongo', 'Scala', 'Python'],
     id: 3,
   },
