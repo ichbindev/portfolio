@@ -1,4 +1,5 @@
 import cvent from '../images/companies/cvent.webp';
+import tanso from '../images/companies/tanso.webp';
 import trove from '../images/companies/trove.webp';
 import vrbo from '../images/companies/vrbo.webp';
 import zenbusiness from '../images/companies/zenbusiness.webp';
@@ -7,11 +8,20 @@ import type { WorkItem } from '../types';
 
 const companies: WorkItem[] = [
   {
+    link: 'https://www.tanso.de/en',
+    image: tanso,
+    name: 'Tanso',
+    description:
+      'Tanso helps industrial companies measure and cut their carbon emissions, keep up with ESG and packaging rules, and produce reports that hold up in an audit. I work full stack, and I build the agent orchestration, skills and guardrails that help the whole engineering team ship better code with AI.',
+    tech: ['TypeScript', 'Next.js', 'Postgres', 'Claude', 'Cursor'],
+    id: 7,
+  },
+  {
     link: 'https://www.saffronsharklabs.com',
     image: saffronSharkLabs,
     name: 'Saffron Shark Labs',
     description:
-      "Saffron Shark Labs is a freelance web development business, specializing in developing modern web applications for startups looking to get off the ground. I'm currently working with an EdTech startup to launch their initial product offering. Check out Saffron Shark Labs and reach out if you need any web development services!",
+      "My own consulting business. I advise founders of early-stage startups on product and technology, then design and build the web applications they need, including an EdTech startup's first product.",
     tech: [
       'Next.js',
       'TypeScript',
@@ -26,9 +36,15 @@ const companies: WorkItem[] = [
   {
     link: 'https://www.trove.com/',
     image: trove,
-    name: 'Trove Recommerce',
+    name: 'Trove',
     description:
-      'Trove creates scalable, branded resale solutions for brands, allowing them to create additional revenue by selling gently used product. I worked on their warehouse management SaaS solution, as well as administration tools used by warehouse managers and customer service.',
+      'Trove builds resale and returns software for retail brands, so used and returned products get sold again instead of going to waste. I worked on the warehouse management system, the in-house device software for scanning, picking and shipping, and online storefronts for used goods.',
+    highlights: [
+      "Designed an inventory label around a prospective client's existing workflow, cutting warehouse integration from 8 days to 2 and helping win a high-value contract.",
+      'Built a dashboard that lets warehouse admins move up to 20,000 items at a time, a job that used to need an engineer.',
+      'Combined five separate pop-ups in the customer service return process into one, saving 4 minutes on each of about 200 returns a week.',
+      'Improved search in the in-house CRM, cutting support tickets from the customer service team by 17%.',
+    ],
     tech: ['React', 'JavaScript', 'Node', 'Express', 'GraphQL', 'Postgres'],
     id: 0,
   },
@@ -37,7 +53,13 @@ const companies: WorkItem[] = [
     image: zenbusiness,
     name: 'ZenBusiness',
     description:
-      'ZenBusiness helps customers go from idea to small business owner, with tools to create and register their business at the beginning and manage their business, from first sale to first employee and beyond. I worked on our customer registration page and business management dashboards, as well as our custom chat solution that became the go-to for customer interaction with our products.',
+      'ZenBusiness helps people start, protect and run a small business. I worked on customer registration, checkout, the business dashboards, and a chat service I designed that became the main way customers talked to us. I was promoted to Staff Engineer and set technical direction for a team of 11.',
+    highlights: [
+      'Built the front end of an A/B test that led directly to an 8.5% increase in yearly revenue.',
+      'Reworked checkout for mobile, raising conversion by 14% overall and 27% on mobile devices.',
+      'Automated the creation of test accounts, giving developers across the company back more than 120 hours a week.',
+      'Made more than 15 payment pages PCI compliant with Stripe, a month ahead of schedule. The work passed investor due diligence for our Series C.',
+    ],
     tech: [
       'React',
       'JavaScript',
@@ -54,8 +76,13 @@ const companies: WorkItem[] = [
     image: cvent,
     name: 'Cvent',
     description:
-      'Cvent is an all-in-one event management SaaS platform. I worked on the custom site builder, customizable customer portal, and a solution to allow customers to request 1-on-1 meetings with our clients.',
-    tech: ['React', 'JavaScript', 'Java', 'C#', 'Postgres'],
+      'Cvent is an event platform for in-person, virtual and hybrid events. I worked on the custom website builder, the customer portal, and a tool for requesting one-on-one meetings.',
+    highlights: [
+      "Cut our main product's page load time by 25%, from 6.4 to 4.8 seconds, by running network calls in parallel.",
+      'Moved user-submitted content out of a legacy C# monolith and into a Java microservice, making retrieval 30% faster.',
+      'Led the push for unit tests in a large React app, raising coverage by 32% and cutting reported bugs by 11%.',
+    ],
+    tech: ['React', 'JavaScript', 'Next.js', 'Java', 'C#', 'MySQL', 'Postgres'],
     id: 2,
   },
   {
@@ -63,8 +90,14 @@ const companies: WorkItem[] = [
     image: vrbo,
     name: 'Vrbo',
     description:
-      'Vrbo, an Expedia brand, is a marketplace for full-property vacation rentals. You may know it as Vrbo, HomeAway, FeWo-Direkt, or many other of their global brands. I worked on a large variety of products here, including machine translation solutions, image storage and serving, destination specific landing pages, and the service that served all content related to the vacation rental properties.',
-    tech: ['Java', 'Spring', 'Mongo', 'Scala', 'Python'],
+      "Vrbo, called HomeAway when I joined, is Expedia's marketplace for vacation rentals. I worked on machine translation, image storage and serving, destination landing pages, and the service behind all of the property content.",
+    highlights: [
+      'Built a translation memory service that stopped us paying for the same translation twice, freeing over $750,000 for new content.',
+      'Cleared a two-year translation backlog in six months by changing how the work was prioritized.',
+      'Built a content portal that let SEO writers update pages in less than half the time.',
+      'Wrote pipelines that handled over 250,000 content events and 150,000 image transformations a day.',
+    ],
+    tech: ['Java', 'Spring', 'Mongo', 'Kafka', 'AWS', 'Scala', 'Python'],
     id: 3,
   },
 ];
