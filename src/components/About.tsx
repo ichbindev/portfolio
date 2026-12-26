@@ -22,11 +22,11 @@ const About = ({ article, articleTimeout, close }: ArticleProps) => {
         products.
       </p>
       <p>
-        My first job, in 2014, was at Vrbo. I started full stack and moved
-        toward the backend, building high-throughput Java APIs and owning the
-        service behind all the machine-translated text on the site. I also led
-        DevJr, a group for junior developers with monthly talks on tech and
-        careers. That's where I learned how much I like mentoring.
+        My first job, in 2014, was at Vrbo, then called HomeAway. I started full
+        stack and moved toward the backend, building high-throughput Java APIs
+        and owning the service behind all the machine-translated text on the
+        site. I also led DevJr, a group for junior developers with monthly talks
+        on tech and careers. That's where I learned how much I like mentoring.
       </p>
       <p>
         At Cvent I went back to full stack, working on a drag-and-drop website
@@ -42,9 +42,10 @@ const About = ({ article, articleTimeout, close }: ArticleProps) => {
       </p>
       <p>
         At Trove I worked across the stack on warehouse software for resale,
-        which gives used products a second life. I built tools that warehouse
-        staff use to pick and ship orders, and admin tools for moving items
-        between warehouses.
+        which gives used products a second life. That covered the warehouse
+        management system, the device software staff use to scan, pick and ship
+        goods, admin tools for moving items between warehouses, and online
+        storefronts for used goods.
       </p>
       <p>
         Then my wife and I made a move we'd been planning for years, from Austin
