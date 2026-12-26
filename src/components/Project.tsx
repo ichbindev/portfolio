@@ -8,6 +8,7 @@ const Project = ({
   image,
   name,
   description,
+  highlights,
   tech,
   code,
 }: ProjectProps) => (
@@ -41,6 +42,13 @@ const Project = ({
         ) : null}
       </h3>
       <p>{description}</p>
+      {highlights ? (
+        <ul className="work-card-highlights">
+          {highlights.map((highlight) => (
+            <li key={highlight}>{highlight}</li>
+          ))}
+        </ul>
+      ) : null}
       <p className="work-card-tech">{tech.join(' · ')}</p>
     </div>
   </li>

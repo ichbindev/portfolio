@@ -20,10 +20,20 @@ const Intro = ({ article, articleTimeout, close }: ArticleProps) => {
         />
       </span>
       <p>
-        Hi, I'm Chris. I'm a product engineer with over 10 years of experience,
-        currently at Tanso, a climate tech startup in Munich. I started out on
-        the backend and moved to full stack because I like owning the whole
-        thing, from the data model to the button someone clicks.
+        Hi, I'm Chris. I'm a product engineer with over 10 years of experience
+        building SaaS, e-commerce and travel products, currently at Tanso, a
+        climate tech startup in Munich. I started out on the backend with Java
+        and moved to full stack, mostly TypeScript, React and Node, because I
+        like owning the whole thing, from the data model to the button someone
+        clicks.
+      </p>
+      <p>
+        Along the way I've built the front end of a test that raised a company's
+        yearly revenue by 8.5%, freed up $750,000 of another's translation
+        budget, and given developers back 120 hours a week by automating test
+        account setup. I've also set technical direction for a team of 11,
+        managed engineers, and coached three bootcamp graduates into full-time
+        developer jobs.
       </p>
       <p>
         I've always been drawn to companies that do some good, and my last two
