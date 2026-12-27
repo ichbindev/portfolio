@@ -14,7 +14,7 @@ const companies: WorkItem[] = [
     description:
       'Tanso helps industrial companies measure and cut their carbon emissions, keep up with ESG and packaging rules, and produce reports that hold up in an audit. I work full stack on the team that owns ESG reporting, where I set product direction and make the technical decisions, writing RFCs to get feedback and explain the why.',
     highlights: [
-      'Built fine-grained permissions, so a user can manage just their own business units within a larger organization. Access used to be all or nothing.',
+      'Built fine-grained permissions, so a user can manage just their own business units within a larger organization. Most access used to be all or nothing.',
       'Work on CSRD and voluntary sustainability reports, including support for the new set of ESRS datapoints.',
       'Shape how our AI coding agents work: how they run, which patterns they follow, which tests they write, and the guardrails that keep builds fast and production stable.',
     ],
