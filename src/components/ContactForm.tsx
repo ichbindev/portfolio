@@ -1,4 +1,4 @@
-import { useId, useRef, useState } from 'react';
+import { useEffect, useId, useRef, useState } from 'react';
 import type { FormEvent } from 'react';
 
 /**
@@ -70,6 +70,20 @@ const ContactForm = () => {
   const emailRef = useRef<HTMLInputElement>(null);
   const messageRef = useRef<HTMLTextAreaElement>(null);
 
+  const successRef = useRef<HTMLDivElement>(null);
+  const shouldFocusName = useRef(false);
+
+  // The form and its confirmation replace each other, taking the focused
+  // button with them, so focus has to be carried across by hand.
+  useEffect(() => {
+    if (status === 'success') {
+      successRef.current?.focus();
+    } else if (shouldFocusName.current) {
+      shouldFocusName.current = false;
+      nameRef.current?.focus();
+    }
+  }, [status]);
+
   const reset = () => {
     setName('');
     setEmail('');
@@ -127,12 +141,20 @@ const ContactForm = () => {
 
   if (status === 'success') {
     return (
-      <div className="form__success" role="status">
+      <div
+        ref={successRef}
+        className="form__success"
+        role="status"
+        tabIndex={-1}
+      >
         <p>Thank you for reaching out. I will be in touch as soon as I can.</p>
         <button
           type="button"
           className="button"
-          onClick={() => setStatus('idle')}
+          onClick={() => {
+            shouldFocusName.current = true;
+            setStatus('idle');
+          }}
         >
           Send another
         </button>
@@ -239,14 +261,18 @@ const ContactForm = () => {
         <button
           type="submit"
           className="button button--primary"
-          disabled={submitting}
+          // Not `disabled`, which would drop focus. onSubmit ignores repeats.
+          aria-disabled={submitting}
         >
           {submitting ? 'Sending…' : 'Send Message'}
         </button>
         <button
           type="button"
           className="button"
-          onClick={reset}
+          onClick={() => {
+            reset();
+            setStatus('idle');
+          }}
           disabled={submitting}
         >
           Reset

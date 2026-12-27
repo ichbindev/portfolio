@@ -2,6 +2,7 @@ import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
 import { render, screen, waitFor, fireEvent } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import ContactForm from '../components/ContactForm';
+import template from '../../index.html?raw';
 
 const fill = async (
   user: ReturnType<typeof userEvent.setup>,
@@ -48,6 +49,20 @@ describe('ContactForm', () => {
     expect(body.get('message')).toBe('Hello');
   });
 
+  // Netlify drops any field its static copy of the form does not declare.
+  it('has the same visible fields as the stub Netlify scans', () => {
+    const { container } = render(<ContactForm />);
+    const names = (root: ParentNode) =>
+      [...root.querySelectorAll('form [name]')]
+        .map((field) => field.getAttribute('name'))
+        .filter((name) => name !== 'form-name')
+        .sort();
+
+    const stub = new DOMParser().parseFromString(template, 'text/html');
+    expect(names(stub)).toEqual(names(container));
+    expect(names(stub)).toContain('message');
+  });
+
   it('confirms success and lets the visitor send another', async () => {
     const user = userEvent.setup();
     render(<ContactForm />);
@@ -57,9 +72,11 @@ describe('ContactForm', () => {
     expect(await screen.findByRole('status')).toHaveTextContent(
       /thank you for reaching out/i
     );
+    expect(screen.getByRole('status')).toHaveFocus();
 
     await user.click(screen.getByRole('button', { name: 'Send another' }));
     expect(screen.getByLabelText('Name')).toHaveValue('');
+    expect(screen.getByLabelText('Name')).toHaveFocus();
   });
 
   it('reports a failed submission instead of claiming success', async () => {
@@ -75,6 +92,9 @@ describe('ContactForm', () => {
     expect(screen.queryByRole('status')).not.toBeInTheDocument();
     // The visitor's text must survive a failure so they can retry.
     expect(screen.getByLabelText('Message')).toHaveValue('Hello');
+
+    await user.click(screen.getByRole('button', { name: 'Reset' }));
+    expect(screen.getByRole('alert')).toBeEmptyDOMElement();
   });
 
   it('reports a network error instead of claiming success', async () => {

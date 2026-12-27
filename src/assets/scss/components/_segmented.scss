@@ -28,6 +28,11 @@
     @include transition(fast, color);
     position: relative;
     min-height: 2.375rem;
+
+    @include breakpoint(compact) {
+      min-height: size(control-height);
+    }
+
     padding-inline: 1.25rem;
     border-radius: size(radius-control);
     color: palette(ink-muted);
@@ -40,6 +45,10 @@
 
     &[aria-pressed='true'] {
       color: palette(on-accent);
+
+      @media (forced-colors: active) {
+        outline: 2px solid Highlight;
+      }
     }
   }
 }

@@ -46,8 +46,8 @@ hydration mismatch. Every route here is entered by direct URL, so the build owns
 ## Design
 
 The site is one card over a photo of Munich. Opening a section unfolds the card
-to the right (a full-screen sheet on small screens), and the cover stays in place
-as navigation. `HomePage` only holds which section is selected and whether the
+to the right, with the cover still in place as navigation. On small screens it
+opens as a full-screen sheet over the cover instead. `HomePage` only holds which section is selected and whether the
 card is open; all motion is CSS keyed off `.is-open`.
 
 Plain Sass, no framework:

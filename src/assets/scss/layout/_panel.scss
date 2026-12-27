@@ -3,6 +3,15 @@
 .panel {
   position: relative;
   background: palette(surface);
+  // Hidden whenever it is closed, in both layouts. Otherwise resizing a closed
+  // card past the breakpoint would show the sheet sliding away.
+  visibility: hidden;
+  transition: visibility 0s motion(unfold);
+
+  .is-open & {
+    visibility: visible;
+    transition-delay: 0s;
+  }
 
   @include breakpoint(wide) {
     flex: 0 0 calc(var(--shell-open-width) - #{size(identity)});
@@ -12,16 +21,13 @@
     position: fixed;
     inset: 0;
     z-index: 1;
-    visibility: hidden;
     translate: 0 100%;
     transition:
       translate motion(unfold) motion(ease),
       visibility 0s motion(unfold);
 
     .is-open & {
-      visibility: visible;
       translate: 0 0;
-      transition-delay: 0s;
     }
   }
 
@@ -29,6 +35,8 @@
     height: 100%;
     overflow-y: auto;
     overscroll-behavior: contain;
+    // Keeps focused fields and links clear of the sticky title.
+    scroll-padding-top: 6.5rem;
     scrollbar-width: thin;
     scrollbar-color: palette(line-strong) transparent;
   }
@@ -74,6 +82,9 @@
 
   &__body {
     @include gutter;
+    // The panel's width is not a function of the viewport's, so content adapts
+    // to this instead.
+    container-type: inline-size;
   }
 }
 
@@ -89,7 +100,7 @@
     border-radius: size(radius);
   }
 
-  @include breakpoint(small) {
+  @container (max-width: 34rem) {
     grid-template-columns: 1fr;
     gap: 1.5rem;
 

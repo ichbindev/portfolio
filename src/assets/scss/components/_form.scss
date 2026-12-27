@@ -24,6 +24,8 @@
     display: grid;
     justify-items: start;
     gap: 1.25rem;
+    // Focused by script, to move screen readers along.
+    outline: 0;
   }
 }
 
@@ -55,7 +57,8 @@
 
     &:focus {
       border-color: palette(accent);
-      outline: 0;
+      // Invisible, except in forced colours, which drop the shadow.
+      outline: 2px solid transparent;
       box-shadow: 0 0 0 1px palette(accent);
     }
 

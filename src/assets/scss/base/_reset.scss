@@ -116,16 +116,16 @@
     text-size-adjust: 100%;
   }
 
-  /* Honour an explicit request for less motion. Delays are cleared as well:
-     the compact layout delays `visibility` until the sheet has arrived. */
+  /* Honour an explicit request for less motion. Transitions are removed rather
+     than shortened: even a 0.01ms one leaves `visibility` hidden for the moment
+     in which HomePage moves focus, and the focus is silently lost. */
   @media (prefers-reduced-motion: reduce) {
     *,
     *::before,
     *::after {
       animation-duration: 0.01ms !important;
       animation-iteration-count: 1 !important;
-      transition-duration: 0.01ms !important;
-      transition-delay: 0s !important;
+      transition: none !important;
       scroll-behavior: auto !important;
     }
   }

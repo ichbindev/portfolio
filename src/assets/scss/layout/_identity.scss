@@ -159,4 +159,32 @@
       }
     }
   }
+
+  // Phones held sideways: the avatar moves beside the name, which keeps every
+  // nav button above the fold.
+  @media screen and (max-width: 56.24em) and (max-height: 26em) {
+    position: relative;
+    padding-block: 1rem;
+
+    &__avatar {
+      position: absolute;
+      top: 1rem;
+      right: 1.5rem;
+    }
+
+    h1 {
+      margin-top: 0;
+    }
+
+    &__nav {
+      margin-top: 0.5rem;
+    }
+  }
+
+  @media (forced-colors: active) {
+    &__nav button[aria-expanded='true'] {
+      outline: 2px solid Highlight;
+      outline-offset: -4px;
+    }
+  }
 }

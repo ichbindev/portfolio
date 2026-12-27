@@ -31,7 +31,8 @@ button {
     color: palette(ink);
   }
 
-  &:disabled {
+  &:disabled,
+  &[aria-disabled='true'] {
     opacity: 0.55;
     cursor: default;
   }
