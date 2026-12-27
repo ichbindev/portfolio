@@ -1,0 +1,76 @@
+@use '../abstracts' as *;
+
+// One flat poster per job, edge to edge.
+.job {
+  padding: size(section) size(gutter);
+
+  &--tanso {
+    @include poster('white');
+  }
+
+  &--trove {
+    @include poster('orange');
+  }
+
+  &--zenbusiness {
+    @include poster('green', 'white');
+  }
+
+  &--cvent {
+    @include poster(deep, 'white');
+  }
+
+  &--vrbo {
+    @include poster('lime');
+  }
+
+  &__top {
+    display: grid;
+    grid-template-columns: 3fr 2fr;
+    align-items: end;
+    gap: 1.5rem 4rem;
+    margin-bottom: clamp(2rem, 5vw, 4rem);
+
+    @include breakpoint(medium) {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  // Without a note the headline gets the whole width.
+  &__top h2:only-child {
+    grid-column: 1 / -1;
+  }
+
+  &__note {
+    max-width: size(text);
+  }
+
+  &__more {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2.5rem 4rem;
+    margin-top: clamp(3rem, 6vw, 5rem);
+
+    @include breakpoint(medium) {
+      grid-template-columns: 1fr;
+    }
+
+    > div {
+      max-width: size(text);
+    }
+
+    h3 {
+      margin-bottom: 0.75rem;
+    }
+
+    li + li {
+      margin-top: 0.75rem;
+    }
+  }
+
+  &__tech {
+    margin-top: 0.75rem;
+    font-size: 1rem;
+    font-weight: font(weight-medium);
+  }
+}

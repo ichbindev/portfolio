@@ -1,0 +1,47 @@
+@use '../abstracts' as *;
+
+.static-page {
+  @include poster(sky);
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  place-items: center;
+  min-height: 100vh;
+  min-height: 100svh;
+  padding: 1.25rem;
+
+  &__palace {
+    position: absolute;
+    inset: auto 0 0;
+    z-index: -1;
+    width: 100%;
+    height: 60%;
+    max-width: none;
+    object-fit: cover;
+    object-position: 50% 0;
+  }
+
+  &__card {
+    @include poster('white');
+    display: grid;
+    gap: 1rem;
+    justify-items: start;
+    width: 100%;
+    max-width: 30rem;
+    padding: 2rem;
+
+    > a:first-child {
+      font-weight: font(weight-medium);
+    }
+  }
+
+  h1 {
+    font-size: 3rem;
+  }
+}
+
+.friend-code {
+  font-size: 2rem;
+  font-weight: font(weight-bold);
+  font-variant-numeric: tabular-nums;
+}

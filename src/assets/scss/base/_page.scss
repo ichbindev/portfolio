@@ -1,12 +1,14 @@
 @use '../abstracts' as *;
 
 html {
-  // Shown behind the photo while it loads, and past its edges on overscroll.
-  background: palette(cover);
+  background: palette(sky);
+  scroll-behavior: smooth;
 }
 
 body {
+  @include poster('white');
   min-width: 320px;
+  overflow-x: clip;
 }
 
 img,
@@ -21,11 +23,20 @@ img {
 }
 
 :focus-visible {
-  outline: 2px solid palette(accent);
-  outline-offset: 2px;
+  outline: 3px solid var(--ink);
+  outline-offset: 3px;
 }
 
 ::selection {
-  background: palette(accent);
-  color: palette(on-accent);
+  background: palette(ink);
+  color: palette('white');
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
 }

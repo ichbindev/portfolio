@@ -1,0 +1,130 @@
+@use '../abstracts' as *;
+
+.beginnings,
+.projects,
+.about,
+.contact {
+  padding: size(section) size(gutter);
+}
+
+.beginnings {
+  @include poster('silver');
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  gap: 3rem 5rem;
+
+  @include breakpoint(medium) {
+    grid-template-columns: minmax(0, 1fr);
+    justify-items: start;
+  }
+
+  p {
+    max-width: size(text);
+    margin-top: 1.5rem;
+  }
+
+  .placeholder {
+    margin-top: 2rem;
+
+    p {
+      margin-top: 0;
+    }
+  }
+
+  .calculator {
+    width: 23rem;
+    max-width: 100%;
+
+    p {
+      margin: 0;
+    }
+  }
+}
+
+.projects {
+  li {
+    display: grid;
+    grid-template-columns: 13.75rem 1fr 2fr;
+    gap: 1rem 2.5rem;
+    padding-block: 2rem;
+    border-top: 2px solid palette(ink);
+
+    @include breakpoint(medium) {
+      grid-template-columns: 13.75rem 1fr;
+
+      > :last-child {
+        grid-column: 1 / -1;
+      }
+    }
+
+    @include breakpoint(small) {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  ul {
+    margin-top: clamp(2rem, 5vw, 4rem);
+  }
+
+  &__tech {
+    margin-top: 0.5rem;
+    font-size: 1rem;
+  }
+
+  &__links {
+    display: flex;
+    gap: 1.5rem;
+    margin-top: 0.5rem;
+
+    a {
+      display: flex;
+      align-items: center;
+      min-height: 2.75rem;
+      font-weight: font(weight-medium);
+    }
+  }
+}
+
+.about {
+  @include poster(sky);
+  display: grid;
+  grid-template-columns: minmax(12rem, 25rem) 1fr;
+  align-items: start;
+  gap: 2.5rem 5rem;
+
+  @include breakpoint(small) {
+    grid-template-columns: 1fr;
+
+    img {
+      width: 14rem;
+    }
+  }
+
+  p {
+    max-width: size(text);
+    margin-top: 1.25rem;
+  }
+}
+
+.contact {
+  @include poster('yellow');
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 3rem 5rem;
+
+  @include breakpoint(medium) {
+    grid-template-columns: 1fr;
+  }
+
+  h2 {
+    margin-bottom: 2rem;
+    font-size: clamp(2.5rem, 5vw, 4.5rem);
+  }
+}
+
+.footer {
+  @include poster(ink, 'white');
+  padding: 1.5rem size(gutter);
+  font-size: 1rem;
+}

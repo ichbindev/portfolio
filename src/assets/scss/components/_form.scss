@@ -2,6 +2,7 @@
 
 .form {
   display: grid;
+  align-content: start;
   grid-template-columns: 1fr 1fr;
   gap: 1.25rem 1rem;
 
@@ -46,9 +47,8 @@
     width: 100%;
     min-height: size(control-height);
     padding: 0.5rem 0.75rem;
-    border: 1px solid palette(line-strong);
-    border-radius: size(radius-control);
-    background: palette(surface);
+    border: 2px solid palette(ink);
+    background: palette('white');
     color: palette(ink);
 
     &:hover {
@@ -56,17 +56,17 @@
     }
 
     &:focus {
-      border-color: palette(accent);
+      border-color: palette(deep);
       // Invisible, except in forced colours, which drop the shadow.
       outline: 2px solid transparent;
-      box-shadow: 0 0 0 1px palette(accent);
+      box-shadow: 0 0 0 2px palette(deep);
     }
 
     &[aria-invalid='true'] {
       border-color: palette(error);
 
       &:focus {
-        box-shadow: 0 0 0 1px palette(error);
+        box-shadow: 0 0 0 2px palette(error);
       }
     }
 
@@ -76,7 +76,7 @@
   }
 
   textarea {
-    min-height: 9rem;
+    min-height: 10rem;
     line-height: 1.5;
     resize: vertical;
   }

@@ -1,7 +1,5 @@
 @use '../abstracts' as *;
 
-// Opt-in classes: a bare <button> stays unstyled so the nav, segmented control
-// and close button do not have to undo anything.
 button {
   -webkit-appearance: none;
   appearance: none;
@@ -11,24 +9,28 @@ button {
   cursor: pointer;
 }
 
+// Takes its colours from whichever poster it sits on.
 .button {
-  @include transition(fast, background-color, border-color, color);
+  @include transition(fast, translate, background-color, color);
   display: inline-flex;
   align-items: center;
   justify-content: center;
   min-height: size(control-height);
-  padding-inline: 1.25rem;
-  border: 1px solid palette(line-strong);
-  border-radius: size(radius-control);
-  color: palette(ink);
+  padding: 0.5rem 1.375rem;
+  border: 2px solid var(--ink);
+  background: var(--ink);
+  color: var(--paper);
   font-weight: font(weight-medium);
+  line-height: 1.2;
   text-decoration: none;
-  white-space: nowrap;
 
   &:hover {
-    border-color: palette(ink);
-    background: palette(surface-2);
-    color: palette(ink);
+    background: transparent;
+    color: var(--ink);
+  }
+
+  &:active {
+    translate: 0 2px;
   }
 
   &:disabled,
@@ -37,30 +39,31 @@ button {
     cursor: default;
   }
 
-  &--primary {
-    border-color: palette(accent);
-    background: palette(accent);
-    color: palette(on-accent);
+  &--quiet {
+    background: transparent;
+    color: var(--ink);
 
     &:hover {
-      border-color: palette(accent-hover);
-      background: palette(accent-hover);
-      color: palette(on-accent);
+      background: var(--ink);
+      color: var(--paper);
     }
   }
 }
 
-.icon-button {
-  @include transition(fast, background-color, color);
-  display: grid;
-  place-items: center;
-  width: size(control-height);
-  height: size(control-height);
-  border-radius: size(radius-control);
-  color: palette(ink-muted);
+.demo-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem;
 
-  &:hover {
-    background: palette(surface-2);
-    color: palette(ink);
+  p {
+    margin-left: 0.5rem;
+    font-weight: font(weight-medium);
+    font-variant-numeric: tabular-nums;
+
+    @include breakpoint(small) {
+      width: 100%;
+      margin-left: 0;
+    }
   }
 }

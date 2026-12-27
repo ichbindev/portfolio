@@ -1,5 +1,5 @@
-import { describe, it, expect } from 'vitest';
-import { screen } from '@testing-library/react';
+import { describe, it, expect, vi } from 'vitest';
+import { screen, within } from '@testing-library/react';
 import { renderAt } from './utils';
 
 describe('routing', () => {
@@ -8,6 +8,32 @@ describe('routing', () => {
     expect(
       screen.getByRole('heading', { name: 'Chris Mlinac', level: 1 })
     ).toBeInTheDocument();
+  });
+
+  it('scrolls straight to the form on /contact only', () => {
+    const scroll = vi.fn();
+    Element.prototype.scrollIntoView = scroll;
+
+    const { unmount } = renderAt('/');
+    expect(scroll).not.toHaveBeenCalled();
+    unmount();
+
+    renderAt('/contact');
+    expect(scroll.mock.contexts[0]).toHaveAttribute('id', 'contact');
+  });
+
+  it('has a target for every link in the main navigation', () => {
+    renderAt('/');
+    const links = within(
+      screen.getByRole('navigation', { name: 'Main' })
+    ).getAllByRole('link');
+
+    expect(links).not.toHaveLength(0);
+    for (const link of links) {
+      expect(
+        document.querySelector(link.getAttribute('href') as string)
+      ).toBeInTheDocument();
+    }
   });
 
   it('renders the info page business card', () => {

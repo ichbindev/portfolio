@@ -1,23 +1,11 @@
-@use 'sass:map';
 @use '../abstracts' as *;
 
-// Publishes the Sass colour maps as CSS custom properties. `$palette` stays the
-// single source of truth; `palette()` returns `var(--color-<key>)`, so the dark
-// scheme only has to redefine the values that change.
+// Publishes the Sass colour map as CSS custom properties. `$palette` stays the
+// single source of truth; `palette()` returns `var(--color-<key>)`.
 :root {
-  color-scheme: light dark;
+  color-scheme: light;
 
   @each $name, $value in $palette {
     --color-#{$name}: #{$value};
-  }
-
-  @media (prefers-color-scheme: dark) {
-    @each $name, $value in $palette-dark {
-      @if not map.has-key($palette, $name) {
-        @error 'Dark palette token has no light counterpart: #{$name}.';
-      }
-
-      --color-#{$name}: #{$value};
-    }
   }
 }

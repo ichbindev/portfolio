@@ -45,25 +45,25 @@ hydration mismatch. Every route here is entered by direct URL, so the build owns
 
 ## Design
 
-The site is one card over a photo of Munich. Opening a section unfolds the card
-to the right, with the cover still in place as navigation. On small screens it
-opens as a full-screen sheet over the cover instead. `HomePage` only holds which section is selected and whether the
-card is open; all motion is CSS keyed off `.is-open`.
+One long page, told backwards from the current job to a graphing calculator. Each
+job is a flat poster about one real result, with a small demo of it to try. The
+palette follows Otl Aicher's posters for the 1972 Olympics in Munich, and the
+palace is a photo of Nymphenburg reduced to those colours.
+
+- `content/jobs.ts` holds the text and figures for each job. The figures are real;
+  where a demo makes something up, its `demoNote` says so.
+- `components/demos/` has one component per demo. Each one has to make sense before
+  it is touched, work by keyboard and respect reduced motion.
+- `<Placeholder>` marks a gap only Chris can fill. None should be left when this
+  goes live.
 
 Plain Sass, no framework:
 
-- `abstracts/_variables.scss` holds the design tokens: colours for the light and
-  dark schemes, sizes, type weights, motion and breakpoints.
-- `abstracts/_functions.scss` exposes them as `palette()`, `size()`, `font()` and
-  `motion()`. A misspelt key fails the build.
-- `abstracts/_mixins.scss` has `breakpoint()`, `transition()` and `gutter()`.
-- `base/_tokens.scss` publishes the colours as CSS custom properties, which is how
-  `prefers-color-scheme: dark` swaps them.
-
-Partials pull the abstracts in with `@use '../abstracts' as *;`.
-
-The site started out on HTML5 UP's "Dimension" theme. Its styles have since been
-replaced.
+- `abstracts/_variables.scss` holds the design tokens and `_functions.scss` exposes
+  them as `palette()`, `size()`, `font()` and `motion()`. A misspelt key fails the
+  build.
+- `poster()` in `abstracts/_mixins.scss` sets a background and the ink on it.
+  Buttons and focus rings pick both up through `--ink` and `--paper`.
 
 ## Deployment
 

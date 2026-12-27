@@ -268,7 +268,7 @@ const ContactForm = () => {
         </button>
         <button
           type="button"
-          className="button"
+          className="button button--quiet"
           onClick={() => {
             reset();
             setStatus('idle');

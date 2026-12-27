@@ -2,13 +2,13 @@ import ContactForm from './ContactForm';
 import ContactInfo from './ContactInfo';
 
 const Contact = () => (
-  <div className="contact">
-    <ContactForm />
+  <section id="contact" className="contact" aria-labelledby="contact-title">
     <div>
-      <h3>Or reach me directly</h3>
+      <h2 id="contact-title">What's slow and fiddly where you work?</h2>
       <ContactInfo />
     </div>
-  </div>
+    <ContactForm />
+  </section>
 );
 
 export default Contact;

@@ -1,28 +1,21 @@
 @use '../abstracts' as *;
 
+// Every value is a finger-sized row, since most of them are links.
 .contact-details {
   display: grid;
   grid-template-columns: max-content 1fr;
-  gap: 0.625rem 1.5rem;
+  column-gap: 1.5rem;
 
-  dt {
-    color: palette(ink-muted);
+  dt,
+  dd,
+  a {
+    display: flex;
+    align-items: center;
+    min-height: 2.75rem;
   }
 
   dd {
+    font-weight: font(weight-medium);
     overflow-wrap: anywhere;
-  }
-
-  // Stacked links, so each gets a finger-sized row.
-  @include breakpoint(compact) {
-    row-gap: 0;
-
-    dt,
-    dd,
-    a {
-      display: flex;
-      align-items: center;
-      min-height: size(control-height);
-    }
   }
 }

@@ -29,11 +29,10 @@
   transition: $value;
 }
 
-/// Standard inset for panel content.
-@mixin gutter {
-  padding-inline: size(gutter);
-
-  @include breakpoint(small) {
-    padding-inline: size(gutter-small);
-  }
+/// Sets a flat poster background and the ink that is readable on it.
+@mixin poster($background, $ink: ink) {
+  background: palette($background);
+  color: palette($ink);
+  --ink: #{palette($ink)};
+  --paper: #{palette($background)};
 }

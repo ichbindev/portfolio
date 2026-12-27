@@ -1,74 +1,51 @@
-// Design tokens. Colours and motion are published as CSS custom properties by
+// Design tokens. Colours are published as CSS custom properties by
 // base/_tokens.scss; everything else is inlined at build time.
 
-/// Named breakpoints. `compact` is where the card stops unfolding sideways and
-/// the panel becomes a full-screen sheet instead.
 $breakpoints: (
-  wide: 'screen and (min-width: 56.25em)',
-  compact: 'screen and (max-width: 56.24em)',
-  small: 'screen and (max-width: 36em)',
-  short: 'screen and (max-height: 42em)',
+  small: '(max-width: 45em)',
+  medium: '(max-width: 64em)',
 );
 
 $size: (
-  radius-card: 14px,
-  radius: 8px,
-  radius-control: 6px,
-  control-height: 2.75rem,
-  identity: 21rem,
-  gutter: 2.5rem,
-  gutter-small: 1.25rem,
+  gutter: clamp(1.25rem, 5vw, 5rem),
+  section: clamp(4rem, 9vw, 8rem),
+  control-height: 3rem,
+  text: 38rem,
 );
 
 $font: (
   family: (
-    'Schibsted Grotesk',
+    'Archivo Variable',
     system-ui,
     sans-serif,
   ),
-  weight: 400,
-  weight-medium: 500,
-  weight-bold: 600,
+  family-screen: (
+    'Jersey 10',
+    monospace,
+  ),
+  weight: 430,
+  weight-medium: 600,
+  weight-bold: 750,
 );
 
 $motion: (
   fast: 150ms,
-  base: 250ms,
-  unfold: 450ms,
-  ease: cubic-bezier(0.22, 0.8, 0.24, 1),
+  base: 300ms,
+  combine: 700ms,
+  ease: cubic-bezier(0.3, 0.9, 0.25, 1),
 );
 
+// After Otl Aicher's posters for the 1972 Olympics in Munich: flat, bright, and
+// without red or gold. The palace artwork uses the same values.
 $palette: (
-  // The identity side of the card. Same in both colour schemes.
-  cover: #10293a,
-  cover-hover: #1b3a4e,
-  cover-ink: #ffffff,
-  cover-muted: #b4c5d0,
-  cover-line: #2b4a5d,
-  // The panel side.
-  surface: #ffffff,
-  surface-2: #f2f5f7,
-  line: #d9e0e5,
-  // Form control outlines need 3:1 against the surface, unlike `line`.
-  line-strong: #7d8d98,
-  ink: #14232d,
-  ink-muted: #52636e,
-  accent: #1c5f8c,
-  accent-hover: #154a6e,
-  on-accent: #ffffff,
-  error: #a3302a,
-);
-
-/// Overrides for `prefers-color-scheme: dark`. Keys must exist in `$palette`.
-$palette-dark: (
-  surface: #151d23,
-  surface-2: #1d272f,
-  line: #2e3b45,
-  line-strong: #70818d,
-  ink: #e9eef1,
-  ink-muted: #a3b1ba,
-  accent: #86c1e8,
-  accent-hover: #a9d4f0,
-  on-accent: #0d1b25,
-  error: #ff9d94,
+  'sky': #7ecbee,
+  'white': #ffffff,
+  'silver': #d6e2e8,
+  deep: #00529b,
+  ink: #0a1e3e,
+  'orange': #f58220,
+  'green': #007a53,
+  'lime': #8cc63f,
+  'yellow': #ffd400,
+  error: #a3201a,
 );

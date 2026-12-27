@@ -3,18 +3,18 @@
  * was read through a `useStaticQuery` GraphQL query in the SEO component.
  */
 export const siteConfig = {
-  title: 'Chris Mlinac - Portfolio',
+  title: 'Chris Mlinac - Product Engineer in Munich',
   titleTemplate: '%s',
   author: 'Christopher Mlinac',
   description:
-    'Portfolio of Chris Mlinac, a senior software engineer based in Munich, Germany.',
+    'Chris Mlinac is a product engineer in Munich. Try his work: real results from his jobs, rebuilt as small demos.',
   /** No trailing slash. */
   siteUrl: 'https://www.mlin.ac',
   /**
-   * Social preview at 1200x630: the card's cover over the site's photo. A JPEG
-   * rather than an SVG because Facebook, LinkedIn and X all decline to render
+   * Social preview at 1200x630: the top of the home page. A PNG rather
+   * than an SVG because Facebook, LinkedIn and X all decline to render
    * an SVG og:image.
    */
-  image: '/images/og-avatar.jpg',
+  image: '/images/og-poster.png',
   twitterUsername: '@ichbindev',
 } as const;

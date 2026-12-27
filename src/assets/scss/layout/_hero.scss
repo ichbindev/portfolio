@@ -1,0 +1,128 @@
+@use '../abstracts' as *;
+
+// A poster in layers: sky, then the name, then the palace in front of it.
+.hero {
+  @include poster(sky);
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  flex-direction: column;
+  min-height: max(100vh, 48rem);
+  min-height: max(100svh, 48rem);
+  overflow: clip;
+
+  nav ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 1.75rem;
+    padding: 1rem size(gutter);
+  }
+
+  nav a {
+    display: flex;
+    align-items: center;
+    min-height: 2.75rem;
+    font-weight: font(weight-medium);
+    text-decoration: none;
+
+    &:hover {
+      text-decoration: underline;
+    }
+  }
+
+  h1 {
+    z-index: -2;
+    padding-inline: calc(#{size(gutter)} - 0.05em);
+    color: palette('white');
+    // Fills the width: this size and these axes are measured to fit.
+    font-size: 16.1vw;
+    font-stretch: 100%;
+    font-weight: 800;
+    letter-spacing: -0.05em;
+    line-height: 0.85;
+    white-space: nowrap;
+  }
+
+  &__palace {
+    position: absolute;
+    inset: auto 0 0;
+    z-index: -1;
+    width: 100%;
+    // Tucks the roofs just over the foot of the name.
+    height: calc(100% - 4.75rem - 8vw);
+    max-width: none;
+    object-fit: cover;
+    object-position: 50% 0;
+  }
+
+  &__intro {
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    width: min(38rem, 50vw);
+    padding: 2rem 2.5rem 2.25rem size(gutter);
+    background: palette('white');
+
+    p:first-child {
+      margin-bottom: 0.75rem;
+      font-size: clamp(1.375rem, 2vw, 1.75rem);
+      font-weight: font(weight-medium);
+      letter-spacing: -0.015em;
+      line-height: 1.25;
+    }
+  }
+
+  &__demo {
+    margin: auto size(gutter) 3rem auto;
+  }
+
+  // Not enough width to lay everything over the palace, so it stacks: name,
+  // palace, who this is, then the demo on open water.
+  @include breakpoint(medium) {
+    min-height: 0;
+
+    &__palace {
+      position: static;
+      height: auto;
+      margin-top: -5vw;
+    }
+
+    &__intro {
+      position: static;
+      width: 100%;
+      padding: 1.5rem size(gutter) 1.75rem;
+    }
+
+    &__demo {
+      display: grid;
+      grid-template-columns: minmax(0, 26rem);
+      justify-content: center;
+      margin: 0;
+      padding: 2.5rem size(gutter);
+      background: palette(deep);
+    }
+  }
+
+  @include breakpoint(small) {
+    nav ul {
+      gap: 0 1.25rem;
+    }
+
+    h1 {
+      font-size: 29vw;
+      line-height: 0.8;
+      white-space: normal;
+    }
+
+    // Cropped to the roofline and facade, to keep the text on the first screen.
+    &__palace {
+      height: 58vw;
+      margin-top: -4vw;
+    }
+
+    .popups__caption {
+      flex-direction: column;
+      align-items: stretch;
+    }
+  }
+}
