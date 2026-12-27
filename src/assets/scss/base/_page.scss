@@ -40,3 +40,19 @@ img {
   clip-path: inset(50%);
   white-space: nowrap;
 }
+
+// Forced colours remove backgrounds, which are all that these are made of.
+@media (forced-colors: active) {
+  .popup,
+  .popups__form,
+  .popups__button,
+  .popups__caption,
+  .test-accounts li,
+  .memory__listings > li,
+  .race__track span,
+  .calculator,
+  .calculator__screen,
+  .calculator button {
+    border: 1px solid;
+  }
+}

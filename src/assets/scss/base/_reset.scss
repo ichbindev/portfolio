@@ -116,14 +116,13 @@
     text-size-adjust: 100%;
   }
 
-  /* Honour an explicit request for less motion. Transitions are removed rather
-     than shortened: even a 0.01ms one leaves `visibility` hidden for the moment
-     in which HomePage moves focus, and the focus is silently lost. */
+  /* Honour an explicit request for less motion. */
   @media (prefers-reduced-motion: reduce) {
     *,
     *::before,
     *::after {
       animation-duration: 0.01ms !important;
+      animation-delay: 0s !important;
       animation-iteration-count: 1 !important;
       transition: none !important;
       scroll-behavior: auto !important;

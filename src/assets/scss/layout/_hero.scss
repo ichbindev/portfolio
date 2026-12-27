@@ -2,7 +2,7 @@
 
 // A poster in layers: sky, then the name, then the palace in front of it.
 .hero {
-  @include poster(sky);
+  @include poster(azure);
   position: relative;
   isolation: isolate;
   display: flex;
@@ -34,8 +34,8 @@
     z-index: -2;
     padding-inline: calc(#{size(gutter)} - 0.05em);
     color: palette('white');
-    // Fills the width: this size and these axes are measured to fit.
-    font-size: 16.1vw;
+    // Fills the space between the gutters: the factor is measured to fit.
+    font-size: calc((100vw - 2 * #{size(gutter)}) * 0.178);
     font-stretch: 100%;
     font-weight: 800;
     letter-spacing: -0.05em;

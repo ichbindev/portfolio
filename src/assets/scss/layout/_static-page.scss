@@ -1,7 +1,7 @@
 @use '../abstracts' as *;
 
 .static-page {
-  @include poster(sky);
+  @include poster(azure);
   position: relative;
   isolation: isolate;
   display: grid;

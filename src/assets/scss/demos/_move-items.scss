@@ -5,10 +5,10 @@
     display: block;
     width: 100%;
     // The script sets the exact height; this holds about that much room.
-    aspect-ratio: 2.7;
+    aspect-ratio: 3.7;
     margin-bottom: 1.5rem;
 
-    @include breakpoint(small) {
+    @media (max-width: 55.5em) {
       aspect-ratio: 0.57;
     }
   }

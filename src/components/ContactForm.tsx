@@ -260,7 +260,7 @@ const ContactForm = () => {
       <div className="form__actions">
         <button
           type="submit"
-          className="button button--primary"
+          className="button"
           // Not `disabled`, which would drop focus. onSubmit ignores repeats.
           aria-disabled={submitting}
         >

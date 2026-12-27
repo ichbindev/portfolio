@@ -14,14 +14,17 @@ const press = (name: string | RegExp) =>
 
 describe('PopUps', () => {
   it('combines the pop-ups and splits them again', async () => {
-    render(<PopUps />);
+    const { container } = render(<PopUps />);
+    const popups = container.querySelector('.popups');
     expect(status()).toHaveTextContent('five pop-ups');
 
     await press('Combine them');
     expect(status()).toHaveTextContent('One form.');
+    expect(popups).toHaveClass('is-combined');
 
     await press('Split them up');
     expect(status()).toHaveTextContent('five pop-ups');
+    expect(popups).not.toHaveClass('is-combined');
   });
 });
 
@@ -38,6 +41,65 @@ describe('MoveItems', () => {
 
     await press('Send them all back');
     expect(status()).toHaveTextContent('Warehouse A: 20,000. Warehouse B: 0.');
+  });
+
+  /** Runs the demo on a 1000px canvas that records where each dot lands. */
+  const record = () => {
+    let dots: { x: number; size: number }[] = [];
+    const context = {
+      setTransform: vi.fn(),
+      clearRect: () => (dots = []),
+      strokeRect: vi.fn(),
+      translate: vi.fn(),
+      fillRect: (x: number, _y: number, size: number) => dots.push({ x, size }),
+    };
+    vi.spyOn(HTMLCanvasElement.prototype, 'getContext').mockReturnValue(
+      context as unknown as RenderingContext
+    );
+    vi.spyOn(HTMLElement.prototype, 'clientWidth', 'get').mockReturnValue(1000);
+    vi.useFakeTimers();
+    return {
+      dots: () => dots,
+      inB: () => dots.filter(({ x }) => x > 500).length,
+    };
+  };
+  const click = (name: string | RegExp) =>
+    act(() => screen.getByRole('button', { name }).click());
+  const wait = (ms: number) => act(() => vi.advanceTimersByTimeAsync(ms));
+
+  afterEach(() => {
+    vi.useRealTimers();
+    vi.restoreAllMocks();
+  });
+
+  it('draws every item, and moves them all', async () => {
+    const canvas = record();
+    render(<MoveItems />);
+    expect(canvas.dots()).toHaveLength(TOTAL);
+    expect(canvas.dots().every(({ size }) => size > 0)).toBe(true);
+    expect(canvas.inB()).toBe(0);
+    expect(document.querySelector('canvas')?.style.height).not.toBe('');
+
+    click(/^Move all/);
+    await wait(2000);
+    expect(canvas.inB()).toBe(TOTAL);
+  });
+
+  it('turns around in mid-air when interrupted', async () => {
+    const canvas = record();
+    render(<MoveItems />);
+    click(/^Move all/);
+    await wait(600);
+    const before = canvas.dots().map(({ x }) => x);
+
+    click('Send them all back');
+    const jumps = canvas
+      .dots()
+      .filter(({ x }, index) => Math.abs(x - before[index]) > 20);
+    expect(jumps).toHaveLength(0);
+
+    await wait(2000);
+    expect(canvas.inB()).toBe(0);
   });
 
   // The text promises that there really are 20,000 dots.
@@ -81,7 +143,14 @@ describe('LoadRace', () => {
   });
 
   it('shows both totals, and gets there in real time', async () => {
-    render(<LoadRace />);
+    const { container } = render(<LoadRace />);
+    const bars = () => [
+      ...container.querySelectorAll<HTMLElement>('.race__track span'),
+    ];
+    // The last two calls wait for each other in the first lane only.
+    expect(bars().map(({ style }) => parseFloat(style.left))).toEqual([
+      0, 50, 75, 89.0625, 0, 50, 50, 50,
+    ]);
     expect(screen.getByText('6.4')).toBeInTheDocument();
     expect(screen.getByText('4.8')).toBeInTheDocument();
 
@@ -90,6 +159,13 @@ describe('LoadRace', () => {
     expect(screen.getByText('4.8')).toBeInTheDocument();
     expect(screen.queryByText('6.4')).not.toBeInTheDocument();
     expect(status()).toHaveTextContent('Loading both');
+    const hidden = bars().filter(
+      ({ style }) => !/^inset\(0(px)? 0% /.test(style.clipPath)
+    );
+    expect(hidden.map(({ textContent }) => textContent)).toEqual([
+      'Users',
+      'Logo',
+    ]);
 
     await act(() => vi.advanceTimersByTimeAsync(2000));
     expect(screen.getByText('6.4')).toBeInTheDocument();
@@ -149,6 +225,19 @@ describe('Calculator', () => {
   it('takes two digits at most, and ignores an empty guess', () => {
     expect(run(['0', '1', '2', '3']).entry).toBe('12');
     expect(run(['ENT']).guesses).toBe(0);
+  });
+
+  it('deletes one digit at a time without ending the game', () => {
+    const game = run(['1', 'ENT', '4', '2', 'DEL']);
+    expect(game.entry).toBe('4');
+    expect(run(['1', 'ENT', 'DEL']).guesses).toBe(1);
+  });
+
+  it('takes a typed guess and Enter', async () => {
+    render(<Calculator />);
+    screen.getByRole('button', { name: '7' }).focus();
+    await userEvent.keyboard('42{Enter}');
+    expect(status()).toHaveTextContent(/^42(!| IS TOO)/);
   });
 
   it('accepts typed digits', async () => {

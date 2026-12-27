@@ -13,11 +13,12 @@ h2 {
   font-weight: font(weight-bold);
   letter-spacing: -0.035em;
   line-height: 0.95;
+  overflow-wrap: anywhere;
   text-wrap: balance;
 }
 
 h2 {
-  font-size: clamp(2.75rem, 7vw, 6.5rem);
+  font-size: clamp(2.25rem, 7vw, 6.5rem);
 }
 
 h3 {

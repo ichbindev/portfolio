@@ -21,8 +21,14 @@ interface HomePageProps {
 /** The career in reverse, one result to try per job. */
 const HomePage = ({ section }: HomePageProps) => {
   useEffect(() => {
-    if (section) {
-      document.getElementById(section)?.scrollIntoView({ behavior: 'instant' });
+    // The demos have only just taken their final height, which moves whatever
+    // the browser scrolled to. On a reload it restores the position itself.
+    const [visit] = (performance.getEntriesByType?.('navigation') ??
+      []) as PerformanceNavigationTiming[];
+    const hash = visit?.type === 'navigate' && window.location.hash.slice(1);
+    const id = section ?? hash;
+    if (id) {
+      document.getElementById(id)?.scrollIntoView({ behavior: 'instant' });
     }
   }, [section]);
 

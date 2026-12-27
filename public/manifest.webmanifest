@@ -2,8 +2,8 @@
   "name": "Chris Mlinac",
   "short_name": "Mlinac",
   "start_url": "/",
-  "background_color": "#7ecbee",
-  "theme_color": "#7ecbee",
+  "background_color": "#2f8fcf",
+  "theme_color": "#2f8fcf",
   "display": "minimal-ui",
   "icons": [
     {

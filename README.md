@@ -1,6 +1,6 @@
 # Portfolio
 
-Welcome to my portfolio. It's a simple business-card site built with Vite, React and
+Welcome to my portfolio. It's one page of small demos, built with Vite, React and
 TypeScript. You can visit it live on the web at [mlin.ac](https://www.mlin.ac).
 
 ## Requirements

@@ -23,6 +23,7 @@ export const play = (
   game: Game,
   { key, roll }: { key: string; roll: number }
 ): Game => {
+  if (key === 'DEL') return { ...game, entry: game.entry.slice(0, -1) };
   if (key === 'CLR') return game.entry ? { ...game, entry: '' } : START;
 
   if (key !== 'ENT') {
@@ -59,11 +60,17 @@ const Calculator = () => {
   const [game, dispatch] = useReducer(play, START);
   const press = (key: string) => dispatch({ key, roll: pickNumber() });
 
-  // Enter and Space already press whichever button has focus.
   const handleKeyDown = (event: KeyboardEvent) => {
     if (event.metaKey || event.ctrlKey || event.altKey) return;
     if (/^\d$/.test(event.key)) press(event.key);
-    if (event.key === 'Backspace') press('CLR');
+    if (event.key === 'Backspace') press('DEL');
+    // Enter sends a typed guess instead of pressing the focused digit again.
+    // On the action keys it does what it does on any button.
+    const isAction = (event.target as Element).matches('.is-action');
+    if (event.key === 'Enter' && game.entry && !isAction) {
+      event.preventDefault();
+      press('ENT');
+    }
   };
 
   return (
@@ -93,7 +100,7 @@ const Calculator = () => {
             key={key}
             type="button"
             className={/\d/.test(key) ? undefined : 'is-action'}
-            aria-label={{ CLR: 'Clear', ENT: 'Enter' }[key]}
+            aria-label={{ CLR: 'CLR (clear)', ENT: 'ENT (enter)' }[key]}
             onClick={() => press(key)}
           >
             {key}

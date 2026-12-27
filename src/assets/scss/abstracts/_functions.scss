@@ -16,8 +16,8 @@
   @return _token($motion, $key, 'motion');
 }
 
-/// Returns a colour as `var(--color-<key>)` rather than a literal, so the dark
-/// scheme can override it at runtime. See base/_tokens.scss, which emits the
+/// Returns a colour as `var(--color-<key>)` rather than a literal, so it can be
+/// overridden at runtime. See base/_tokens.scss, which emits the
 /// custom properties this refers to.
 ///
 /// Because the result is a `var()` reference and not a colour, it cannot be

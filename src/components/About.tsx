@@ -6,7 +6,7 @@ const About = () => (
       src={headshot}
       alt="Chris, a white man with brown hair and a beard, smiling"
       width={400}
-      height={400}
+      height={411}
       loading="lazy"
     />
     <div>
@@ -33,8 +33,8 @@ const About = () => (
         >
           Saffron Shark Labs
         </a>
-        , where I help founders of early-stage startups design and build their
-        first product.
+        , advising founders of early-stage startups and building the web
+        applications they need.
       </p>
       <p>
         My wife, Haley, and I moved from Austin to Munich after years of

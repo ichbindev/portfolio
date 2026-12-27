@@ -26,7 +26,7 @@ const Hero = () => (
       <img
         className="hero__palace"
         src={palace}
-        alt="Nymphenburg Palace in Munich, in flat poster colours"
+        alt="Nymphenburg Palace in Munich, in flat poster colors"
         width={1920}
         height={880}
       />
@@ -38,6 +38,7 @@ const Hero = () => (
       </p>
       <p>
         The demos on this page are real results, rebuilt small enough to try.
+        The details inside them are made up.
       </p>
     </div>
     <div className="hero__demo">

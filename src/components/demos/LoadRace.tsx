@@ -5,13 +5,13 @@ const LONGEST = 6.4;
 const PAGE = { name: 'Page', length: 3.2 };
 const CALLS = [
   { name: 'Event', length: 1.6 },
-  { name: 'Guests', length: 0.9 },
+  { name: 'Users', length: 0.9 },
   { name: 'Logo', length: 0.7 },
 ];
 
 const LANES = [
   {
-    name: 'One call after another',
+    name: 'One after another',
     total: 6.4,
     bars: [PAGE, ...CALLS].map((bar, index, all) => ({
       ...bar,
@@ -19,7 +19,7 @@ const LANES = [
     })),
   },
   {
-    name: 'All calls together',
+    name: 'Page, then the rest together',
     total: 4.8,
     bars: [
       { ...PAGE, start: 0 },
@@ -34,6 +34,7 @@ const clamp = (value: number) => Math.min(1, Math.max(0, value));
 const LoadRace = () => {
   // Finished until a race starts, so the chart can be read without running it.
   const [elapsed, setElapsed] = useState(LONGEST);
+  const [reduced, setReduced] = useState(false);
   const frame = useRef(0);
   const running = elapsed < LONGEST;
 
@@ -41,6 +42,9 @@ const LoadRace = () => {
 
   const race = () => {
     cancelAnimationFrame(frame.current);
+    setReduced(
+      Boolean(window.matchMedia?.('(prefers-reduced-motion: reduce)').matches)
+    );
     const start = performance.now();
     const tick = () => {
       const seconds = Math.min(LONGEST, (performance.now() - start) / 1000);
@@ -48,6 +52,12 @@ const LoadRace = () => {
       if (seconds < LONGEST) frame.current = requestAnimationFrame(tick);
     };
     tick();
+  };
+
+  const shown = ({ start, length }: { start: number; length: number }) => {
+    const share = clamp((elapsed - start) / length);
+    // Without motion a bar appears once its call is done.
+    return reduced ? Math.floor(share) : share;
   };
 
   return (
@@ -74,9 +84,7 @@ const LoadRace = () => {
                     gridRow: row + 1,
                     left: `${(bar.start / LONGEST) * 100}%`,
                     width: `${(bar.length / LONGEST) * 100}%`,
-                    clipPath: `inset(0 ${
-                      (1 - clamp((elapsed - bar.start) / bar.length)) * 100
-                    }% 0 0)`,
+                    clipPath: `inset(0 ${(1 - shown(bar)) * 100}% 0 0)`,
                   }}
                 >
                   {bar.name}
