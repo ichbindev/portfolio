@@ -12,7 +12,12 @@ const companies: WorkItem[] = [
     image: tanso,
     name: 'Tanso',
     description:
-      'Tanso helps industrial companies measure and cut their carbon emissions, keep up with ESG and packaging rules, and produce reports that hold up in an audit. I work full stack, and I build the agent orchestration, skills and guardrails that help the whole engineering team ship better code with AI.',
+      'Tanso helps industrial companies measure and cut their carbon emissions, keep up with ESG and packaging rules, and produce reports that hold up in an audit. I work full stack on the team that owns ESG reporting, where I set product direction and make the technical decisions, writing RFCs to get feedback and explain the why.',
+    highlights: [
+      'Built fine-grained permissions, so a user can manage just their own business units within a larger organization. Access used to be all or nothing.',
+      'Work on CSRD and voluntary sustainability reports, including support for the new set of ESRS datapoints.',
+      'Shape how our AI coding agents work: how they run, which patterns they follow, which tests they write, and the guardrails that keep builds fast and production stable.',
+    ],
     tech: ['TypeScript', 'Next.js', 'Postgres', 'Claude', 'Cursor'],
     id: 7,
   },
@@ -53,7 +58,7 @@ const companies: WorkItem[] = [
     image: zenbusiness,
     name: 'ZenBusiness',
     description:
-      'ZenBusiness helps people start, protect and run a small business. I worked on customer registration, checkout, the business dashboards, and a chat service I designed that became the main way customers talked to us. I was promoted to Staff Engineer and set technical direction for a team of 11.',
+      'ZenBusiness helps people start, protect and run a small business. I worked on customer registration, checkout, the business dashboards, and a chat service I designed that came to handle 54% of user interactions. I was promoted to Staff Engineer, was tech lead for a team of 11, and later managed five engineers.',
     highlights: [
       'Built the front end of an A/B test that led directly to an 8.5% increase in yearly revenue.',
       'Reworked checkout for mobile, raising conversion by 14% overall and 27% on mobile devices.',

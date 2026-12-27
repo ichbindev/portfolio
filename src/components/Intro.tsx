@@ -31,9 +31,9 @@ const Intro = ({ article, articleTimeout, close }: ArticleProps) => {
         Along the way I've built the front end of a test that raised a company's
         yearly revenue by 8.5%, freed up $750,000 of another's translation
         budget, and given developers back 120 hours a week by automating test
-        account setup. I've also set technical direction for a team of 11,
-        managed engineers, and coached three bootcamp graduates into full-time
-        developer jobs.
+        account setup. I've also been tech lead for a team of 11, managed
+        engineers, and coached three bootcamp graduates into full-time developer
+        jobs.
       </p>
       <p>
         I've always been drawn to companies that do some good, and my last two

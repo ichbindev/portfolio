@@ -38,11 +38,11 @@ const About = ({ article, articleTimeout, close }: ArticleProps) => {
       </p>
       <p>
         I joined ZenBusiness as a Senior Engineer focused on the front end, and
-        was promoted to Staff. I set technical direction for a team of 11,
-        designed new services, wrote the one-pagers behind them, and helped
-        shape the roadmap. After a reorganization I was also Engineering Manager
-        for five of them. The onboarding docs I wrote were used as engineering
-        grew from 20 people to 100.
+        was promoted to Staff. I was tech lead for a team of 11, then for a team
+        of six when it split, and later became the people manager for five
+        engineers. Along the way I designed new services, wrote the one-pagers
+        behind them, and helped shape the roadmap. The onboarding docs I wrote
+        were used as engineering grew from 20 people to 100.
       </p>
       <p>
         At Trove I worked across the stack on warehouse software for resale,
@@ -57,11 +57,13 @@ const About = ({ article, articleTimeout, close }: ArticleProps) => {
         paperwork, and steadily better German.
       </p>
       <p>
-        Now I'm at Tanso, building carbon accounting and ESG software for
-        manufacturers. I also work on how we use AI to write code: agent
-        orchestration, shared skills, and the guardrails that keep quality up.
-        It's a new version of my favorite part of the job, helping the engineers
-        around me do better work.
+        Now I'm at Tanso, building ESG reporting software for industrial
+        companies. I own the direction of what I build as well as the technical
+        decisions, and I write RFCs to get feedback and explain the why. I also
+        work on how we use AI to write code: agent orchestration, shared skills,
+        and the guardrails that keep quality up. It's a new version of my
+        favorite part of the job, helping the engineers around me do better
+        work.
       </p>
     </article>
   );
