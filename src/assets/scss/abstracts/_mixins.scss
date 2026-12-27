@@ -1,35 +1,39 @@
 @use 'sass:list';
 @use 'sass:map';
-@use 'sass:math';
 @use 'variables' as *;
 @use 'functions' as *;
 
 /// Wraps @content in a media query for a named breakpoint.
-/// Replaces skel's `breakpoint()`, minus the unused extra-queries argument.
 @mixin breakpoint($name) {
   @if not map.has-key($breakpoints, $name) {
     @error 'Unknown breakpoint: #{$name}.';
   }
 
-  @media screen and #{map.get($breakpoints, $name)} {
+  @media #{map.get($breakpoints, $name)} {
     @content;
   }
 }
 
-/// Applies padding, subtracting the element margin from the bottom so stacked
-/// elements do not double up their spacing.
-/// @param {mixed} $tb Top/bottom padding.
-/// @param {mixed} $lr Left/right padding.
-/// @param {list} $pad Extra padding, as (top, right, bottom, left).
-@mixin padding($tb, $lr, $pad: (0, 0, 0, 0)) {
-  $margin: size(element-margin);
-  $floor: 0.1em;
+/// Transitions the given properties on the site's shared curve.
+@mixin transition($duration, $properties...) {
+  $value: ();
 
-  @if math.unit($margin) == 'rem' {
-    $floor: 0.1rem;
+  @each $property in $properties {
+    $value: list.append(
+      $value,
+      $property motion($duration) motion(ease),
+      $separator: comma
+    );
   }
 
-  padding: ($tb + list.nth($pad, 1)) ($lr + list.nth($pad, 2))
-    math.max($floor, $tb - $margin + list.nth($pad, 3))
-    ($lr + list.nth($pad, 4));
+  transition: $value;
+}
+
+/// Standard inset for panel content.
+@mixin gutter {
+  padding-inline: size(gutter);
+
+  @include breakpoint(small) {
+    padding-inline: size(gutter-small);
+  }
 }

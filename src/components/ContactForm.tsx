@@ -127,15 +127,15 @@ const ContactForm = () => {
 
   if (status === 'success') {
     return (
-      <div style={{ margin: '30px 0' }} role="status">
+      <div className="form__success" role="status">
         <p>Thank you for reaching out. I will be in touch as soon as I can.</p>
-        <ul className="actions">
-          <li>
-            <button type="button" onClick={() => setStatus('idle')}>
-              Send another
-            </button>
-          </li>
-        </ul>
+        <button
+          type="button"
+          className="button"
+          onClick={() => setStatus('idle')}
+        >
+          Send another
+        </button>
       </div>
     );
   }
@@ -143,7 +143,13 @@ const ContactForm = () => {
   const submitting = status === 'submitting';
 
   return (
-    <form name={FORM_NAME} method="post" onSubmit={onSubmit} noValidate>
+    <form
+      className="form"
+      name={FORM_NAME}
+      method="post"
+      onSubmit={onSubmit}
+      noValidate
+    >
       {/* Netlify matches the submission to the stub form by this field. */}
       <input type="hidden" name="form-name" value={FORM_NAME} />
 
@@ -161,7 +167,7 @@ const ContactForm = () => {
         </label>
       </p>
 
-      <div className="field half first">
+      <div className="field field--half">
         <label htmlFor={nameId}>Name</label>
         <input
           type="text"
@@ -182,7 +188,7 @@ const ContactForm = () => {
         )}
       </div>
 
-      <div className="field half">
+      <div className="field field--half">
         <label htmlFor={emailId}>Email</label>
         <input
           type="email"
@@ -229,18 +235,23 @@ const ContactForm = () => {
           'Something went wrong sending your message. Please try again, or email me directly.'}
       </p>
 
-      <ul className="actions">
-        <li>
-          <button type="submit" className="special" disabled={submitting}>
-            {submitting ? 'Sending…' : 'Send Message'}
-          </button>
-        </li>
-        <li>
-          <button type="button" onClick={reset} disabled={submitting}>
-            Reset
-          </button>
-        </li>
-      </ul>
+      <div className="form__actions">
+        <button
+          type="submit"
+          className="button button--primary"
+          disabled={submitting}
+        >
+          {submitting ? 'Sending…' : 'Send Message'}
+        </button>
+        <button
+          type="button"
+          className="button"
+          onClick={reset}
+          disabled={submitting}
+        >
+          Reset
+        </button>
+      </div>
     </form>
   );
 };

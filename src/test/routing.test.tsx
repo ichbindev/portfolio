@@ -10,11 +10,6 @@ describe('routing', () => {
     ).toBeInTheDocument();
   });
 
-  it('renders a single wrapper on /contact', () => {
-    renderAt('/contact');
-    expect(document.querySelectorAll('#wrapper')).toHaveLength(1);
-  });
-
   it('renders the info page business card', () => {
     renderAt('/info');
     expect(
@@ -32,6 +27,14 @@ describe('routing', () => {
   it('renders the friend code page', () => {
     renderAt('/fc');
     expect(screen.getByText('CasAttack512')).toBeInTheDocument();
+  });
+
+  it('links the standalone pages back to the home page', () => {
+    renderAt('/info');
+    expect(screen.getByRole('link', { name: 'Chris Mlinac' })).toHaveAttribute(
+      'href',
+      '/'
+    );
   });
 
   it('renders the 404 page for an unknown route', () => {

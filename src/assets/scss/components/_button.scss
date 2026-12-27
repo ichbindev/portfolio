@@ -1,84 +1,65 @@
 @use '../abstracts' as *;
 
-///
-/// Dimension by HTML5 UP
-/// html5up.net | @ajlkn
-/// Free for personal and commercial use under the CCA 3.0 license (html5up.net/license)
-///
-
-/* Button */
-
-input[type='submit'],
-input[type='reset'],
-input[type='button'],
-button,
-.button {
+// Opt-in classes: a bare <button> stays unstyled so the nav, segmented control
+// and close button do not have to undo anything.
+button {
   -webkit-appearance: none;
   appearance: none;
-  transition:
-    background-color #{duration(transition)} ease-in-out,
-    color #{duration(transition)} ease-in-out;
-  background-color: transparent;
-  border-radius: size(border-radius);
-  border: 0;
-  box-shadow: inset 0 0 0 size(border-width) palette(border);
-  color: palette(fg-bold) !important;
+  padding: 0;
+  background: none;
+  color: inherit;
   cursor: pointer;
-  display: inline-block;
-  font-size: 0.8rem;
-  font-weight: font(weight);
-  height: size(element-height);
-  letter-spacing: font(letter-spacing);
-  line-height: size(element-height);
-  padding: 0 1.25rem 0 (1.25rem + (font(letter-spacing) * 0.5));
-  text-align: center;
+}
+
+.button {
+  @include transition(fast, background-color, border-color, color);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: size(control-height);
+  padding-inline: 1.25rem;
+  border: 1px solid palette(line-strong);
+  border-radius: size(radius-control);
+  color: palette(ink);
+  font-weight: font(weight-medium);
   text-decoration: none;
-  text-transform: uppercase;
   white-space: nowrap;
 
   &:hover {
-    background-color: palette(border-bg);
+    border-color: palette(ink);
+    background: palette(surface-2);
+    color: palette(ink);
   }
 
-  &:active {
-    background-color: palette(border-bg-alt);
+  &:disabled {
+    opacity: 0.55;
+    cursor: default;
   }
 
-  &.icon {
-    &:before {
-      margin-right: 0.5em;
-    }
-  }
-
-  &.fit {
-    display: block;
-    margin: 0 0 (size(element-margin) * 0.5) 0;
-    width: 100%;
-  }
-
-  &.special {
-    background-color: palette(fg-bold);
-    color: palette(bg) !important;
-    font-weight: font(weight-bold);
+  &--primary {
+    border-color: palette(accent);
+    background: palette(accent);
+    color: palette(on-accent);
 
     &:hover {
+      border-color: palette(accent-hover);
+      background: palette(accent-hover);
+      color: palette(on-accent);
     }
-
-    &:active {
-    }
-  }
-
-  &.disabled,
-  &:disabled {
-    pointer-events: none;
-    cursor: default;
-    opacity: 0.25;
   }
 }
 
-input[type='submit'],
-input[type='reset'],
-input[type='button'],
-button {
-  line-height: calc(#{size(element-height)} - 2px);
+.icon-button {
+  @include transition(fast, background-color, color);
+  display: grid;
+  place-items: center;
+  width: size(control-height);
+  height: size(control-height);
+  border-radius: size(radius-control);
+  color: palette(ink-muted);
+
+  &:hover {
+    background: palette(surface-2);
+    color: palette(ink);
+  }
 }

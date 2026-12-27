@@ -43,21 +43,27 @@ markup and expects them there when hydrating, while a client render hoists them 
 `<head>` — so rendering metadata through React and relocating it for crawlers causes a
 hydration mismatch. Every route here is entered by direct URL, so the build owns it.
 
-## Stylesheets
+## Design
 
-The theme is HTML5 UP's "Dimension". Its original `libs/skel` framework has been
-removed in favour of plain Sass modules under `abstracts/`:
+The site is one card over a photo of Munich. Opening a section unfolds the card
+to the right (a full-screen sheet on small screens), and the cover stays in place
+as navigation. `HomePage` only holds which section is selected and whether the
+card is open; all motion is CSS keyed off `.is-open`.
 
-- `abstracts/_variables.scss` holds the design tokens and breakpoints.
-- `abstracts/_functions.scss` exposes `palette()`, `size()`, `duration()` and
-  `font()`. These are deliberately not prefixed with `_`, which would make them
-  private to their module and invisible to `@use`.
-- `abstracts/_mixins.scss` has `breakpoint()` and `padding()`.
-- `base/_reset.scss` is the reset skel used to generate, emitted verbatim.
+Plain Sass, no framework:
 
-Partials pull all of that in with `@use '../abstracts' as *;`. Vendor prefixes
-are no longer generated: only `-webkit-user-select` and `-webkit-appearance` are
-written by hand, because those are still required by shipping Safari versions.
+- `abstracts/_variables.scss` holds the design tokens: colours for the light and
+  dark schemes, sizes, type weights, motion and breakpoints.
+- `abstracts/_functions.scss` exposes them as `palette()`, `size()`, `font()` and
+  `motion()`. A misspelt key fails the build.
+- `abstracts/_mixins.scss` has `breakpoint()`, `transition()` and `gutter()`.
+- `base/_tokens.scss` publishes the colours as CSS custom properties, which is how
+  `prefers-color-scheme: dark` swaps them.
+
+Partials pull the abstracts in with `@use '../abstracts' as *;`.
+
+The site started out on HTML5 UP's "Dimension" theme. Its styles have since been
+replaced.
 
 ## Deployment
 

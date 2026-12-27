@@ -1,52 +1,31 @@
 @use '../abstracts' as *;
 
-///
-/// Dimension by HTML5 UP
-/// html5up.net | @ajlkn
-/// Free for personal and commercial use under the CCA 3.0 license (html5up.net/license)
-///
-
-/* Basic */
-
-// MSIE: Required for IEMobile.
-@-ms-viewport {
-  width: device-width;
-}
-
-// Ensures page width is always >=320px.
-@include breakpoint(xsmall) {
-  html,
-  body {
-    min-width: 320px;
-  }
+html {
+  // Shown behind the photo while it loads, and past its edges on overscroll.
+  background: palette(cover);
 }
 
 body {
-  background: palette(bg);
-
-  // Prevents animation/transition "flicker" on page load.
-  // Automatically added/removed by js/main.js.
-  &.is-loading,
-  .body.is-loading,
-  &.is-switching {
-    *,
-    *:before,
-    *:after {
-      animation: none !important;
-      transition: none !important;
-      transition-delay: none !important;
-    }
-  }
+  min-width: 320px;
 }
 
-// The theme removed focus outlines without a replacement. :focus-visible keeps
-// the ring to keyboard users, so mouse clicks look the same as before.
+img,
+svg {
+  display: block;
+  max-width: 100%;
+}
+
+// Lets CSS widths keep the ratio given by the width/height attributes.
+img {
+  height: auto;
+}
+
 :focus-visible {
   outline: 2px solid palette(accent);
-  outline-offset: 3px;
+  outline-offset: 2px;
 }
 
 ::selection {
   background: palette(accent);
-  color: palette(bg);
+  color: palette(on-accent);
 }

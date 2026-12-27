@@ -1,0 +1,48 @@
+@use '../abstracts' as *;
+
+.page {
+  display: grid;
+  place-items: center;
+  min-height: 100vh;
+  min-height: 100dvh;
+  padding: 2rem;
+
+  @include breakpoint(small) {
+    padding: 1.25rem;
+  }
+}
+
+// The card. Opening a section widens it; both halves keep a fixed width, so the
+// panel is uncovered rather than reflowed on every frame.
+.shell {
+  --shell-open-width: min(70rem, 100vw - 4rem);
+
+  @include breakpoint(wide) {
+    @include transition(unfold, width, height);
+    display: flex;
+    width: size(identity);
+    height: min(38rem, 100dvh - 4rem);
+    overflow: clip;
+    border-radius: size(radius-card);
+    background: palette(surface);
+    box-shadow: 0 24px 60px -16px rgb(5 16 24 / 0.6);
+    animation: card-in motion(unfold) motion(ease);
+
+    .is-open > & {
+      width: var(--shell-open-width);
+      height: min(47rem, 100dvh - 4rem);
+    }
+  }
+
+  @include breakpoint(compact) {
+    width: 100%;
+    max-width: 25rem;
+  }
+}
+
+@keyframes card-in {
+  from {
+    opacity: 0;
+    translate: 0 0.75rem;
+  }
+}

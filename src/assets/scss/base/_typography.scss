@@ -1,219 +1,49 @@
-@use 'sass:math';
 @use '../abstracts' as *;
 
-///
-/// Dimension by HTML5 UP
-/// html5up.net | @ajlkn
-/// Free for personal and commercial use under the CCA 3.0 license (html5up.net/license)
-///
-
-/* Type */
-
-html {
-  font-size: 16pt;
-
-  @include breakpoint(xlarge) {
-    font-size: 12pt;
-  }
-
-  // 16px. Phones are read up close but not that close, and iOS Safari zooms
-  // the page when a focused field is any smaller.
-  @include breakpoint(small) {
-    font-size: 12pt;
-  }
-}
-
-body,
-input,
-select,
-textarea {
-  color: palette(fg);
+body {
+  color: palette(ink);
   font-family: font(family);
   font-weight: font(weight);
   font-size: 1rem;
-  line-height: 1.65;
-}
-
-a {
-  transition:
-    color #{duration(transition)} ease-in-out,
-    background-color #{duration(transition)} ease-in-out,
-    border-bottom-color #{duration(transition)} ease-in-out;
-  border-bottom: dotted 1px palette(fg-light);
-  text-decoration: none;
-  color: inherit;
-
-  &:hover {
-    border-bottom-color: transparent;
-  }
-}
-
-// Contact details are stacked links, so each needs a finger-sized row. The
-// underline moves from the border to the text so padding does not push it away.
-.contact-row {
-  @include breakpoint(small) {
-    a {
-      display: inline-block;
-      padding: 0.6rem 0;
-      border-bottom: 0;
-      text-decoration: underline dotted palette(fg-light);
-      text-underline-offset: 0.3em;
-
-      &:hover {
-        text-decoration-color: transparent;
-      }
-    }
-
-    // Rows without a link keep the same rhythm.
-    &:not(:has(a)) {
-      padding: 0.6rem 0;
-    }
-  }
-}
-
-strong,
-b {
-  color: palette(fg-bold);
-  font-weight: font(weight-bold);
-}
-
-em,
-i {
-  font-style: italic;
-}
-
-p {
-  margin: 0 0 size(element-margin) 0;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
 }
 
 h1,
 h2,
-h3,
-h4,
-h5,
-h6 {
-  color: palette(fg-bold);
+h3 {
   font-weight: font(weight-bold);
-  line-height: 1.5;
-  margin: 0 0 (size(element-margin) * 0.5) 0;
-  text-transform: uppercase;
-  letter-spacing: font(letter-spacing);
-
-  a {
-    color: inherit;
-    text-decoration: none;
-  }
-
-  &.major {
-    border-bottom: solid size(border-width) palette(border);
-    width: -moz-max-content;
-    width: -webkit-max-content;
-    width: -ms-max-content;
-    width: max-content;
-    max-width: 100%;
-    padding-bottom: 0.5rem;
-    margin: 0 0 (size(element-margin) * 1) 0;
-  }
+  line-height: 1.25;
+  text-wrap: balance;
 }
 
 h1 {
-  font-size: 2.25rem;
-  line-height: 1.3;
-  letter-spacing: font(letter-spacing-heading);
+  font-size: 1.75rem;
+  letter-spacing: -0.015em;
 }
 
 h2 {
-  font-size: 1.5rem;
-  line-height: 1.4;
-  letter-spacing: font(letter-spacing-heading);
+  font-size: 1.375rem;
+  letter-spacing: -0.01em;
 }
 
 h3 {
-  font-size: 1rem;
+  font-size: 1.0625rem;
 }
 
-h4 {
-  font-size: 0.8rem;
+p {
+  text-wrap: pretty;
 }
 
-h5 {
-  font-size: 0.7rem;
-}
+a {
+  @include transition(fast, color, text-decoration-color);
+  color: palette(accent);
+  text-decoration: underline;
+  text-decoration-color: color-mix(in srgb, currentcolor 40%, transparent);
+  text-underline-offset: 0.2em;
 
-h6 {
-  font-size: 0.6rem;
-}
-
-@include breakpoint(small) {
-  h1 {
-    font-size: 1.75rem;
-    line-height: 1.4;
+  &:hover {
+    color: palette(accent-hover);
+    text-decoration-color: currentcolor;
   }
-
-  h2 {
-    font-size: 1.25em;
-    line-height: 1.5;
-    letter-spacing: 0.3rem;
-  }
-}
-
-sub {
-  font-size: 0.8rem;
-  position: relative;
-  top: 0.5rem;
-}
-
-sup {
-  font-size: 0.8rem;
-  position: relative;
-  top: -0.5rem;
-}
-
-blockquote {
-  border-left: solid (size(border-width) * 4) palette(border);
-  font-style: italic;
-  margin: 0 0 size(element-margin) 0;
-  padding: math.div(size(element-margin), 4) 0 math.div(size(element-margin), 4)
-    size(element-margin);
-}
-
-code {
-  background: palette(border-bg);
-  border-radius: size(border-radius);
-  font-family: font(family-fixed);
-  font-size: 0.9rem;
-  margin: 0 0.25rem;
-  padding: 0.25rem 0.65rem;
-}
-
-pre {
-  -webkit-overflow-scrolling: touch;
-  font-family: font(family-fixed);
-  font-size: 0.9rem;
-  margin: 0 0 size(element-margin) 0;
-
-  code {
-    display: block;
-    line-height: 1.75;
-    padding: 1rem 1.5rem;
-    overflow-x: auto;
-  }
-}
-
-hr {
-  border: 0;
-  border-bottom: solid size(border-width) palette(border);
-  margin: (size(element-margin) * 1.375) 0;
-}
-
-.align-left {
-  text-align: left;
-}
-
-.align-center {
-  text-align: center;
-}
-
-.align-right {
-  text-align: right;
 }

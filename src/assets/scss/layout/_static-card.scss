@@ -1,0 +1,63 @@
+@use '../abstracts' as *;
+
+// The same card for the standalone pages, folded top to bottom.
+.static-card {
+  width: 100%;
+  max-width: 27rem;
+  overflow: clip;
+  border-radius: size(radius-card);
+  background: palette(surface);
+  box-shadow: 0 24px 60px -16px rgb(5 16 24 / 0.6);
+  animation: card-in motion(unfold) motion(ease);
+
+  &__cover {
+    @include transition(fast, background-color);
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 1.25rem 2rem;
+    background: palette(cover);
+    color: palette(cover-ink);
+    font-size: 1.125rem;
+    font-weight: font(weight-bold);
+    text-decoration: none;
+
+    &:hover {
+      background: palette(cover-hover);
+      color: palette(cover-ink);
+    }
+
+    &:focus-visible {
+      outline-color: palette(cover-ink);
+      outline-offset: -4px;
+    }
+
+    img {
+      width: 3.5rem;
+      height: 3.5rem;
+    }
+  }
+
+  &__body {
+    display: grid;
+    gap: 1rem;
+    padding: 1.75rem 2rem 2rem;
+  }
+
+  &__body > .button {
+    justify-self: start;
+  }
+
+  @include breakpoint(small) {
+    &__cover,
+    &__body {
+      padding-inline: size(gutter-small);
+    }
+  }
+}
+
+.friend-code {
+  font-size: 1.75rem;
+  font-weight: font(weight-bold);
+  font-variant-numeric: tabular-nums;
+}

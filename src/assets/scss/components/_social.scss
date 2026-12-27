@@ -1,0 +1,28 @@
+@use '../abstracts' as *;
+
+.social {
+  display: flex;
+  gap: 0.25rem;
+  // Optically aligns the first glyph, not its hit area, with the text above.
+  margin-left: -0.75rem;
+
+  a {
+    @include transition(fast, background-color, color);
+    display: grid;
+    place-items: center;
+    width: size(control-height);
+    height: size(control-height);
+    border-radius: size(radius-control);
+    color: palette(cover-muted);
+
+    &:hover {
+      background: palette(cover-hover);
+      color: palette(cover-ink);
+    }
+  }
+
+  svg {
+    width: 1.25rem;
+    height: 1.25rem;
+  }
+}

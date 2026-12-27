@@ -1,29 +1,28 @@
 @use 'sass:map';
-@use 'sass:string';
 @use 'variables' as *;
 
-// Token accessors. These replace skel's `val()` helper, which walked a map with
-// a variadic key list; every call site in this theme passes a single key, so
-// these take one and fail loudly on a typo instead of returning null.
-
-@function duration($key) {
-  @return _token($duration, $key, 'duration');
-}
+// Token accessors. Each takes one key and fails the build on a typo instead of
+// returning null.
 
 @function font($key) {
   @return _token($font, $key, 'font');
 }
 
-/// Returns a colour as `var(--color-<key>)` rather than a literal, so themes
-/// can be overridden at runtime. See base/_tokens.scss, which emits the custom
-/// properties this refers to.
-///
-/// The key is still validated against `$palette`, so a typo fails the build
-/// instead of silently emitting a `var()` that resolves to nothing.
+@function size($key) {
+  @return _token($size, $key, 'size');
+}
+
+@function motion($key) {
+  @return _token($motion, $key, 'motion');
+}
+
+/// Returns a colour as `var(--color-<key>)` rather than a literal, so the dark
+/// scheme can override it at runtime. See base/_tokens.scss, which emits the
+/// custom properties this refers to.
 ///
 /// Because the result is a `var()` reference and not a colour, it cannot be
 /// passed to Sass colour functions such as `color.adjust`. Add a named token to
-/// `$palette` for a derived shade instead -- `bg-translucent` is the example.
+/// `$palette` for a derived shade instead.
 @function palette($key) {
   @if not map.has-key($palette, $key) {
     @error 'Unknown palette token: #{$key}.';
@@ -32,63 +31,10 @@
   @return var(--color-#{$key});
 }
 
-/// Returns the literal colour, for the one place `var()` cannot reach: an SVG
-/// inside `url()` is a separate document and never sees the page's custom
-/// properties. Use `palette()` everywhere else.
-@function palette-literal($key) {
-  @return _token($palette, $key, 'palette');
-}
-
-/// The raw colour map, for base/_tokens.scss to emit. Nothing else should need
-/// the literal values.
-@function palette-map() {
-  @return $palette;
-}
-
-@function size($key) {
-  @return _token($size, $key, 'size');
-}
-
 @function _token($source, $key, $name) {
   @if not map.has-key($source, $key) {
     @error 'Unknown #{$name} token: #{$key}.';
   }
 
   @return map.get($source, $key);
-}
-
-/// Replaces every occurrence of $search within $subject.
-@function str-replace($subject, $search, $replace: '') {
-  $index: string.index($subject, $search);
-
-  @if $index {
-    @return string.slice($subject, 1, $index - 1) + $replace +
-      str-replace(
-        string.slice($subject, $index + string.length($search)),
-        $search,
-        $replace
-      );
-  }
-
-  @return $subject;
-}
-
-/// Percent-encodes an inline SVG for use in url(). Keeps the close button's
-/// cross as markup rather than a committed asset.
-@function svg-url($svg) {
-  @if string.index($svg, 'var(') {
-    @error 'svg-url() cannot use var(). Use palette-literal() for colours.';
-  }
-
-  $svg: str-replace($svg, '"', "'");
-  $svg: str-replace($svg, '%', '%25');
-  $svg: str-replace($svg, '<', '%3C');
-  $svg: str-replace($svg, '>', '%3E');
-  $svg: str-replace($svg, '&', '%26');
-  $svg: str-replace($svg, '#', '%23');
-  $svg: str-replace($svg, '{', '%7B');
-  $svg: str-replace($svg, '}', '%7D');
-  $svg: str-replace($svg, ';', '%3B');
-
-  @return url('data:image/svg+xml;charset=utf8,#{$svg}');
 }

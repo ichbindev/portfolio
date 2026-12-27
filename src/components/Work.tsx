@@ -1,50 +1,42 @@
 import { useState } from 'react';
-import Project from './Project';
+import WorkCard from './WorkCard';
 import projects from '../content/projects';
 import companies from '../content/companies';
-import type { ArticleProps, WorkItem } from '../types';
 
-type View = 'companies' | 'projects';
-
-const VIEWS: { id: View; label: string; items: WorkItem[] }[] = [
-  { id: 'companies', label: 'Companies', items: companies },
-  { id: 'projects', label: 'Projects', items: projects },
+const LISTS = [
+  { label: 'Companies', items: companies },
+  { label: 'Projects', items: projects },
 ];
 
-const Work = ({ article, articleTimeout, close }: ArticleProps) => {
-  const [view, setView] = useState<View>('companies');
-  const items = VIEWS.find(({ id }) => id === view)?.items ?? [];
+const Work = () => {
+  const [selected, setSelected] = useState(0);
 
   return (
-    <article
-      id="work"
-      className={`${article === 'work' ? 'active' : ''} ${
-        articleTimeout ? 'timeout' : ''
-      }`}
-      style={{ display: 'none' }}
-    >
-      {close}
-      <h2 className="major">Work</h2>
-      <div className="work-toggle" role="group" aria-label="Show">
-        {VIEWS.map(({ id, label }) => (
+    <>
+      <div
+        className="segmented"
+        role="group"
+        aria-label="Type of work"
+        data-selected={selected}
+      >
+        {LISTS.map(({ label }, index) => (
           <button
-            key={id}
+            key={label}
             type="button"
-            aria-pressed={view === id}
-            onClick={() => setView(id)}
+            aria-pressed={index === selected}
+            onClick={() => setSelected(index)}
           >
             {label}
           </button>
         ))}
       </div>
-      {/* Keyed by view so switching lists replaces the cards outright: ids
-          are only unique within a list. */}
-      <ul className="work-list" key={view}>
-        {items.map(({ id, ...item }) => (
-          <Project key={id} {...item} />
+      {/* Keyed so the entrance animation replays when the list changes. */}
+      <ul key={selected} className="work-list">
+        {LISTS[selected].items.map((item) => (
+          <WorkCard key={item.id} {...item} />
         ))}
       </ul>
-    </article>
+    </>
   );
 };
 

@@ -37,7 +37,7 @@ describe('Social', () => {
 
   it('renders an icon inside every link', () => {
     const { container } = render(<Social />);
-    const links = container.querySelectorAll('a.icon');
+    const links = container.querySelectorAll('a');
 
     expect(links).toHaveLength(3);
     links.forEach((link) => expect(link.querySelector('svg')).toBeTruthy());

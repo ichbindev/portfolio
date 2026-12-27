@@ -1,136 +1,121 @@
-import { describe, it, expect, beforeEach, afterEach, vi } from 'vitest';
-import { act, fireEvent, screen } from '@testing-library/react';
+import { describe, it, expect } from 'vitest';
+import { fireEvent, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { renderAt } from './utils';
 
-/** The open/close transitions are staged behind 250ms/275ms timers. */
-const settle = async () => {
-  await act(async () => {
-    vi.advanceTimersByTime(400);
-  });
+const isOpen = () => document.querySelector('.page.is-open') !== null;
+const panel = () => document.querySelector('#panel');
+const navButton = (name: string) => screen.getByRole('button', { name });
+
+const openWork = async () => {
+  const user = userEvent.setup();
+  renderAt('/');
+  await user.click(navButton('Work'));
+  return user;
 };
 
-const openArticle = async (user: ReturnType<typeof userEvent.setup>) => {
-  await user.click(screen.getByRole('button', { name: 'Work' }));
-  await settle();
-};
-
-const workArticle = () => document.querySelector('#work');
-
-describe('home page article interactions', () => {
-  let user: ReturnType<typeof userEvent.setup>;
-
-  beforeEach(() => {
-    vi.useFakeTimers({ shouldAdvanceTime: true });
-    // jsdom has no layout, so it does not implement scrolling.
-    vi.spyOn(window, 'scrollTo').mockImplementation(() => {});
-    user = userEvent.setup({ advanceTimers: vi.advanceTimersByTime });
-  });
-
-  afterEach(() => {
-    vi.useRealTimers();
-    vi.restoreAllMocks();
-  });
-
-  it('opens an article from the header nav', async () => {
+describe('home page card', () => {
+  it('starts folded, with the panel out of reach', () => {
     renderAt('/');
-    await openArticle(user);
-    expect(workArticle()).toHaveClass('active');
-    expect(document.querySelector('#main')).toHaveStyle({ display: 'flex' });
+    expect(isOpen()).toBe(false);
+    expect(panel()).toHaveAttribute('inert');
+    expect(document.body).toHaveFocus();
   });
 
-  it('closes the open article with the close control', async () => {
-    renderAt('/');
-    await openArticle(user);
-
-    // The article carries an inline display:none that the .active class
-    // overrides via stylesheet, so it is outside jsdom's accessibility tree.
-    const closeControl = workArticle()?.querySelector('.close');
-    expect(closeControl).toBeTruthy();
-    await user.click(closeControl as Element);
-    await settle();
-
-    expect(workArticle()).not.toHaveClass('active');
+  it('opens a section from the nav and moves focus to its title', async () => {
+    await openWork();
+    expect(isOpen()).toBe(true);
+    expect(panel()).not.toHaveAttribute('inert');
+    expect(navButton('Work')).toHaveAttribute('aria-expanded', 'true');
+    expect(document.querySelector('#work')).toBeVisible();
+    expect(document.querySelector('#work-title')).toHaveFocus();
   });
 
-  // The close control follows the reader down a panel, so closing part way is
-  // normal and must not leave the next view scrolled.
-  it('returns to the top when a panel opens and when it closes', async () => {
-    renderAt('/');
-    await openArticle(user);
-    expect(window.scrollTo).toHaveBeenCalledTimes(1);
-    expect(window.scrollTo).toHaveBeenLastCalledWith(0, 0);
+  it('switches sections without closing first', async () => {
+    const user = await openWork();
+    await user.click(navButton('About'));
 
+    expect(isOpen()).toBe(true);
+    expect(document.querySelector('#about')).toBeVisible();
+    expect(document.querySelector('#work')).not.toBeVisible();
+    expect(document.querySelector('#about-title')).toHaveFocus();
+  });
+
+  it('closes with the close button and returns focus to the nav', async () => {
+    const user = await openWork();
+    await user.click(navButton('Close section'));
+
+    expect(isOpen()).toBe(false);
+    expect(navButton('Work')).toHaveFocus();
+  });
+
+  it('closes when the open section is selected again', async () => {
+    const user = await openWork();
+    await user.click(navButton('Work'));
+    expect(isOpen()).toBe(false);
+  });
+
+  it('closes when Escape is pressed', async () => {
+    const user = await openWork();
     await user.keyboard('{Escape}');
-    await settle();
-    expect(window.scrollTo).toHaveBeenCalledTimes(2);
+    expect(isOpen()).toBe(false);
   });
 
-  /**
-   * Regression test: the old class component registered its keydown handler
-   * as a local const but tried to remove `this.handleKeyDown`, so Escape
-   * handling was never cleaned up. Verifies Escape actually closes.
-   */
-  it('closes the open article when Escape is pressed', async () => {
-    renderAt('/');
-    await openArticle(user);
-    expect(workArticle()).toHaveClass('active');
+  it('closes on a click around the card, but not inside it', async () => {
+    const user = await openWork();
 
-    await user.keyboard('{Escape}');
-    await settle();
+    await user.click(document.querySelector('#work-title') as Element);
+    expect(isOpen()).toBe(true);
 
-    expect(workArticle()).not.toHaveClass('active');
-  });
-
-  // #main fills the page around a short panel, so it has to count as outside.
-  it.each(['#wrapper', '#main'])(
-    'closes the open article when clicking %s around it',
-    async (selector) => {
-      renderAt('/');
-      await openArticle(user);
-
-      await user.click(document.querySelector(selector) as Element);
-      await settle();
-
-      expect(workArticle()).not.toHaveClass('active');
-    }
-  );
-
-  it('stays open when clicking inside the article', async () => {
-    renderAt('/');
-    await openArticle(user);
-
-    await user.click(workArticle()?.querySelector('h2') as Element);
-    await settle();
-
-    expect(workArticle()).toHaveClass('active');
+    await user.click(document.querySelector('.page') as Element);
+    expect(isOpen()).toBe(false);
+    expect(navButton('Work')).toHaveFocus();
   });
 
   it('stays open when a drag starts inside and ends outside', async () => {
-    renderAt('/');
-    await openArticle(user);
+    await openWork();
+    const page = document.querySelector('.page') as Element;
 
     // The browser sends the click to the closest shared ancestor.
-    const wrapper = document.querySelector('#wrapper') as Element;
-    fireEvent.pointerDown(workArticle()?.querySelector('h2') as Element);
-    fireEvent.pointerUp(wrapper);
-    fireEvent.click(wrapper);
-    await settle();
+    fireEvent.pointerDown(document.querySelector('#work-title') as Element);
+    fireEvent.pointerUp(page);
+    fireEvent.click(page);
 
-    expect(workArticle()).toHaveClass('active');
+    expect(isOpen()).toBe(true);
   });
 
   it('stays open after a double click on the nav', async () => {
+    const user = userEvent.setup();
     renderAt('/');
-    await user.dblClick(screen.getByRole('button', { name: 'Work' }));
-    await settle();
-
-    expect(workArticle()).toHaveClass('active');
+    await user.dblClick(navButton('Work'));
+    expect(isOpen()).toBe(true);
   });
 
-  it('opens straight to the contact article on /contact', async () => {
+  it('starts from the top each time a section opens', async () => {
+    const user = await openWork();
+    const scroller = document.querySelector('.panel__scroll') as Element;
+    scroller.scrollTop = 200;
+
+    await user.keyboard('{Escape}');
+    await user.click(navButton('Work'));
+
+    expect(scroller.scrollTop).toBe(0);
+  });
+
+  it('keeps a half-written message while visiting another section', async () => {
+    const user = userEvent.setup();
     renderAt('/contact');
-    await settle();
-    expect(document.querySelector('#contact-card')).toHaveClass('active');
+    await user.type(screen.getByLabelText('Message'), 'Hello');
+    await user.click(navButton('Work'));
+    await user.click(navButton('Contact'));
+
+    expect(screen.getByLabelText('Message')).toHaveValue('Hello');
+  });
+
+  it('opens straight to contact on /contact without taking focus', () => {
+    renderAt('/contact');
+    expect(isOpen()).toBe(true);
+    expect(document.querySelector('#contact')).toBeVisible();
+    expect(document.body).toHaveFocus();
   });
 });

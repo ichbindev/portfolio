@@ -1,0 +1,54 @@
+@use '../abstracts' as *;
+
+.backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  background: palette(cover);
+
+  &::before,
+  &::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+  }
+
+  &::before {
+    @include transition(unfold, scale);
+    background: url('/images/bg.webp') center / cover no-repeat;
+
+    // The center of the same photo at full height. A portrait phone only ever
+    // shows that part, so it looks the same for less than half the download.
+    @media (orientation: portrait) and (max-width: 736px) {
+      background-image: url('/images/bg-portrait.webp');
+    }
+  }
+
+  // Settles the photo behind the card, a little further once it is open.
+  &::after {
+    @include transition(unfold, opacity);
+    background: palette(cover);
+    opacity: 0.3;
+  }
+
+  .is-open > & {
+    &::before {
+      scale: 1.03;
+    }
+
+    &::after {
+      opacity: 0.55;
+    }
+  }
+
+  @media (prefers-color-scheme: dark) {
+    &::after {
+      opacity: 0.55;
+    }
+
+    .is-open > &::after {
+      opacity: 0.7;
+    }
+  }
+}

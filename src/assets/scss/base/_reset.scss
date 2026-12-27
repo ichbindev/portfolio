@@ -35,22 +35,35 @@
      font rather than the UA's. */
   :where(
     body,
-    h1, h2, h3, h4, h5, h6,
-    p, blockquote, pre,
-    dl, dd, ol, ul, li, menu,
-    figure, figcaption,
-    fieldset, legend,
-    table, caption, th, td,
+    h1,
+    h2,
+    h3,
+    h4,
+    h5,
+    h6,
+    p,
+    blockquote,
+    pre,
+    dl,
+    dd,
+    ol,
+    ul,
+    li,
+    menu,
+    figure,
+    figcaption,
+    fieldset,
+    legend,
+    table,
+    caption,
+    th,
+    td,
     hr
   ) {
     margin: 0;
     padding: 0;
   }
 
-  // `div` and `span` matter here: #header .content sets only `border-top-width`
-  // and `border-bottom-width` on top of `border-style: solid`, and relies on the
-  // reset to have zeroed the left and right. Drop them and the UA's `medium`
-  // (3px) default reappears down each side of the header.
   :where(
     html, body, div, span,
     h1, h2, h3, h4, h5, h6,
@@ -59,9 +72,7 @@
     small, strong, sub, sup, var, b, u, i, mark, time, output, ruby,
     dl, dt, dd, ol, ul, li,
     // Form controls were absent from the old Meyer reset, so `button` fell back
-    // to the UA font. components/_button.scss sets size, weight and tracking but
-    // never family, which left the Work toggle rendering in Arial while the rest
-    // of the page used Source Sans Pro. Inheriting here fixes that.
+    // to the UA font. No component sets a family, so they must inherit it here.
     fieldset, form, label, legend, button, input, select, textarea,
     table, caption, tbody, tfoot, thead, tr, th, td,
     article, aside, canvas, details, embed, figure, figcaption, footer,
@@ -105,9 +116,8 @@
     text-size-adjust: 100%;
   }
 
-  /* Honour an explicit request for less motion. The theme animates panel
-     transitions and the background fade on load; this is additive and changes
-     nothing for users who have not asked for it. */
+  /* Honour an explicit request for less motion. Delays are cleared as well:
+     the compact layout delays `visibility` until the sheet has arrived. */
   @media (prefers-reduced-motion: reduce) {
     *,
     *::before,
@@ -115,6 +125,7 @@
       animation-duration: 0.01ms !important;
       animation-iteration-count: 1 !important;
       transition-duration: 0.01ms !important;
+      transition-delay: 0s !important;
       scroll-behavior: auto !important;
     }
   }
