@@ -1,47 +1,64 @@
 @use '../abstracts' as *;
 
 .memory {
-  &__listings {
+  &__ways {
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
+    grid-template-columns: 1fr 1fr;
     gap: 1rem;
     margin-bottom: 1.5rem;
 
-    @include breakpoint(medium) {
-      grid-template-columns: 1fr;
+    @include breakpoint(small) {
+      grid-template-columns: minmax(0, 1fr);
     }
 
-    > li {
+    > div {
       padding: 1.25rem 1.375rem;
       background: palette('white');
     }
-
-    li li {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 0.75rem;
-      min-height: 2.75rem;
-      border-top: 1px solid palette('silver');
-
-      &.is-done > * {
-        animation: account-in motion(base) motion(ease);
-      }
-    }
   }
 
-  h3 {
-    margin-bottom: 0.75rem;
-  }
-
-  .tag {
-    padding: 0 0.5rem;
-    background: palette('orange');
-    font-size: 0.875rem;
+  &__count {
     font-weight: font(weight-medium);
+    font-variant-numeric: tabular-nums;
 
-    &--free {
-      background: palette('lime');
+    strong {
+      margin-right: 0.25rem;
+      font-size: clamp(2.5rem, 6vw, 4rem);
+      line-height: 1.1;
     }
+  }
+
+  // As tall with the extra sentence as without it, at least on wide screens.
+  &__text {
+    min-height: 6.5em;
+    margin-block: 0.75rem;
+    padding-top: 0.75rem;
+    border-top: 1px solid palette('silver');
+    font-size: 1.125rem;
+    line-height: 1.6;
+  }
+
+  // Marked like with a highlighter, from left to right.
+  .is-sent {
+    padding-block: 0.15em;
+    background: linear-gradient(palette('orange'), palette('orange')) no-repeat;
+    animation: mark-sent motion(base) motion(ease);
+  }
+}
+
+@keyframes mark-sent {
+  from {
+    background-size: 0 100%;
+  }
+
+  to {
+    background-size: 100% 100%;
+  }
+}
+
+// Forced colours remove the highlight.
+@media (forced-colors: active) {
+  .memory .is-sent {
+    text-decoration: underline;
   }
 }

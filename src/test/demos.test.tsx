@@ -5,7 +5,9 @@ import PopUps from '../components/demos/PopUps';
 import MoveItems, { TOTAL, planFloor } from '../components/demos/MoveItems';
 import TestAccounts from '../components/demos/TestAccounts';
 import LoadRace from '../components/demos/LoadRace';
-import TranslationMemory from '../components/demos/TranslationMemory';
+import TranslationMemory, {
+  PARAGRAPH,
+} from '../components/demos/TranslationMemory';
 import Calculator, { play } from '../components/demos/Calculator';
 
 const status = () => screen.getByRole('status');
@@ -174,24 +176,24 @@ describe('LoadRace', () => {
 });
 
 describe('TranslationMemory', () => {
-  it('charges for new phrases only', async () => {
-    render(<TranslationMemory />);
+  it('pays for the new sentence only', async () => {
+    const { container } = render(<TranslationMemory />);
+    const sent = () =>
+      [...container.querySelectorAll('.memory__ways > div')].map((way) =>
+        [...way.querySelectorAll('.is-sent')].map((el) => el.textContent)
+      );
+    expect(status()).toHaveTextContent('Nothing to translate.');
+    expect(sent()).toEqual([[], []]);
 
-    await press('Translate the lakeside cabin');
-    expect(screen.getAllByText('Paid')).toHaveLength(3);
-    expect(screen.queryByText('Free')).not.toBeInTheDocument();
+    await press('Add a sentence');
+    const added = 'There is a sauna in the garden.';
+    expect(sent()).toEqual([PARAGRAPH.map(({ text }) => text), [added]]);
+    expect(status()).toHaveTextContent(
+      `Paid for ${added.length} characters instead of 140.`
+    );
 
-    await press('Translate the forest house');
-    expect(screen.getAllByText('Paid')).toHaveLength(4);
-    expect(screen.getAllByText('Free')).toHaveLength(2);
-
-    await press('Translate the old boathouse');
-    expect(screen.getAllByText('Paid')).toHaveLength(4);
-    expect(screen.getAllByText('Free')).toHaveLength(5);
-    expect(status()).toHaveTextContent('13 words paid for, 15 reused for free');
-
-    await press('Forget everything');
-    expect(status()).toHaveTextContent('Nothing translated yet.');
+    await press('Take it out again');
+    expect(status()).toHaveTextContent('Nothing to translate.');
   });
 });
 

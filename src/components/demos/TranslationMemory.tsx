@@ -1,80 +1,79 @@
 import { useState } from 'react';
 
-const PHRASES = {
-  sleeps: ['Sleeps six.', 'Platz für sechs Personen.'],
-  lake: ['Five minutes from the lake.', 'Fünf Minuten bis zum See.'],
-  smoking: ['No smoking.', 'Rauchen verboten.'],
-  sauna: ['Sauna in the garden.', 'Sauna im Garten.'],
-} as const;
+interface Sentence {
+  text: string;
+  /** The one that the owner of the listing adds. */
+  isNew?: boolean;
+}
 
-type Phrase = keyof typeof PHRASES;
-
-const LISTINGS: { name: string; phrases: Phrase[] }[] = [
-  { name: 'Lakeside cabin', phrases: ['sleeps', 'lake', 'smoking'] },
-  { name: 'Forest house', phrases: ['sleeps', 'sauna', 'smoking'] },
-  { name: 'Old boathouse', phrases: ['lake', 'sauna', 'smoking'] },
+export const PARAGRAPH: Sentence[] = [
+  { text: 'This cabin sleeps six and is right on the lake.' },
+  { text: 'Two canoes are in the boathouse.' },
+  { text: 'There is a sauna in the garden.', isNew: true },
+  { text: 'Please do not smoke inside.' },
 ];
 
-const words = (phrase: Phrase) => PHRASES[phrase][0].split(' ').length;
+const join = (sentences: Sentence[]) =>
+  sentences.map(({ text }) => text).join(' ');
 
-/** Vrbo: a translation memory, so known phrases are not paid for again. */
+const WAYS = [
+  { name: 'Before', note: 'The whole paragraph is translated again.' },
+  { name: 'After', note: 'Only the new sentence is translated.' },
+];
+
+/**
+ * Vrbo: sentences are compared with the ones that were translated before, and
+ * only new ones are sent off. Translation was paid for by the character.
+ */
 const TranslationMemory = () => {
-  const [translated, setTranslated] = useState(0);
+  const [isAdded, setIsAdded] = useState(false);
 
-  const listings = LISTINGS.map(({ name, phrases }, index) => ({
-    name,
-    lines: phrases.map((phrase) => ({
-      phrase,
-      isDone: index < translated,
-      isKnown: LISTINGS.slice(0, index).some((earlier) =>
-        earlier.phrases.includes(phrase)
-      ),
-    })),
-  }));
-  const count = (known: boolean) =>
-    listings
-      .flatMap(({ lines }) => lines)
-      .filter(({ isDone, isKnown }) => isDone && isKnown === known)
-      .reduce((sum, { phrase }) => sum + words(phrase), 0);
-  const finished = translated === LISTINGS.length;
+  const sentences = PARAGRAPH.filter(({ isNew }) => !isNew || isAdded);
+  const ways = WAYS.map((way, index) => {
+    const isSent = ({ isNew }: Sentence) =>
+      isAdded && (index === 0 || Boolean(isNew));
+    return {
+      ...way,
+      isSent,
+      characters: join(sentences.filter(isSent)).length,
+    };
+  });
+  const [before, after] = ways;
 
   return (
     <div className="memory">
-      <ul className="memory__listings">
-        {listings.map(({ name, lines }) => (
-          <li key={name}>
+      <div className="memory__ways">
+        {ways.map(({ name, note, isSent, characters }) => (
+          <div key={name}>
             <h3>{name}</h3>
-            <ul>
-              {lines.map(({ phrase, isDone, isKnown }) => (
-                <li key={phrase} className={isDone ? 'is-done' : undefined}>
-                  <span lang={isDone ? 'de' : 'en'}>
-                    {PHRASES[phrase][isDone ? 1 : 0]}
-                  </span>
-                  {isDone && (
-                    <span className={isKnown ? 'tag tag--free' : 'tag'}>
-                      {isKnown ? 'Free' : 'Paid'}
-                    </span>
-                  )}
-                </li>
+            <p className="memory__count">
+              <strong>{characters}</strong> characters translated
+            </p>
+            <p className="memory__text">
+              {sentences.map((sentence) => (
+                <span key={sentence.text}>
+                  <span className={isSent(sentence) ? 'is-sent' : undefined}>
+                    {sentence.text}
+                  </span>{' '}
+                </span>
               ))}
-            </ul>
-          </li>
+            </p>
+            <p>{isAdded ? note : 'Everything here is translated already.'}</p>
+          </div>
         ))}
-      </ul>
+      </div>
       <div className="demo-controls">
         <button
           type="button"
           className="button"
-          onClick={() => setTranslated(finished ? 0 : translated + 1)}
+          onClick={() => setIsAdded(!isAdded)}
         >
-          {finished
-            ? 'Forget everything'
-            : `Translate the ${LISTINGS[translated].name.toLowerCase()}`}
+          {isAdded ? 'Take it out again' : 'Add a sentence'}
         </button>
         <p role="status">
-          {translated === 0
-            ? 'Nothing translated yet.'
-            : `${count(false)} words paid for, ${count(true)} reused for free.`}
+          {isAdded
+            ? `Paid for ${after.characters} characters instead of ${before.characters}.`
+            : 'Nothing to translate.'}
         </p>
       </div>
     </div>

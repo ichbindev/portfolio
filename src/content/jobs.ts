@@ -76,7 +76,7 @@ const jobs: Record<JobId, Job> = {
     link: 'https://www.vrbo.com/',
     headline: 'Never pay for the same sentence twice.',
     demoNote:
-      'We were paying for the same translations again and again, so I built a service that remembers them. It freed more than $750,000 for new content. These listings are examples.',
+      'We paid by the character, and one new sentence meant translating the whole paragraph again. My service compares the sentences and sends only the new ones, which freed more than $750,000 for new content. The listing is an example.',
     description:
       "Vrbo, called HomeAway when I joined, is Expedia's marketplace for vacation rentals. I worked on machine translation, image storage and serving, destination landing pages, and the service behind all of the property content.",
     results: [
