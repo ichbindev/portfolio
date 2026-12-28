@@ -2,7 +2,14 @@
 
 // Sized in its own unit, so it scales as one thing and always fits the window.
 .calculator {
-  --u: min(1.4rem, 4.4vw, 2.5vh);
+  --u: min(1.4rem, 4.4vw, (100vh - 5rem) / 35.7);
+  --u: min(1.4rem, 4.4vw, (100svh - 5rem) / 35.7);
+
+  // Keys that fit a phone on its side would be too small to press.
+  @include breakpoint(short) {
+    --u: 0.8rem;
+  }
+
   position: relative;
   width: calc(21 * var(--u));
   padding: calc(1.1 * var(--u));

@@ -1,85 +1,76 @@
-import { useCallback, useEffect, useRef } from 'react';
+import { useCallback, useLayoutEffect, useRef } from 'react';
 import Calculator from './Calculator';
 import Placeholder from './Placeholder';
 
-const INTRO = ['IT', 'ALL', 'CAME', 'FROM', 'THIS'];
+const TALL_INTRO = ['IT', 'ALL', 'CAME', 'FROM', 'THIS'];
+const WIDE_INTRO = ['IT ALL', 'CAME FROM', 'THIS'];
+
+const ZOOM_SECONDS = 2.2;
 
 /**
- * Where it started. The camera is so close to the calculator that its screen
- * fills the window, just like the scenes before it, and then it pulls back.
+ * Where it started. With `zoom` it comes on as a close-up of the calculator's
+ * screen, which looks just like the scenes before it, and the camera pulls
+ * back. Each new number does that again; whoever scrolls here sees it all.
  */
-const Beginnings = () => {
+const Beginnings = ({ zoom }: { zoom: number }) => {
   const section = useRef<HTMLElement>(null);
+  const title = useRef<HTMLHeadingElement>(null);
   const progress = useRef(1);
 
-  useEffect(() => {
+  // A layout effect, so that nothing in between is ever painted.
+  useLayoutEffect(() => {
     const element = section.current;
     const device = element?.querySelector<HTMLElement>('.calculator');
     const screen = element?.querySelector<HTMLElement>('.calculator__screen');
-    const pin = device?.parentElement;
-    const track = pin?.parentElement;
-    if (!element || !device || !screen || !pin || !track) return;
-    const motion = window.matchMedia?.('(prefers-reduced-motion: reduce)');
-    let frame = 0;
+    if (!zoom || !element || !device || !screen) return;
+    element.scrollIntoView({ behavior: 'instant' });
+    title.current?.focus({ preventScroll: true });
+    if (window.matchMedia?.('(prefers-reduced-motion: reduce)').matches) return;
 
-    const place = () => {
-      frame = 0;
-      const { top, height } = track.getBoundingClientRect();
-      const view = window.innerHeight;
-      const distance = height - pin.offsetHeight;
-      const scrolled = Math.min(1, Math.max(0, -top / distance));
-      // Holds the close-up for a moment first, then stops before the end.
-      const t =
-        motion?.matches || distance < 1
-          ? 1
-          : Math.min(1, Math.max(0, (scrolled - 0.18) / 0.6));
+    let frame = 0;
+    const start = performance.now();
+    const finish = () => {
+      cancelAnimationFrame(frame);
+      progress.current = 1;
+      device.style.transform = '';
+      element.classList.remove('is-near');
+    };
+    // Measured once, while nothing is transformed.
+    const { left, top, width, height } = screen.getBoundingClientRect();
+    const own = device.getBoundingClientRect();
+    const x = left + width / 2;
+    const y = top + height / 2;
+    const view = { width: element.offsetWidth, height: window.innerHeight };
+    const closest = 1.04 * Math.max(view.width / width, view.height / height);
+    device.style.transformOrigin = `${x - own.left}px ${y - own.top}px`;
+
+    const place = (now: number) => {
+      // Holds the close-up for a moment first.
+      const seconds = Math.max(0, now - start) / 1000;
+      const t = Math.min(1, Math.max(0, (seconds - 0.7) / ZOOM_SECONDS));
       progress.current = t;
       element.classList.toggle('is-near', t < 0.86);
       if (t === 1) {
-        device.style.transform = '';
+        finish();
         return;
       }
-      // Offsets ignore transforms, so these are the calculator's real places.
-      const x =
-        pin.getBoundingClientRect().left +
-        device.offsetLeft +
-        screen.offsetLeft +
-        screen.offsetWidth / 2;
-      const y = device.offsetTop + screen.offsetTop + screen.offsetHeight / 2;
-      const width = element.offsetWidth;
-      const closest =
-        1.04 * Math.max(width / screen.offsetWidth, view / screen.offsetHeight);
-      const eased = t * t * (3 - 2 * t);
-      const scale = closest ** (1 - eased);
+      const scale = closest ** (1 - t * t * (3 - 2 * t));
       const near = (scale - 1) / (closest - 1);
-      device.style.transformOrigin = `${screen.offsetLeft + screen.offsetWidth / 2}px ${screen.offsetTop + screen.offsetHeight / 2}px`;
-      device.style.transform = `translate(${(width / 2 - x) * near}px, ${(view / 2 - y) * near}px) scale(${scale})`;
+      device.style.transform = `translate(${(view.width / 2 - x) * near}px, ${(view.height / 2 - y) * near}px) scale(${scale})`;
+      frame = requestAnimationFrame(place);
     };
-    const schedule = () => {
-      frame ||= requestAnimationFrame(place);
-    };
-    // Tabbing to a key while the camera is close would land somewhere off screen.
-    const pullBack = () => {
-      if (progress.current === 1) return;
-      const { bottom } = track.getBoundingClientRect();
-      window.scrollBy({
-        top: bottom - window.innerHeight,
-        behavior: 'instant',
-      });
-    };
-    place();
-    device.addEventListener('focusin', pullBack);
-    window.addEventListener('scroll', schedule, { passive: true });
-    window.addEventListener('resize', schedule);
+    place(start);
+    window.addEventListener('resize', finish);
     return () => {
-      cancelAnimationFrame(frame);
-      device.removeEventListener('focusin', pullBack);
-      window.removeEventListener('scroll', schedule);
-      window.removeEventListener('resize', schedule);
+      window.removeEventListener('resize', finish);
+      finish();
     };
-  }, []);
+  }, [zoom]);
 
-  const intro = useCallback(() => (progress.current < 0.62 ? INTRO : null), []);
+  const intro = useCallback(() => {
+    if (progress.current >= 0.62) return null;
+    return window.innerWidth > window.innerHeight ? WIDE_INTRO : TALL_INTRO;
+  }, []);
 
   return (
     <section
@@ -87,30 +78,28 @@ const Beginnings = () => {
       aria-labelledby="beginnings-title"
       ref={section}
     >
-      <div className="beginnings__track">
-        <div className="beginnings__pin">
-          <Calculator intro={intro} />
-        </div>
+      <div className="beginnings__device">
+        <Calculator intro={intro} />
       </div>
-      <div className="beginnings__side">
-        <div className="beginnings__text">
-          <h2 id="beginnings-title">It all came from this.</h2>
-          <p>
-            I started programming in 7th grade, on a graphing calculator. First
-            came math tools for Algebra, then text-based games that I passed
-            around to classmates.
-          </p>
-          <p>
-            That turned into a Computer Science degree from the University of
-            Texas at Austin, where I found out that what I enjoy most is
-            building products.
-          </p>
-          <p>Every key works. PRGM has a game on it.</p>
-          <Placeholder>
-            What was one of your real calculator games called, and how did it
-            play? The one on here is a stand-in.
-          </Placeholder>
-        </div>
+      <div className="beginnings__text">
+        <h2 id="beginnings-title" ref={title} tabIndex={-1}>
+          It all came from this.
+        </h2>
+        <p>
+          I started programming in 7th grade, on a graphing calculator. First
+          came math tools for Algebra, then text-based games that I passed
+          around to classmates.
+        </p>
+        <p>
+          That turned into a Computer Science degree from the University of
+          Texas at Austin, where I found out that what I enjoy most is building
+          products.
+        </p>
+        <p>Every key works. PRGM has a game on it.</p>
+        <Placeholder>
+          What was one of your real calculator games called, and how did it
+          play? The one on here is a stand-in.
+        </Placeholder>
       </div>
     </section>
   );

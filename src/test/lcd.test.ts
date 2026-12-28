@@ -1,6 +1,11 @@
 import { describe, it, expect } from 'vitest';
 import { Cat } from '../lcd/cat';
-import scenes, { createHero, ITEMS, planWarehouses } from '../lcd/scenes';
+import scenes, {
+  createHero,
+  ITEMS,
+  planWarehouses,
+  setParagraph,
+} from '../lcd/scenes';
 import { Screen, type Box } from '../lcd/screen';
 
 const count = (screen: Screen) =>
@@ -49,11 +54,22 @@ describe('scenes', () => {
     expect(at(0, 0)).not.toBe(at(0.9, 4.7));
   });
 
+  it('breaks the paragraph into lines without losing anything', () => {
+    const { letters, rows } = setParagraph(26, 1);
+    expect(rows).toBeGreaterThan(4);
+    expect(Math.max(...letters.map(({ column }) => column))).toBeLessThan(28);
+    expect(letters.map(({ letter }) => letter).join('')).toContain(
+      'boathouse. There is a sauna in the garden. Please'
+    );
+    const added = letters.filter(({ isNew }) => isNew);
+    expect(added).toHaveLength('There is a sauna in the garden.'.length);
+    expect(setParagraph(26, 0).letters.some(({ isNew }) => isNew)).toBe(false);
+  });
+
   it('plots the name from left to right', () => {
     const width = 40;
     const hero = createHero(
       {
-        visible: 60,
         name: new Uint8Array(width * 10).fill(1),
         nameTop: 5,
         nameHeight: 10,

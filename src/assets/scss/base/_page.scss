@@ -1,6 +1,8 @@
 @use '../abstracts' as *;
 
 html {
+  // Sections that are linked to end up below the menu.
+  scroll-padding-top: size(nav-height);
   background: palette(paper);
   // No smooth scrolling: links would race through every backlight on the way.
   // Grows with very large windows, and always with the visitor's own setting.
@@ -47,7 +49,8 @@ img {
 @media (forced-colors: active) {
   .calculator,
   .calculator__bezel,
-  .key {
+  .key,
+  .softkey {
     border: 1px solid;
   }
 }

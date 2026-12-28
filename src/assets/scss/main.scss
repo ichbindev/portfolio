@@ -11,8 +11,10 @@
 @use 'components/placeholder';
 
 @use 'components/calculator';
+@use 'components/softkey';
 
 // Layout.
+@use 'layout/site-nav';
 @use 'layout/story';
 @use 'layout/beginnings';
 @use 'layout/paper';

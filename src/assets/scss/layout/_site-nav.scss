@@ -1,0 +1,39 @@
+@use '../abstracts' as *;
+
+.site-nav {
+  position: sticky;
+  top: 0;
+  z-index: 3;
+  height: size(nav-height);
+  // Lies over the top of the page instead of pushing it down.
+  margin-bottom: calc(-1 * #{size(nav-height)});
+  padding-inline: size(gutter);
+  // Only with very large text. The page itself must not get wider.
+  overflow-x: auto;
+  scrollbar-width: none;
+  background: var(--backlight);
+  color: palette(ink);
+  --ink: #{palette(ink)};
+
+  ul {
+    display: flex;
+    gap: 0 1.75rem;
+
+    @include breakpoint(small) {
+      justify-content: space-between;
+      gap: 0 0.5rem;
+    }
+  }
+
+  a {
+    display: flex;
+    align-items: center;
+    min-height: size(nav-height);
+    font-weight: font(weight-medium);
+    text-decoration: none;
+
+    &:hover {
+      text-decoration: underline;
+    }
+  }
+}

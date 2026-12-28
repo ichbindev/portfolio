@@ -6,12 +6,15 @@ $breakpoints: (
   medium: '(max-width: 64em)',
   // Too narrow for text next to a picture, unless it is a phone on its side.
   stacked: '(max-width: 64em) and (orientation: portrait)',
+  // That phone on its side.
+  short: '(max-height: 30em) and (orientation: landscape)',
 );
 
 $size: (
   gutter: clamp(1.25rem, 5vw, 5rem),
   section: clamp(4rem, 9vw, 8rem),
   control-height: 3rem,
+  nav-height: 2.75rem,
   text: 38rem,
 );
 

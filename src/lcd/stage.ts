@@ -16,17 +16,13 @@ const NAME_FONT = "800 100px 'Archivo Variable', sans-serif";
 /** Where the water starts in the palace picture. */
 const WATERLINE = 0.46;
 const PRESS_SECONDS = 0.7;
+/** How far from the cat a tap still counts, in LCD pixels. */
+const REACH = 26;
 
-interface Section {
-  element: HTMLElement;
-  name: SceneName;
-}
-
-/** Where an element is once its scene is pinned, in LCD pixels. */
-const pinnedBox = (section: HTMLElement, art: Element, cell: number): Box => {
-  const pin = section.querySelector('.scene__pin') ?? section;
-  const outer = pin.getBoundingClientRect();
-  const inner = art.getBoundingClientRect();
+/** Where an element is on the glass, in LCD pixels. */
+const boxOf = (glass: Element, element: Element, cell: number): Box => {
+  const outer = glass.getBoundingClientRect();
+  const inner = element.getBoundingClientRect();
   return {
     x: Math.round((inner.left - outer.left) / cell),
     y: Math.round((inner.top - outer.top) / cell),
@@ -95,21 +91,23 @@ const shadePalace = (
   return shades;
 };
 
-/**
- * Runs the full-window LCD: works out which scene is on, draws it, and lets the
- * cats out. Returns a function that switches it off.
- */
-export const startStage = (canvas: HTMLCanvasElement, root: HTMLElement) => {
+export interface Stage {
+  /** Switches to a scene, as it is before it plays. */
+  show(name: SceneName): void;
+  /** Plays the current scene from the start. */
+  play(): void;
+  stop(): void;
+}
+
+/** Runs the LCD behind the story: draws the current scene and the cats. */
+export const startStage = (
+  canvas: HTMLCanvasElement,
+  root: HTMLElement
+): Stage => {
   // The canvas is a whole number of LCD pixels, so it sticks out a little.
   const glass = canvas.parentElement ?? canvas;
   const panel = new Panel(canvas);
   const motion = window.matchMedia?.('(prefers-reduced-motion: reduce)');
-  const sections: Section[] = [
-    ...root.querySelectorAll<HTMLElement>('[data-scene]'),
-  ].map((element) => ({
-    element,
-    name: element.dataset.scene as SceneName,
-  }));
   const palace = new Image();
   const jackson = new Cat('black');
 
@@ -117,14 +115,15 @@ export const startStage = (canvas: HTMLCanvasElement, root: HTMLElement) => {
   let cell = 1;
   let hero: Scene | null = null;
   let nap = { x: 0, y: 0 };
-  let boxes = new Map<Section, Box>();
-  let active: Section | null = null;
+  let boxes = new Map<SceneName, Box>();
+  let active: SceneName = 'hero';
   let since = 0;
+  let playedAt: number | null = null;
   let arrived = true;
-  let blank = false;
   let last = 0;
   let frame = 0;
   let measured = '';
+  let touching = false;
   let pointer: { x: number; at: number } | null = null;
   let press: { x: number; y: number; at: number } | null = null;
 
@@ -143,59 +142,43 @@ export const startStage = (canvas: HTMLCanvasElement, root: HTMLElement) => {
     panel.resize(screen, size);
     canvas.style.width = `${screen.width * cell}px`;
     boxes = new Map();
-    for (const section of sections) {
-      const art = section.element.querySelector<HTMLElement>('.scene__art');
-      if (art) boxes.set(section, pinnedBox(section.element, art, cell));
+    for (const scene of root.querySelectorAll<HTMLElement>('[data-scene]')) {
+      const art = scene.querySelector('.scene__art');
+      if (art)
+        boxes.set(scene.dataset.scene as SceneName, boxOf(glass, art, cell));
     }
 
-    const first = sections.find(({ name }) => name === 'hero');
-    const box = first && boxes.get(first);
-    if (!box) return;
-    const visible = Math.ceil(window.innerHeight / cell);
+    const box = boxes.get('hero');
+    const text = root.querySelector('.scene--hero .scene__text');
+    if (!box || !text) return;
     const lines =
       box.height < box.width / 3 ? ['Chris Mlinac'] : ['Chris', 'Mlinac'];
     // Stays clear of the text, however little room that leaves.
-    const text = first.element.querySelector('.scene__text');
-    const textBox = text && pinnedBox(first.element, text, cell);
-    const room = textBox ? visible - textBox.y - textBox.height - 4 : visible;
+    const textBox = boxOf(glass, text, cell);
     const palaceHeight = Math.max(
       0,
       Math.round(
         Math.min(
-          room,
-          visible * 0.42,
-          Math.max(screen.width / 3, visible * 0.32)
+          screen.height - textBox.y - textBox.height - 4,
+          Math.max(screen.width / 3, screen.height * 0.42)
         )
       )
     );
     const art: HeroArt = {
       name: plotName(screen.width, box, lines),
-      visible,
       nameTop: box.y,
       nameHeight: box.height,
-      // Anchored to what is visible, not to what a phone's toolbar covers.
-      palaceHeight: palaceHeight + screen.height - visible,
+      palaceHeight,
       shore:
         WATERLINE *
         palace.naturalHeight *
-        palaceScale(
-          palace,
-          screen.width,
-          palaceHeight + screen.height - visible
-        ),
-      palace: shadePalace(
-        palace,
-        screen.width,
-        palaceHeight + screen.height - visible
-      ),
+        palaceScale(palace, screen.width, palaceHeight),
+      palace: shadePalace(palace, screen.width, palaceHeight),
     };
     hero = createHero(art, screen.width);
     const tops = skyline(art, screen.width);
-    nap = {
-      x: Math.round(box.x + box.width * 0.86),
-      y: 0,
-    };
-    nap.y = art.nameTop + tops[clamp(nap.x, 0, screen.width - 1)];
+    const x = Math.round(box.x + box.width * 0.86);
+    nap = { x, y: art.nameTop + tops[clamp(x, 0, screen.width - 1)] };
   };
 
   const drawPress = (now: number) => {
@@ -231,35 +214,26 @@ export const startStage = (canvas: HTMLCanvasElement, root: HTMLElement) => {
 
     const elapsed = Math.min(100, now - last);
     last = now;
-    const middle = window.innerHeight / 2;
-    const current =
-      sections.find(({ element }) => {
-        const { top, bottom } = element.getBoundingClientRect();
-        return top <= middle && bottom > middle;
-      }) ?? null;
-    if (current !== active) {
-      active = current;
-      arrived = true;
-      since = now;
-      document.documentElement.dataset.backlight =
-        current?.name ?? 'calculator';
-    }
-
-    // Nothing to do while the visitor reads the paper further down.
-    if (!active && blank) return;
+    const { bottom } = root.getBoundingClientRect();
+    document.documentElement.dataset.backlight =
+      bottom > window.innerHeight / 2 ? active : 'calculator';
+    // Nothing to do while the visitor is further down.
+    if (bottom <= 0) return;
 
     screen.clear();
-    const box = active && boxes.get(active);
-    if (active && box) {
+    const box = boxes.get(active);
+    const isHero = active === 'hero';
+    const scene = active === 'hero' ? hero : scenes[active];
+    if (box && scene) {
       const still = motion?.matches ?? false;
-      const { top, height } = active.element.getBoundingClientRect();
-      const track = height - window.innerHeight;
-      const progress = still || track < 1 ? 1 : clamp(-top / track);
       const time = (now - since) / 1000;
-      const scene = active.name === 'hero' ? hero : scenes[active.name];
-      scene?.draw(screen, box, { progress, time, still });
+      let progress = 0;
+      if (playedAt !== null)
+        progress = still
+          ? 1
+          : clamp((now - playedAt) / 1000 / (scene.seconds ?? 1));
+      scene.draw(screen, box, { progress, time, still });
 
-      const isHero = active.name === 'hero';
       const scale = screen.width > 200 ? 2 : 1;
       if (isHero && (still || time > 1)) {
         drawCat(screen, 'tabby', 'sleep', nap.x, nap.y, { scale });
@@ -274,8 +248,8 @@ export const startStage = (canvas: HTMLCanvasElement, root: HTMLElement) => {
             );
         }
       }
-      if (scene?.floor && !(isHero && time < 0.9)) {
-        // He goes where the pointer is, or keeps up with the scrolling.
+      if (scene.floor && !(isHero && time < 0.9)) {
+        // He goes where the mouse is, or along with whatever is playing.
         const recent = pointer && now - pointer.at < 6000;
         const reach = isHero ? box.width * 0.7 : box.width;
         const margin = 13 * scale;
@@ -283,10 +257,10 @@ export const startStage = (canvas: HTMLCanvasElement, root: HTMLElement) => {
         const wanted =
           recent && pointer
             ? pointer.x
-            : box.x + (isHero ? 0.3 + progress * 0.5 : progress) * reach;
+            : box.x + (isHero ? 0.3 : 0.15 + progress * 0.7) * reach;
         const goal = clamp(wanted, box.x + margin, box.x + reach - margin);
         if (still || arrived) {
-          // He walks in from the side the visitor came from.
+          // He walks in from the side where he left the last scene.
           const x = still
             ? goal
             : clamp(jackson.x, box.x + margin, box.x + reach - margin);
@@ -298,19 +272,31 @@ export const startStage = (canvas: HTMLCanvasElement, root: HTMLElement) => {
       }
       if (!still) drawPress(now);
     }
-    const changed = panel.render(screen, motion?.matches ? 1000 : elapsed);
-    blank = !active && !changed;
+    panel.render(screen, motion?.matches ? 1000 : elapsed);
   };
 
   const onMove = (event: PointerEvent) => {
     if (event.pointerType === 'mouse')
       pointer = { x: event.clientX / cell, at: performance.now() };
   };
-  const onPress = (event: PointerEvent) => {
-    if (!active || (event.target as Element).closest('a, button')) return;
+  const onDown = (event: PointerEvent) => {
+    touching = event.pointerType === 'touch';
+  };
+  // A click rather than a press, because a press may be the start of a swipe.
+  const onClick = (event: MouseEvent) => {
+    if ((event.target as Element).closest('a, button')) return;
+    const { left, top } = glass.getBoundingClientRect();
+    const x = (event.clientX - left) / cell;
+    const y = (event.clientY - top) / cell;
+    if (touching) {
+      // A finger has no hover, so only a tap on the cat himself counts.
+      if (Math.hypot(x - jackson.x, y - (jackson.y - 14)) < REACH)
+        jackson.jump();
+      return;
+    }
     const at = performance.now();
-    pointer = { x: event.clientX / cell, at };
-    press = { x: event.clientX / cell, y: event.clientY / cell, at };
+    pointer = { x, at };
+    press = { x, y, at };
     jackson.jump();
   };
 
@@ -325,7 +311,8 @@ export const startStage = (canvas: HTMLCanvasElement, root: HTMLElement) => {
     observer?.observe(spot);
 
   window.addEventListener('pointermove', onMove);
-  root.addEventListener('pointerdown', onPress);
+  root.addEventListener('pointerdown', onDown);
+  root.addEventListener('click', onClick);
   palace.src = palaceUrl;
   // The name and the palace can only be drawn once their files are here.
   Promise.allSettled([
@@ -338,10 +325,24 @@ export const startStage = (canvas: HTMLCanvasElement, root: HTMLElement) => {
   });
   frame = requestAnimationFrame(tick);
 
-  return () => {
-    cancelAnimationFrame(frame);
-    observer?.disconnect();
-    window.removeEventListener('pointermove', onMove);
-    root.removeEventListener('pointerdown', onPress);
+  return {
+    show(name) {
+      active = name;
+      since = performance.now();
+      playedAt = null;
+      arrived = true;
+      press = null;
+    },
+    play() {
+      playedAt = performance.now();
+      jackson.jump();
+    },
+    stop() {
+      cancelAnimationFrame(frame);
+      observer?.disconnect();
+      window.removeEventListener('pointermove', onMove);
+      root.removeEventListener('pointerdown', onDown);
+      root.removeEventListener('click', onClick);
+    },
   };
 };

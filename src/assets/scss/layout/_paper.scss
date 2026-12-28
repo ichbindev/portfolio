@@ -130,6 +130,17 @@
 .footer {
   @include surface(pen, paper);
   position: relative;
-  padding: 1.5rem size(gutter);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0 2rem;
+  padding: 1rem size(gutter);
   font-size: 1rem;
+
+  a {
+    display: flex;
+    align-items: center;
+    min-height: 2.75rem;
+  }
 }

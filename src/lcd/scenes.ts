@@ -8,10 +8,10 @@ import {
   type Screen,
 } from './screen';
 import { drawCat } from './cat';
-import { LINE_HEIGHT } from './font';
+import { CHAR_WIDTH, LINE_HEIGHT } from './font';
 
 export interface Moment {
-  /** How far the visitor has scrolled through the scene, from 0 to 1. */
+  /** How far the scene has played, from 0 to 1. */
   progress: number;
   /** Seconds since the scene came on. */
   time: number;
@@ -21,6 +21,8 @@ export interface Moment {
 
 export interface Scene {
   draw(screen: Screen, box: Box, moment: Moment): void;
+  /** How many seconds it takes to play. Without this there is nothing to play. */
+  seconds?: number;
   /** Where Jackson can walk. Without a floor he stays away. */
   floor?(x: number, box: Box): number;
 }
@@ -73,7 +75,7 @@ const tanso: Scene = {
       screen.fill(x - scale, y + row * 1.5 - scale, 12 * scale, 9 * scale);
     screen.text('1:', x, y + row * 1.5, scale, blink ? 0 : 1);
     screen.text('Ask Chris', x + 12 * scale, y + row * 1.5, scale);
-    screen.text('2:Scroll on', x, y + row * 2.5, scale);
+    screen.text('2:Next', x, y + row * 2.5, scale);
     ground(screen, box);
   },
   floor: bottom,
@@ -89,6 +91,7 @@ const STEPS = [
 
 /** Trove: five pop-ups that close up into one form. */
 const returns: Scene = {
+  seconds: 2.4,
   draw(screen, box, { progress }) {
     const width = Math.min(124, box.width - 8);
     const height = 46;
@@ -100,7 +103,7 @@ const returns: Scene = {
     const spreadY = (box.height - height - 40) / 4;
 
     STEPS.forEach(([label, value], i) => {
-      const t = ease(between(progress, 0.3 + i * 0.06, 0.5 + i * 0.06));
+      const t = ease(between(progress, i * 0.1, 0.34 + i * 0.1));
       if (t === 1) return;
       const x = start + (i % 2 ? spreadX * 2 - i * 2 : i * 4);
       const y = box.y + i * spreadY;
@@ -111,7 +114,7 @@ const returns: Scene = {
       button(screen, 'NEXT', left + width - 4, top + height - 14);
     });
 
-    const done = between(progress, 0.5, 0.74) * STEPS.length;
+    const done = between(progress, 0.42, 0.95) * STEPS.length;
     if (done > 0) {
       dialog(screen, 'Return', formX, formY, width, formHeight);
       STEPS.slice(0, Math.ceil(done)).forEach(([label, value], i) => {
@@ -152,10 +155,11 @@ export const planWarehouses = (box: Box) => {
 
 /** Trove: every pixel is one item, and there really are 20,000. */
 const items: Scene = {
+  seconds: 3.2,
   draw(screen, box, { progress }) {
     const { columns, rows, width, height, a, b } = planWarehouses(box);
     const sideways = b.x !== a.x;
-    const moved = between(progress, 0.2, 0.85) * (1 + FLIGHT);
+    const moved = progress * (1 + FLIGHT);
     let arrived = 0;
     let left = 0;
 
@@ -232,15 +236,13 @@ const face = (screen: Screen, x: number, y: number, seed: number) => {
 
 /** ZenBusiness: test users, made by the hundred. */
 const accounts: Scene = {
+  seconds: 3,
   draw(screen, box, { progress }) {
     const columns = Math.floor((box.width + 3) / 27);
     const rows = Math.floor((box.height - 14 + 3) / 34);
     const left = box.x + (box.width - columns * 27 + 3) / 2;
     const total = columns * rows;
-    const made = Math.max(
-      1,
-      Math.round(between(progress, 0.1, 0.8) ** 1.6 * total)
-    );
+    const made = Math.max(1, Math.round(progress ** 1.6 * total));
     for (let i = 0; i < made; i++)
       face(
         screen,
@@ -260,12 +262,12 @@ const CALLS = [
 ];
 const SLOW = CALLS.reduce((sum, { length }) => sum + length, 0);
 const FAST = CALLS[0].length + CALLS[1].length;
-const HOLD = 2.6;
 
 /** Cvent: the same page load twice, raced by two cats in real time. */
 const race: Scene = {
-  draw(screen, box, { time, still }) {
-    const clock = still ? SLOW : time % (SLOW + HOLD);
+  seconds: SLOW,
+  draw(screen, box, { progress }) {
+    const clock = progress * SLOW;
     const lane = box.height / 2;
     const scale = box.width > 150 ? 2 : 1;
 
@@ -286,7 +288,7 @@ const race: Scene = {
       drawCat(
         screen,
         index ? 'black' : 'tabby',
-        finished ? 'sit' : 'walk',
+        finished ? 'sit' : clock ? 'walk' : 'stand',
         box.x + 26 + (track * seconds) / total,
         floor,
         { scale: 2, frame: finished ? 0 : clock * 14 }
@@ -314,62 +316,87 @@ const race: Scene = {
   },
 };
 
-const PHRASES = {
-  sleeps: 'Platz für sechs.',
-  lake: 'Direkt am See.',
-  sauna: 'Sauna im Garten.',
-  smoking: 'Rauchen verboten.',
-};
-const LISTINGS: [string, (keyof typeof PHRASES)[]][] = [
-  ['Lakeside cabin', ['sleeps', 'lake', 'smoking']],
-  ['Forest house', ['sleeps', 'sauna', 'smoking']],
-  ['Old boathouse', ['lake', 'sauna', 'smoking']],
+/** A listing, and the sentence that its owner adds in the middle. */
+const PARAGRAPH = [
+  { text: 'This cabin sleeps six and is right on the lake.' },
+  { text: 'Two canoes are in the boathouse.' },
+  { text: 'There is a sauna in the garden.', isNew: true },
+  { text: 'Please do not smoke inside.' },
 ];
+const ROW = 10;
 
-/** Vrbo: a translation memory, which only pays for what it has not seen. */
-const translations: Scene = {
-  draw(screen, box, { progress }) {
-    const total = LISTINGS.length * 4;
-    const typed = between(progress, 0.08, 0.8) * total;
-    const row = Math.min(13, Math.floor((box.height - 62) / total));
-    const seen = new Set<string>();
-    const width = Math.min(box.width, 190);
-    const x = box.x + (box.width - width) / 2;
-    let paid = 0;
-    let free = 0;
-    let line = 0;
+interface Letter {
+  letter: string;
+  isNew: boolean;
+  column: number;
+  row: number;
+}
 
-    LISTINGS.forEach(([name, phrases]) => {
-      if (typed >= line) {
-        screen.text(name.toUpperCase(), x, box.y + line * row);
+/** Breaks the paragraph into lines, with `typed` (0 to 1) of the new sentence. */
+export const setParagraph = (columns: number, typed: number) => {
+  const letters: Letter[] = [];
+  let column = 0;
+  let row = 0;
+  for (const { text, isNew = false } of PARAGRAPH) {
+    const visible = isNew
+      ? text.slice(0, Math.ceil(typed * text.length))
+      : text;
+    if (!visible) continue;
+    if (letters.length)
+      letters.push({ letter: ' ', isNew: false, column: column++, row });
+    visible.split(' ').forEach((word, i) => {
+      if (i) letters.push({ letter: ' ', isNew, column: column++, row });
+      if (column + word.length > columns) {
+        column = 0;
+        row++;
       }
-      line++;
-      phrases.forEach((phrase) => {
-        const known = seen.has(phrase);
-        seen.add(phrase);
-        const written = clamp(typed - line);
-        const y = box.y + line * row;
-        line++;
-        if (written === 0) return;
-        // Known phrases appear at once, new ones are typed out.
-        const text = PHRASES[phrase];
-        screen.text(
-          known ? text : text.slice(0, Math.ceil(written * text.length)),
-          x + 6,
-          y
-        );
-        if (known) free++;
-        else if (written === 1) paid++;
-        const tag = known ? 'FREE' : 'PAID';
-        if (known || written === 1) {
-          const left = x + width - textWidth(tag) - 4;
-          screen.text(tag, left, y);
-          if (known) screen.invert(left - 3, y - 2, textWidth(tag) + 6, 11);
-        }
-      });
+      for (const letter of word)
+        letters.push({ letter, isNew, column: column++, row });
     });
-    const sum = `PAID ${paid}  FREE ${free}`;
-    screen.text(sum, x, box.y + total * row + 5, width > 150 ? 2 : 1);
+  }
+  return { letters, rows: row + 1 };
+};
+
+/** Vrbo: only new sentences are sent to translation, and paid for. */
+const translations: Scene = {
+  seconds: 6,
+  draw(screen, box, { progress }) {
+    const head = 15;
+    const gap = 12;
+    const tall = (width: number) =>
+      head + setParagraph(Math.floor(width / CHAR_WIDTH), 1).rows * ROW;
+    // Below each other, or next to each other where that is too tall.
+    const full = Math.min(box.width, 264);
+    const isStacked = 2 * tall(full) + gap <= box.height - 30;
+    const width = isStacked ? full : Math.floor((box.width - gap) / 2);
+    const left = isStacked ? box.x + (box.width - width) / 2 : box.x;
+    const { letters } = setParagraph(
+      Math.floor(width / CHAR_WIDTH),
+      between(progress, 0, 0.3)
+    );
+    const sent = Math.round(between(progress, 0.38, 0.95) * letters.length);
+
+    ['BEFORE', 'AFTER'].forEach((label, i) => {
+      const x = left + (isStacked ? 0 : i * (width + gap));
+      const y = box.y + (isStacked ? i * (tall(width) + gap) : 0);
+      let paid = 0;
+      for (const { letter, isNew, column, row } of letters) {
+        const isPaid = paid < sent && (i === 0 || isNew);
+        if (isPaid) paid++;
+        const at = x + column * CHAR_WIDTH;
+        const top = y + head + row * ROW;
+        // A space at the end of a line may stick out.
+        if (letter === ' ' && at + CHAR_WIDTH > x + width) continue;
+        if (isPaid) screen.fill(at - 1, top - 1, CHAR_WIDTH, ROW);
+        screen.text(letter, at, top, 1, isPaid ? 0 : 1);
+      }
+      const total = `${paid} characters`;
+      const short = textWidth(label) + textWidth(total) + 8 > width;
+      screen.text(label, x, y);
+      const count = short ? `${paid} chars` : total;
+      screen.text(count, x + width - textWidth(count), y);
+      screen.fill(x, y + 10, width, 1);
+    });
     ground(screen, box);
   },
   floor: bottom,
@@ -398,8 +425,6 @@ const drawPalace = (
 };
 
 export interface HeroArt {
-  /** Rows that are not hidden by a phone's toolbar. */
-  visible: number;
   /** The name as a bitmap as wide as the screen, and where it starts. */
   name: Uint8Array;
   nameTop: number;
@@ -429,7 +454,7 @@ export const skyline = (art: HeroArt, width: number) => {
 export const createHero = (art: HeroArt, width: number): Scene => {
   const tops = skyline(art, width);
   return {
-    draw(screen, _box, { progress, time, still }) {
+    draw(screen, _box, { time, still }) {
       drawPalace(screen, art, still ? 0 : time);
       // Plotted from left to right, like any other graph.
       const plotted = still ? width : ease(clamp(time / 1.3)) * width;
@@ -439,13 +464,6 @@ export const createHero = (art: HeroArt, width: number): Scene => {
       if (plotted < width) {
         for (let y = -6; y < art.nameHeight + 6; y++)
           if (y % 2) screen.set(plotted, art.nameTop + y);
-      }
-      if (art.palaceHeight > 24 && progress < 0.1 && (still || time > 2)) {
-        const hint = 'SCROLL';
-        const left = Math.round((width - textWidth(hint)) / 2) - 5;
-        const y = art.visible - 17;
-        screen.fill(left, y, textWidth(hint) + 10, 11);
-        screen.text(hint, left + 5, y + 2, 1, 0);
       }
     },
     floor: (x) => art.nameTop + tops[clamp(Math.round(x), 0, width - 1)],

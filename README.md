@@ -45,14 +45,16 @@ hydration mismatch. Every route here is entered by direct URL, so the build owns
 
 ## Design
 
-The whole site plays on the screen of a graphing calculator. The jobs scroll by
-backwards on a full-window LCD, and at the end the camera pulls back to show the
-calculator it was all on. Below that, the same career is written out on graph
-paper as a plain list.
+The whole site plays on the screen of a graphing calculator. The jobs come by
+backwards on a full-window LCD, one screen that is worked by keys below it: Back,
+one that plays the scene, and Next. Swiping sideways and the arrow keys do the
+same. After the last scene the camera pulls back to show the calculator it was all
+on. Scrolling is never animated or taken over. It goes straight to the
+calculator, and below that to the same career written out as a plain list.
 
 - `src/lcd/` is the display. `screen.ts` is a one-bit pixel buffer, `panel.ts` shows
   it with the slow fade of a real LCD, `scenes.ts` draws one scene per result, and
-  `stage.ts` picks the scene that is scrolled to. There are at least 100,000 LCD
+  `stage.ts` shows and plays the one that `Story.tsx` asks for. There are at least 100,000 LCD
   pixels in any window, so the 20,000 items in one scene always fit.
 - `src/calculator/` is the calculator at the end: arithmetic, a graph and a game,
   as pure functions. Every key has to do something.

@@ -1,5 +1,6 @@
-import { useEffect } from 'react';
+import { useCallback, useEffect, useState } from 'react';
 import Layout from '../components/Layout';
+import SiteNav from '../components/SiteNav';
 import Story from '../components/Story';
 import Beginnings from '../components/Beginnings';
 import Resume from '../components/Resume';
@@ -14,6 +15,9 @@ interface HomePageProps {
 
 /** The career in reverse on an LCD, then the calculator it was all on. */
 const HomePage = ({ section }: HomePageProps) => {
+  const [zoom, setZoom] = useState(0);
+  const zoomOut = useCallback(() => setZoom((count) => count + 1), []);
+
   useEffect(() => {
     // Safari and Chrome may scroll to a hash before the fonts settle the layout.
     // On a reload the browser restores the position itself.
@@ -28,9 +32,10 @@ const HomePage = ({ section }: HomePageProps) => {
 
   return (
     <Layout>
+      <SiteNav />
       <main>
-        <Story />
-        <Beginnings />
+        <Story onEnd={zoomOut} />
+        <Beginnings zoom={zoom} />
         <div className="paper">
           <Resume />
           <Projects />
@@ -40,6 +45,7 @@ const HomePage = ({ section }: HomePageProps) => {
       </main>
       <footer className="footer">
         <p>&copy; 2026 Chris Mlinac</p>
+        <a href="#start">Back to the start</a>
       </footer>
     </Layout>
   );
