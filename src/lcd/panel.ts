@@ -49,10 +49,13 @@ export class Panel {
     this.grid = this.context.createPattern(tile, 'repeat');
   }
 
-  /** Moves `elapsed` milliseconds closer to what `screen` holds. */
+  /**
+   * Moves `elapsed` milliseconds closer to what `screen` holds. Returns whether
+   * anything still changed.
+   */
   render(screen: Screen, elapsed: number) {
     const { context, image, levels, canvas, small, cell } = this;
-    if (!context || !image) return;
+    if (!context || !image) return false;
 
     const rise = 1 - Math.exp(-elapsed / RISE);
     const fall = 1 - Math.exp(-elapsed / FALL);
@@ -66,7 +69,7 @@ export class Panel {
       image.data[i * 4 + 3] = levels[i] * 255;
       changed = true;
     }
-    if (!changed) return;
+    if (!changed) return false;
 
     small.getContext('2d')?.putImageData(image, 0, 0);
     context.globalCompositeOperation = 'source-over';
@@ -86,5 +89,6 @@ export class Panel {
       context.fillRect(0, 0, canvas.width, canvas.height);
       context.globalAlpha = 1;
     }
+    return true;
   }
 }

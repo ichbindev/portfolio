@@ -99,6 +99,16 @@ describe('Calculator', () => {
     expect(status()).toHaveTextContent('12/4 = 3');
   });
 
+  it('leaves Enter to the focused key where that key does something else', async () => {
+    render(<Calculator intro={() => null} />);
+    await userEvent.click(screen.getByRole('button', { name: '8' }));
+    screen.getByRole('button', { name: 'CLEAR' }).focus();
+    await userEvent.keyboard('{Enter}');
+    await userEvent.click(screen.getByRole('button', { name: '5' }));
+    await userEvent.click(screen.getByRole('button', { name: 'ENTER' }));
+    expect(status()).toHaveTextContent('5 = 5');
+  });
+
   it('starts the game', async () => {
     render(<Calculator intro={() => null} />);
     await userEvent.click(screen.getByRole('button', { name: /PRGM/ }));

@@ -440,7 +440,7 @@ export const createHero = (art: HeroArt, width: number): Scene => {
         for (let y = -6; y < art.nameHeight + 6; y++)
           if (y % 2) screen.set(plotted, art.nameTop + y);
       }
-      if (progress < 0.1 && (still || time > 2)) {
+      if (art.palaceHeight > 24 && progress < 0.1 && (still || time > 2)) {
         const hint = 'SCROLL';
         const left = Math.round((width - textWidth(hint)) / 2) - 5;
         const y = art.visible - 17;

@@ -58,11 +58,22 @@ const Beginnings = () => {
     const schedule = () => {
       frame ||= requestAnimationFrame(place);
     };
+    // Tabbing to a key while the camera is close would land somewhere off screen.
+    const pullBack = () => {
+      if (progress.current === 1) return;
+      const { bottom } = track.getBoundingClientRect();
+      window.scrollBy({
+        top: bottom - window.innerHeight,
+        behavior: 'instant',
+      });
+    };
     place();
+    device.addEventListener('focusin', pullBack);
     window.addEventListener('scroll', schedule, { passive: true });
     window.addEventListener('resize', schedule);
     return () => {
       cancelAnimationFrame(frame);
+      device.removeEventListener('focusin', pullBack);
       window.removeEventListener('scroll', schedule);
       window.removeEventListener('resize', schedule);
     };

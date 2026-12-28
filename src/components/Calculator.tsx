@@ -3,6 +3,7 @@ import {
   useRef,
   useState,
   type KeyboardEvent,
+  type MouseEvent,
   type PointerEvent,
 } from 'react';
 import {
@@ -111,8 +112,12 @@ const Calculator = ({ intro }: { intro: () => string[] | null }) => {
   // Typing is a shortcut for the buttons, which all work by themselves.
   const handleKeyDown = (event: KeyboardEvent) => {
     if (event.metaKey || event.ctrlKey || event.altKey || event.repeat) return;
-    const playing =
-      machine.current.mode === 'game' && !machine.current.game.over;
+    const { mode, entry, game } = machine.current;
+    const playing = mode === 'game' && !game.over;
+    // Enter finishes a sum, unless the focus is on a key like CLEAR.
+    const isNumeric = (event.target as Element).matches(
+      '.key--digit, .key--sum'
+    );
     const typed = {
       Backspace: 'DEL',
       Escape: 'CLEAR',
@@ -120,7 +125,7 @@ const Calculator = ({ intro }: { intro: () => string[] | null }) => {
       // Enter and Space press the focused button, except where that is no use.
       ' ': playing ? '0' : '',
       ArrowUp: playing ? '0' : '',
-      Enter: machine.current.entry || machine.current.game.over ? 'ENTER' : '',
+      Enter: isNumeric && (entry || game.over) ? 'ENTER' : '',
     }[event.key];
     const key = typed ?? event.key;
     if (!isKey(key)) return;
@@ -136,8 +141,9 @@ const Calculator = ({ intro }: { intro: () => string[] | null }) => {
       handled.current = playing && event.button === 0;
       if (handled.current) handleKey(key);
     },
-    onClick: () => {
-      if (!handled.current) handleKey(key);
+    onClick: (event: MouseEvent) => {
+      // A click without a pointer comes from the keyboard.
+      if (!handled.current || event.detail === 0) handleKey(key);
       handled.current = false;
     },
   });

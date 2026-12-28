@@ -16,8 +16,6 @@
     height: 100lvh;
     overflow: hidden;
     pointer-events: none;
-    // The edge of the glass, where less light gets in.
-    box-shadow: inset 0 0 12vmin rgb(20 35 28 / 14%);
 
     canvas {
       display: block;
@@ -145,8 +143,15 @@
         white-space: normal;
       }
 
+      // Hidden from the start, so that it does not flash before it is plotted.
+      // If the script never arrives, it shows after all.
       @media (scripting: enabled) {
-        color: transparent;
+        opacity: 0;
+        animation: show-name 1ms 4s forwards;
+
+        [data-backlight] & {
+          animation: none;
+        }
       }
     }
 
@@ -204,5 +209,11 @@
         grid-column: 1 / -1;
       }
     }
+  }
+}
+
+@keyframes show-name {
+  to {
+    opacity: 1;
   }
 }

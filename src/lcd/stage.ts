@@ -40,7 +40,7 @@ const plotName = (width: number, box: Box, lines: string[]) => {
   const canvas = document.createElement('canvas');
   const context = canvas.getContext('2d', { willReadFrequently: true });
   const bitmap = new Uint8Array(width * box.height);
-  if (!context) return bitmap;
+  if (!context || box.height < 1) return bitmap;
   canvas.width = width;
   canvas.height = box.height;
   context.font = NAME_FONT;
@@ -76,7 +76,8 @@ const shadePalace = (
   const canvas = document.createElement('canvas');
   const context = canvas.getContext('2d', { willReadFrequently: true });
   const shades = new Float32Array(width * height);
-  if (!context || !image.naturalWidth) return shades;
+  // With very large text there may be no room for it.
+  if (!context || !image.naturalWidth || height < 1) return shades;
   canvas.width = width;
   canvas.height = height;
   const scale = palaceScale(image, width, height);
@@ -120,6 +121,7 @@ export const startStage = (canvas: HTMLCanvasElement, root: HTMLElement) => {
   let active: Section | null = null;
   let since = 0;
   let arrived = true;
+  let blank = false;
   let last = 0;
   let frame = 0;
   let measured = '';
@@ -243,6 +245,9 @@ export const startStage = (canvas: HTMLCanvasElement, root: HTMLElement) => {
         current?.name ?? 'calculator';
     }
 
+    // Nothing to do while the visitor reads the paper further down.
+    if (!active && blank) return;
+
     screen.clear();
     const box = active && boxes.get(active);
     if (active && box) {
@@ -293,7 +298,8 @@ export const startStage = (canvas: HTMLCanvasElement, root: HTMLElement) => {
       }
       if (!still) drawPress(now);
     }
-    panel.render(screen, motion?.matches ? 1000 : elapsed);
+    const changed = panel.render(screen, motion?.matches ? 1000 : elapsed);
+    blank = !active && !changed;
   };
 
   const onMove = (event: PointerEvent) => {
@@ -307,6 +313,16 @@ export const startStage = (canvas: HTMLCanvasElement, root: HTMLElement) => {
     press = { x: event.clientX / cell, y: event.clientY / cell, at };
     jackson.jump();
   };
+
+  // Larger text or a late font moves things without resizing the window.
+  const observer =
+    'ResizeObserver' in window
+      ? new ResizeObserver(() => {
+          measured = '';
+        })
+      : null;
+  for (const spot of root.querySelectorAll('.scene__art, .scene__text'))
+    observer?.observe(spot);
 
   window.addEventListener('pointermove', onMove);
   root.addEventListener('pointerdown', onPress);
@@ -324,6 +340,7 @@ export const startStage = (canvas: HTMLCanvasElement, root: HTMLElement) => {
 
   return () => {
     cancelAnimationFrame(frame);
+    observer?.disconnect();
     window.removeEventListener('pointermove', onMove);
     root.removeEventListener('pointerdown', onPress);
   };
