@@ -1,6 +1,6 @@
 # Portfolio
 
-Welcome to my portfolio. It's one page of small demos, built with Vite, React and
+Welcome to my portfolio. It plays on the screen of a graphing calculator, and is built with Vite, React and
 TypeScript. You can visit it live on the web at [mlin.ac](https://www.mlin.ac).
 
 ## Requirements
@@ -45,24 +45,30 @@ hydration mismatch. Every route here is entered by direct URL, so the build owns
 
 ## Design
 
-One long page, told backwards from the current job to a graphing calculator. Each
-job is a flat poster about one real result, with a small demo of it to try. The
-palette follows Otl Aicher's posters for the 1972 Olympics in Munich, and the
-palace is a photo of Nymphenburg reduced to those colours.
+The whole site plays on the screen of a graphing calculator. The jobs scroll by
+backwards on a full-window LCD, and at the end the camera pulls back to show the
+calculator it was all on. Below that, the same career is written out on graph
+paper as a plain list.
 
-- `content/jobs.ts` holds the text and figures for each job. The figures are real;
-  where a demo makes something up, its `demoNote` says so.
-- `components/demos/` has one component per demo. Each one has to make sense before
-  it is touched, work by keyboard and respect reduced motion.
+- `src/lcd/` is the display. `screen.ts` is a one-bit pixel buffer, `panel.ts` shows
+  it with the slow fade of a real LCD, `scenes.ts` draws one scene per result, and
+  `stage.ts` picks the scene that is scrolled to. There are at least 100,000 LCD
+  pixels in any window, so the 20,000 items in one scene always fit.
+- `src/calculator/` is the calculator at the end: arithmetic, a graph and a game,
+  as pure functions. Every key has to do something.
+- `content/story.ts` holds the text of the scenes and `content/jobs.ts` the list on
+  paper. The figures are real; anything made up says so.
+- All text is ordinary HTML. The LCD is decoration, hidden from screen readers.
+- With reduced motion, every scene shows how it ends and nothing moves.
 - `<Placeholder>` marks a gap only Chris can fill. None should be left when this
   goes live.
 
 Plain Sass, no framework:
 
-- `abstracts/_variables.scss` holds the design tokens and `_functions.scss` exposes
-  them as `palette()`, `size()`, `font()` and `motion()`. A misspelt key fails the
-  build.
-- `poster()` in `abstracts/_mixins.scss` sets a background and the ink on it.
+- `abstracts/_variables.scss` holds the design tokens and the backlight colour of
+  each scene. `_functions.scss` exposes the tokens as `palette()`, `size()`,
+  `font()` and `motion()`. A misspelt key fails the build.
+- `surface()` in `abstracts/_mixins.scss` sets a background and the ink on it.
   Buttons and focus rings pick both up through `--ink` and `--paper`.
 
 ## Deployment

@@ -1,12 +1,14 @@
 @use '../abstracts' as *;
 
 html {
-  background: palette(sky);
+  background: palette(paper);
   scroll-behavior: smooth;
+  // Grows with very large windows, and always with the visitor's own setting.
+  font-size: max(100%, min(0.95vw, 1.7vh));
 }
 
 body {
-  @include poster('white');
+  @include surface(paper, pen);
   min-width: 320px;
   overflow-x: clip;
 }
@@ -28,7 +30,7 @@ img {
 }
 
 ::selection {
-  background: palette(ink);
+  background: palette(pen);
   color: palette('white');
 }
 
@@ -41,18 +43,11 @@ img {
   white-space: nowrap;
 }
 
-// Forced colours remove backgrounds, which are all that these are made of.
+// Forced colours remove backgrounds, which are all that the keys are made of.
 @media (forced-colors: active) {
-  .popup,
-  .popups__form,
-  .popups__button,
-  .popups__caption,
-  .test-accounts li,
-  .memory__listings > li,
-  .race__track span,
   .calculator,
-  .calculator__screen,
-  .calculator button {
+  .calculator__bezel,
+  .key {
     border: 1px solid;
   }
 }

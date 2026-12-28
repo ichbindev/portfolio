@@ -4,6 +4,8 @@
 $breakpoints: (
   small: '(max-width: 45em)',
   medium: '(max-width: 64em)',
+  // Too narrow for text next to a picture, unless it is a phone on its side.
+  stacked: '(max-width: 64em) and (orientation: portrait)',
 );
 
 $size: (
@@ -30,24 +32,33 @@ $font: (
 
 $motion: (
   fast: 150ms,
-  base: 300ms,
-  combine: 700ms,
+  base: 500ms,
   ease: cubic-bezier(0.3, 0.9, 0.25, 1),
 );
 
-// After Otl Aicher's posters for the 1972 Olympics in Munich: flat, bright, and
-// without red or gold. The palace artwork uses the same values.
+// Two worlds: the LCD, which has a backlight per scene, and the graph paper the
+// calculator lies on.
 $palette: (
-  // Dark enough for the white name, light enough for the ink links.
-  azure: #2f8fcf,
-  'sky': #7ecbee,
+  ink: #14231c,
+  paper: #fbfbf6,
+  grid: #d3e3f3,
+  pen: #15224a,
   'white': #ffffff,
-  'silver': #d6e2e8,
-  deep: #00529b,
-  ink: #0a1e3e,
-  'orange': #f58220,
-  'green': #007a53,
-  'lime': #8cc63f,
-  'yellow': #ffd400,
+  'yellow': #ffd23c,
+  shell: #ff5a36,
+  bezel: #18203a,
+  key: #f4f1e6,
   error: #a3201a,
+);
+
+// Keyed by the `data-scene` of the scene they light.
+$backlights: (
+  hero: #c0d199,
+  tanso: #a8e08a,
+  returns: #ffc24d,
+  items: #ff9d66,
+  accounts: #ffe05c,
+  race: #8ad6ff,
+  translations: #ffabcb,
+  calculator: #c0d199,
 );

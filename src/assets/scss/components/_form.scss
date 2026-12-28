@@ -47,19 +47,19 @@
     width: 100%;
     min-height: size(control-height);
     padding: 0.5rem 0.75rem;
-    border: 2px solid palette(ink);
+    border: 2px solid palette(pen);
     background: palette('white');
-    color: palette(ink);
+    color: palette(pen);
 
     &:hover {
-      border-color: palette(ink);
+      border-color: palette(pen);
     }
 
     &:focus {
-      border-color: palette(deep);
+      border-color: palette(shell);
       // Invisible, except in forced colours, which drop the shadow.
       outline: 2px solid transparent;
-      box-shadow: 0 0 0 2px palette(deep);
+      box-shadow: 0 0 0 2px palette(shell);
     }
 
     &[aria-invalid='true'] {

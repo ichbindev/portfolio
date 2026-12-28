@@ -7,7 +7,7 @@ export const siteConfig = {
   titleTemplate: '%s',
   author: 'Christopher Mlinac',
   description:
-    'Chris Mlinac is a product engineer in Munich. Try his work: real results from his jobs, rebuilt as small demos.',
+    'Chris Mlinac is a product engineer in Munich. His career, played on the calculator he learned to program on.',
   /** No trailing slash. */
   siteUrl: 'https://www.mlin.ac',
   /**

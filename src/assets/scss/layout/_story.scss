@@ -1,0 +1,208 @@
+@use '../abstracts' as *;
+
+.story {
+  position: relative;
+  background: var(--backlight);
+  color: palette(ink);
+  --ink: #{palette(ink)};
+  --paper: var(--backlight);
+
+  // Stays put while the text scrolls over it. As tall as a phone's window gets,
+  // so that a toolbar sliding away does not resize it.
+  &__glass {
+    position: fixed;
+    inset: 0 0 auto;
+    height: 100vh;
+    height: 100lvh;
+    overflow: hidden;
+    pointer-events: none;
+    // The edge of the glass, where less light gets in.
+    box-shadow: inset 0 0 12vmin rgb(20 35 28 / 14%);
+
+    canvas {
+      display: block;
+    }
+  }
+}
+
+.scene {
+  position: relative;
+  height: 190vh;
+
+  // Without a pause to play it in, one screen each is enough.
+  @media (prefers-reduced-motion: reduce) {
+    height: auto;
+  }
+
+  &__pin {
+    position: sticky;
+    top: 0;
+    display: grid;
+    grid-template-columns: 5fr 6fr;
+    align-items: center;
+    gap: 5vw;
+    min-height: 100vh;
+    min-height: 100svh;
+    padding: 5vh size(gutter);
+
+    @include breakpoint(stacked) {
+      grid-template-columns: minmax(0, 1fr);
+      grid-template-rows: 46vh auto;
+      grid-template-rows: 46svh auto;
+      align-items: start;
+      gap: 1.75rem;
+      padding-block: 1.5rem;
+    }
+  }
+
+  &__art {
+    height: 78vh;
+    height: 78svh;
+
+    @include breakpoint(stacked) {
+      grid-row: 1;
+      height: 100%;
+    }
+  }
+
+  &__text {
+    display: grid;
+    gap: 1.25rem;
+    justify-items: start;
+    font-size: clamp(1.125rem, 1.5vw, 1.375rem);
+    font-weight: 500;
+    line-height: 1.4;
+
+    p {
+      max-width: 34rem;
+    }
+
+    @include breakpoint(stacked) {
+      gap: 0.75rem;
+    }
+  }
+
+  h2,
+  &__headline {
+    font-family: font(family-screen);
+    font-size: clamp(3rem, 6.4vw, 6.5rem);
+    font-weight: 400;
+    letter-spacing: 0;
+    line-height: 0.8;
+    text-wrap: balance;
+  }
+
+  &__company {
+    font-weight: font(weight-bold);
+  }
+
+  &--hero {
+    height: 140vh;
+
+    .scene__pin {
+      grid-template-columns: minmax(0, 1fr);
+      grid-template-rows: auto auto 1fr;
+      align-items: start;
+      gap: 0;
+      padding-top: 0.75rem;
+    }
+
+    nav ul {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0 1.75rem;
+
+      @include breakpoint(small) {
+        justify-content: space-between;
+        gap: 0 0.5rem;
+      }
+    }
+
+    nav a {
+      display: flex;
+      align-items: center;
+      min-height: 2.75rem;
+      font-weight: font(weight-medium);
+      text-decoration: none;
+
+      &:hover {
+        text-decoration: underline;
+      }
+    }
+
+    // As tall as the name comes out at this width, with room above for a cat.
+    h1 {
+      grid-row: auto;
+      height: calc((100vw - 2 * #{size(gutter)}) * 0.142);
+      margin-top: clamp(3.5rem, 8vw, 7rem);
+      font-size: calc((100vw - 2 * #{size(gutter)}) * 0.17);
+      line-height: 0.8;
+      white-space: nowrap;
+
+      @include breakpoint(small) {
+        height: calc((100vw - 2 * #{size(gutter)}) * 0.53);
+        font-size: calc((100vw - 2 * #{size(gutter)}) * 0.32);
+        white-space: normal;
+      }
+
+      @media (scripting: enabled) {
+        color: transparent;
+      }
+    }
+
+    .scene__text {
+      margin-top: clamp(1.25rem, 2.5vw, 2.5rem);
+    }
+
+    .scene__headline {
+      max-width: 19em;
+      font-size: clamp(1.875rem, 3.1vw, 3.25rem);
+      line-height: 0.88;
+    }
+  }
+
+  // 20,000 pixels take up most of the screen, so the text goes on top.
+  &--items {
+    height: 240vh;
+
+    @media (prefers-reduced-motion: reduce) {
+      height: auto;
+    }
+
+    .scene__pin {
+      grid-template-columns: minmax(0, 1fr);
+      grid-template-rows: auto 1fr;
+      gap: 2rem;
+      padding-block: 4vh 3vh;
+
+      @include breakpoint(stacked) {
+        grid-template-rows: 54vh auto;
+        grid-template-rows: 54svh auto;
+        gap: 1.25rem;
+      }
+    }
+
+    .scene__art {
+      align-self: end;
+      width: 100%;
+      height: 58vh;
+      height: 58svh;
+
+      @include breakpoint(stacked) {
+        height: 100%;
+      }
+    }
+
+    @media (min-width: 64.01em), (orientation: landscape) {
+      .scene__text {
+        grid-template-columns: 5fr 4fr;
+        align-items: end;
+        gap: 0.5rem 4rem;
+      }
+
+      .scene__company {
+        grid-column: 1 / -1;
+      }
+    }
+  }
+}

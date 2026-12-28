@@ -1,0 +1,97 @@
+@use '../abstracts' as *;
+
+// Sized in its own unit, so it scales as one thing and always fits the window.
+.calculator {
+  --u: min(1.4rem, 4.4vw, 2.5vh);
+  position: relative;
+  width: calc(21 * var(--u));
+  padding: calc(1.1 * var(--u));
+  border-radius: calc(1.8 * var(--u)) calc(1.8 * var(--u)) calc(3.2 * var(--u))
+    calc(3.2 * var(--u));
+  background: palette(shell);
+  color: palette(bezel);
+  box-shadow:
+    inset 0 calc(0.15 * var(--u)) 0 rgb(255 255 255 / 35%),
+    inset 0 calc(-0.5 * var(--u)) 0 rgb(90 10 0 / 28%),
+    0 calc(1.6 * var(--u)) calc(2.6 * var(--u)) rgb(21 34 74 / 28%);
+  --ink: #{palette(bezel)};
+  --paper: #{palette(shell)};
+
+  &__bezel {
+    padding: calc(1.2 * var(--u)) calc(1.3 * var(--u));
+    border-radius: calc(1 * var(--u));
+    background: palette(bezel);
+  }
+
+  &__screen {
+    display: block;
+    width: 100%;
+    background: var(--backlight);
+    color: palette(ink);
+    image-rendering: pixelated;
+  }
+
+  &__model {
+    display: flex;
+    justify-content: space-between;
+    padding: calc(0.7 * var(--u)) calc(0.6 * var(--u));
+    font-size: calc(0.95 * var(--u));
+    font-weight: font(weight-bold);
+    line-height: 1;
+
+    span {
+      font-weight: font(weight-medium);
+    }
+  }
+
+  &__keys {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: calc(0.75 * var(--u));
+    padding: calc(0.3 * var(--u)) calc(0.4 * var(--u)) calc(1.3 * var(--u));
+  }
+}
+
+.key {
+  @include transition(fast, translate, box-shadow);
+  --side: #{rgb(24 32 58 / 45%)};
+  height: calc(2.9 * var(--u));
+  border-radius: calc(0.6 * var(--u));
+  background: palette(key);
+  color: palette(bezel);
+  font-size: calc(1.4 * var(--u));
+  font-weight: font(weight-bold);
+  line-height: 1;
+  box-shadow: 0 calc(0.32 * var(--u)) 0 var(--side);
+  touch-action: manipulation;
+  user-select: none;
+
+  &:active {
+    translate: 0 calc(0.26 * var(--u));
+    box-shadow: 0 calc(0.06 * var(--u)) 0 var(--side);
+  }
+
+  &--prgm,
+  &--graph,
+  &--del,
+  &--clear {
+    font-size: calc(0.92 * var(--u));
+  }
+
+  &--prgm,
+  &--graph {
+    background: palette('yellow');
+  }
+
+  &--del,
+  &--clear,
+  &--sum,
+  &--enter {
+    background: palette(bezel);
+    color: palette(key);
+  }
+
+  &--enter {
+    font-size: calc(0.92 * var(--u));
+  }
+}

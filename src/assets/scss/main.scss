@@ -10,16 +10,10 @@
 @use 'components/contact-details';
 @use 'components/placeholder';
 
-// Demos.
-@use 'demos/pop-ups';
-@use 'demos/move-items';
-@use 'demos/test-accounts';
-@use 'demos/load-race';
-@use 'demos/translation-memory';
-@use 'demos/calculator';
+@use 'components/calculator';
 
 // Layout.
-@use 'layout/hero';
-@use 'layout/job';
-@use 'layout/sections';
+@use 'layout/story';
+@use 'layout/beginnings';
+@use 'layout/paper';
 @use 'layout/static-page';

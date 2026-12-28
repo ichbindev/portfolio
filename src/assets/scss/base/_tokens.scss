@@ -1,11 +1,28 @@
+@use 'sass:map';
 @use '../abstracts' as *;
+
+// Registered as a colour, so that the light can fade from one to the next.
+@property --backlight {
+  syntax: '<color>';
+  inherits: true;
+  initial-value: #c0d199;
+}
 
 // Publishes the Sass colour map as CSS custom properties. `$palette` stays the
 // single source of truth; `palette()` returns `var(--color-<key>)`.
 :root {
   color-scheme: light;
+  --backlight: #{map.get($backlights, hero)};
+  transition: --backlight motion(base) linear;
 
   @each $name, $value in $palette {
     --color-#{$name}: #{$value};
+  }
+
+  // Set by lcd/stage.ts.
+  @each $name, $value in $backlights {
+    &[data-backlight='#{$name}'] {
+      --backlight: #{$value};
+    }
   }
 }

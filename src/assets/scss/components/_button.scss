@@ -9,7 +9,7 @@ button {
   cursor: pointer;
 }
 
-// Takes its colours from whichever poster it sits on.
+// Takes its colours from whichever surface it sits on.
 .button {
   @include transition(fast, translate, background-color, color);
   display: inline-flex;
@@ -46,24 +46,6 @@ button {
     &:hover {
       background: var(--ink);
       color: var(--paper);
-    }
-  }
-}
-
-.demo-controls {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 0.75rem;
-
-  p {
-    margin-left: 0.5rem;
-    font-weight: font(weight-medium);
-    font-variant-numeric: tabular-nums;
-
-    @include breakpoint(small) {
-      width: 100%;
-      margin-left: 0;
     }
   }
 }

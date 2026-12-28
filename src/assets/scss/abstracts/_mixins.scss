@@ -29,10 +29,19 @@
   transition: $value;
 }
 
-/// Sets a flat poster background and the ink that is readable on it.
-@mixin poster($background, $ink: ink) {
+/// Sets a flat background and the ink that is readable on it.
+@mixin surface($background, $ink: ink) {
   background: palette($background);
   color: palette($ink);
   --ink: #{palette($ink)};
   --paper: #{palette($background)};
+}
+
+/// Squared paper, the kind that comes with math homework.
+@mixin graph-paper {
+  @include surface(paper, pen);
+  background-image:
+    linear-gradient(palette(grid) 1px, transparent 1px),
+    linear-gradient(90deg, palette(grid) 1px, transparent 1px);
+  background-size: 1.5rem 1.5rem;
 }
