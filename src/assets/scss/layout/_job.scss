@@ -36,11 +36,6 @@
     }
   }
 
-  // Without a note the headline gets the whole width.
-  &__top h2:only-child {
-    grid-column: 1 / -1;
-  }
-
   &__note {
     max-width: size(text);
   }

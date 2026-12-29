@@ -11,7 +11,7 @@ const JobSection = ({ job, children }: JobSectionProps) => (
   <section className={`job job--${job.id}`} aria-labelledby={`${job.id}-title`}>
     <div className="job__top">
       <h2 id={`${job.id}-title`}>{job.headline}</h2>
-      {job.demoNote && <p className="job__note">{job.demoNote}</p>}
+      <p className="job__note">{job.demoNote}</p>
     </div>
     <div className="job__demo">{children}</div>
     <div className="job__more">

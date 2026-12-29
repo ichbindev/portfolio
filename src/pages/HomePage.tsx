@@ -2,7 +2,7 @@ import { useEffect } from 'react';
 import Layout from '../components/Layout';
 import Hero from '../components/Hero';
 import JobSection from '../components/JobSection';
-import Placeholder from '../components/Placeholder';
+import RegionAccess from '../components/demos/RegionAccess';
 import MoveItems from '../components/demos/MoveItems';
 import TestAccounts from '../components/demos/TestAccounts';
 import LoadRace from '../components/demos/LoadRace';
@@ -38,10 +38,7 @@ const HomePage = ({ section }: HomePageProps) => {
       <main>
         <div id="work">
           <JobSection job={jobs.tanso}>
-            <Placeholder>
-              Which Tanso result can we show here? One number with a before and
-              an after is enough to build a demo around, like the ones below.
-            </Placeholder>
+            <RegionAccess />
           </JobSection>
           <JobSection job={jobs.trove}>
             <MoveItems />

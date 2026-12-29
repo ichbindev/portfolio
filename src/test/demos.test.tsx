@@ -2,6 +2,7 @@ import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
 import { act, render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import PopUps from '../components/demos/PopUps';
+import RegionAccess, { REGIONS } from '../components/demos/RegionAccess';
 import MoveItems, { TOTAL, planFloor } from '../components/demos/MoveItems';
 import TestAccounts from '../components/demos/TestAccounts';
 import LoadRace from '../components/demos/LoadRace';
@@ -27,6 +28,27 @@ describe('PopUps', () => {
     await press('Split them up');
     expect(status()).toHaveTextContent('five pop-ups');
     expect(popups).not.toHaveClass('is-combined');
+  });
+});
+
+describe('RegionAccess', () => {
+  it('opens only the units of the region that is managed', async () => {
+    const { container } = render(<RegionAccess />);
+    const open = () =>
+      [...container.querySelectorAll('.access__ways > div')].map((way) =>
+        [...way.querySelectorAll('.is-open')].map(
+          (unit) => unit.firstChild?.textContent
+        )
+      );
+    const all = REGIONS.flatMap(({ units }) => units);
+    expect(open()).toEqual([all, REGIONS[0].units]);
+
+    await press('Manage Americas');
+    expect(open()).toEqual([all, ['Austin', 'Toronto']]);
+    expect(status()).toHaveTextContent('takes 2 units, not all 8');
+    expect(
+      screen.getByRole('button', { name: 'Manage Americas' })
+    ).toHaveAttribute('aria-pressed', 'true');
   });
 });
 
