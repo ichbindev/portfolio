@@ -62,8 +62,6 @@ calculator, and below that to the same career written out as a plain list.
   paper. The figures are real; anything made up says so.
 - All text is ordinary HTML. The LCD is decoration, hidden from screen readers.
 - With reduced motion nothing moves: playing a scene shows how it ends.
-- `<Placeholder>` marks a gap only Chris can fill. None should be left when this
-  goes live.
 
 Plain Sass, no framework:
 

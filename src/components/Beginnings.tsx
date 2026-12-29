@@ -1,6 +1,5 @@
 import { useCallback, useLayoutEffect, useRef } from 'react';
 import Calculator from './Calculator';
-import Placeholder from './Placeholder';
 
 const TALL_INTRO = ['IT', 'ALL', 'CAME', 'FROM', 'THIS'];
 const WIDE_INTRO = ['IT ALL', 'CAME FROM', 'THIS'];
@@ -96,10 +95,6 @@ const Beginnings = ({ zoom }: { zoom: number }) => {
           products.
         </p>
         <p>Every key works. PRGM has a game on it.</p>
-        <Placeholder>
-          What was one of your real calculator games called, and how did it
-          play? The one on here is a stand-in.
-        </Placeholder>
       </div>
     </section>
   );
