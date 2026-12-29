@@ -59,11 +59,13 @@ const About = ({ article, articleTimeout, close }: ArticleProps) => {
       <p>
         Now I'm at Tanso, building ESG reporting software for industrial
         companies. I own the direction of what I build as well as the technical
-        decisions, and I write RFCs to get feedback and explain the why. I also
-        work on how we use AI to write code: agent orchestration, shared skills,
-        and the guardrails that keep quality up. It's a new version of my
-        favorite part of the job, helping the engineers around me do better
-        work.
+        decisions, and I write RFCs to get feedback and explain the why. I
+        pushed for engineers to meet with product and design early, before a
+        blind spot turns into a problem, and for projects to set time aside for
+        tech debt. I also work on how we use AI to write code: agent
+        orchestration, shared skills, and the guardrails that keep quality up.
+        It's a new version of my favorite part of the job, helping the engineers
+        around me do better work.
       </p>
     </article>
   );
