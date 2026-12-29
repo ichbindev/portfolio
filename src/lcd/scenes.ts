@@ -6,9 +6,10 @@ import {
   textWidth,
   type Box,
   type Screen,
+  type Sprite,
 } from './screen';
 import { drawCat } from './cat';
-import { CHAR_WIDTH, LINE_HEIGHT } from './font';
+import { CHAR_WIDTH } from './font';
 
 export interface Moment {
   /** How far the scene has played, from 0 to 1. */
@@ -58,24 +59,71 @@ const button = (screen: Screen, label: string, right: number, y: number) => {
   screen.text(label, right - width + 4, y + 2, 1, 0);
 };
 
-/** The error screen every calculator owner knows. */
+/** How many business units each region has. The first region is the visitor's. */
+const REGIONS = [
+  { name: 'Europe', units: 3 },
+  { name: 'Americas', units: 2 },
+  { name: 'Asia', units: 3 },
+];
+const UNITS = REGIONS.reduce((sum, { units }) => sum + units, 0);
+
+const FACTORY: Sprite = [
+  '..........###...',
+  '..........###...',
+  '..........###...',
+  '#...#...#.###...',
+  '##..##..#####...',
+  '###.###.#####...',
+  '################',
+  '################',
+  '##..##..##..####',
+  '##..##..##..####',
+  '################',
+  '################',
+];
+
+const PADLOCK: Sprite = [
+  '   ####   ',
+  '  ##  ##  ',
+  '  ##  ##  ',
+  '##########',
+  '##########',
+  '####..####',
+  '####..####',
+  '##########',
+  '##########',
+];
+
+/** Tanso: every unit starts out open, then all but one region lock. */
 const tanso: Scene = {
-  draw(screen, box, { time, still }) {
-    const scale = box.width > 170 ? 2 : 1;
-    const x =
-      box.x + Math.max(0, (box.width - textWidth('ERR:NO DATA', scale)) / 2);
-    const y = box.y + box.height * 0.36;
-    drawCat(screen, 'tabby', 'sleep', x + 62 * scale * 0.8, y - 5, {
-      scale: 2,
+  seconds: 2.4,
+  draw(screen, box, { progress }) {
+    const gap = 5;
+    const width = Math.floor((box.width - gap * 2) / 3);
+    const top = box.y + 14;
+    // Leaves room below for Jackson.
+    const row = Math.min(38, Math.floor((box.height - 14 - 13 - 36) / 3));
+    const scale = width >= 60 && row >= 32 ? 2 : 1;
+    const others = UNITS - REGIONS[0].units;
+    const locked = Math.floor(between(progress, 0.1, 0.9) * others);
+    let before = 0;
+
+    REGIONS.forEach(({ name, units }, region) => {
+      const x = box.x + region * (width + gap);
+      screen.frame(x, top, width, 13 + row * 3);
+      screen.fill(x, top, width, 11);
+      screen.text(name, x + 3, top + 2, 1, 0);
+      for (let i = 0; i < units; i++) {
+        const sprite = region > 0 && before++ < locked ? PADLOCK : FACTORY;
+        screen.sprite(
+          sprite,
+          x + (width - sprite[0].length * scale) / 2,
+          top + 12 + row * i + (row - sprite.length * scale) / 2,
+          scale
+        );
+      }
     });
-    screen.text('ERR:NO DATA', x, y, scale);
-    const row = LINE_HEIGHT * scale;
-    const blink = still || time % 1 < 0.6;
-    if (blink)
-      screen.fill(x - scale, y + row * 1.5 - scale, 12 * scale, 9 * scale);
-    screen.text('1:', x, y + row * 1.5, scale, blink ? 0 : 1);
-    screen.text('Ask Chris', x + 12 * scale, y + row * 1.5, scale);
-    screen.text('2:Next', x, y + row * 2.5, scale);
+    screen.text(`Open: ${UNITS - locked} of ${UNITS}`, box.x, box.y + 2);
     ground(screen, box);
   },
   floor: bottom,

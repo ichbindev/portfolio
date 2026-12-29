@@ -14,8 +14,9 @@ const story: Chapter[] = [
   {
     scene: 'tanso',
     company: 'Now, at Tanso',
-    headline: 'Carbon accounting for manufacturers.',
-    text: 'I work full stack, and I build the agent orchestration, skills and guardrails that help the whole engineering team ship better code with AI.',
+    headline: 'The keys to your region, not the whole company.',
+    text: 'I work on ESG reporting for industrial companies. Most access used to be all or nothing, so I built permissions that let someone manage just their own business units. The company is made up.',
+    action: 'Lock the rest',
   },
   {
     scene: 'returns',

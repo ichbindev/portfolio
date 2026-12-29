@@ -52,11 +52,11 @@ describe('Story', () => {
 
   it('keeps the focus on a key when the focused one goes away', async () => {
     const { current, key } = setUp();
-    await userEvent.keyboard('{ArrowRight}{ArrowRight}');
-    await userEvent.click(key(/Combine them/));
+    await userEvent.keyboard('{ArrowRight}');
+    await userEvent.click(key(/Lock the rest/));
     await userEvent.keyboard('{ArrowLeft}');
-    expect(current()).toEqual(['tanso']);
-    expect(key(/Next/)).toHaveFocus();
+    expect(current()).toEqual(['hero']);
+    expect(key(/Start/)).toHaveFocus();
   });
 
   it('leaves the focus alone when it is elsewhere', async () => {

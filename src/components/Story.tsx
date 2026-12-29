@@ -7,7 +7,6 @@ import {
 } from 'react';
 import story from '../content/story';
 import { startStage, type Stage } from '../lcd/stage';
-import Placeholder from './Placeholder';
 
 /** How far a finger has to go sideways to turn the page, in CSS pixels. */
 const SWIPE = 48;
@@ -151,12 +150,6 @@ const Story = ({ onEnd }: { onEnd: () => void }) => {
             <p className="scene__company">{company}</p>
             <h2>{headline}</h2>
             <p>{text}</p>
-            {scene === 'tanso' && (
-              <Placeholder>
-                Which Tanso result can we show here? One number with a before
-                and an after is enough to animate.
-              </Placeholder>
-            )}
           </div>
           {/* Marks the spot where the LCD behind the page draws. */}
           <div className="scene__art" />

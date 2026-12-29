@@ -179,13 +179,6 @@
     font-weight: font(weight-bold);
   }
 
-  // Room for the placeholder. Remove this together with it.
-  &--tanso {
-    @include breakpoint(stacked) {
-      grid-template-rows: minmax(8rem, 1fr) auto;
-    }
-  }
-
   &--items {
     @include breakpoint(stacked) {
       grid-template-rows: minmax(15rem, 1fr) auto;
