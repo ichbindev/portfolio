@@ -1,5 +1,4 @@
 import Calculator from './demos/Calculator';
-import Placeholder from './Placeholder';
 
 const Beginnings = () => (
   <section className="beginnings" aria-labelledby="beginnings-title">
@@ -14,10 +13,6 @@ const Beginnings = () => (
         at Austin, where I found out that what I enjoy most is building
         products.
       </p>
-      <Placeholder>
-        This game is a stand-in. What was one of your real calculator games
-        called, and how did it play?
-      </Placeholder>
     </div>
     <Calculator />
   </section>

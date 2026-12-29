@@ -54,8 +54,6 @@ palace is a photo of Nymphenburg reduced to those colours.
   where a demo makes something up, its `demoNote` says so.
 - `components/demos/` has one component per demo. Each one has to make sense before
   it is touched, work by keyboard and respect reduced motion.
-- `<Placeholder>` marks a gap only Chris can fill. None should be left when this
-  goes live.
 
 Plain Sass, no framework:
 
