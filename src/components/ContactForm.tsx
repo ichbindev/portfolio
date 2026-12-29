@@ -189,6 +189,8 @@ const ContactForm = () => {
         </label>
       </p>
 
+      {/* Fields are read-only while sending, not `disabled`, which would drop
+          the focus of whoever sent the form with Enter. */}
       <div className="field field--half">
         <label htmlFor={nameId}>Name</label>
         <input
@@ -197,7 +199,7 @@ const ContactForm = () => {
           id={nameId}
           autoComplete="name"
           value={name}
-          disabled={submitting}
+          readOnly={submitting}
           aria-invalid={Boolean(errors.name)}
           aria-describedby={errors.name ? `${nameId}-error` : undefined}
           ref={nameRef}
@@ -218,7 +220,7 @@ const ContactForm = () => {
           id={emailId}
           autoComplete="email"
           value={email}
-          disabled={submitting}
+          readOnly={submitting}
           aria-invalid={Boolean(errors.email)}
           aria-describedby={errors.email ? `${emailId}-error` : undefined}
           ref={emailRef}
@@ -238,7 +240,7 @@ const ContactForm = () => {
           id={messageId}
           rows={4}
           value={message}
-          disabled={submitting}
+          readOnly={submitting}
           aria-invalid={Boolean(errors.message)}
           aria-describedby={errors.message ? `${messageId}-error` : undefined}
           ref={messageRef}

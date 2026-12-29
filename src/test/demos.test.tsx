@@ -242,6 +242,27 @@ describe('Calculator', () => {
     expect(status()).toHaveTextContent(/^42(!| IS TOO)/);
   });
 
+  it('lets Enter press one digit after another', async () => {
+    render(<Calculator />);
+    for (const name of ['4', '2']) {
+      screen.getByRole('button', { name }).focus();
+      await userEvent.keyboard('{Enter}');
+    }
+    expect(screen.getByText('42')).toBeInTheDocument();
+    expect(status()).toHaveTextContent('GUESS MY NUMBER');
+  });
+
+  it('sends clicked digits on Enter, and nothing more when it is held', async () => {
+    const { container } = render(<Calculator />);
+    await press('4');
+    await press('2');
+    await userEvent.keyboard('{Enter>3/}');
+    expect(status()).toHaveTextContent(/^42(!| IS TOO)/);
+    expect(container.querySelector('.calculator__entry')).toHaveTextContent(
+      /^Your guess:$/
+    );
+  });
+
   it('accepts typed digits', async () => {
     render(<Calculator />);
     screen.getByRole('button', { name: '7' }).focus();

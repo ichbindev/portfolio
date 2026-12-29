@@ -1,5 +1,5 @@
-import { useReducer } from 'react';
-import type { KeyboardEvent } from 'react';
+import { useReducer, useRef } from 'react';
+import type { KeyboardEvent, MouseEvent } from 'react';
 
 const KEYS = ['7', '8', '9', '4', '5', '6', '1', '2', '3', 'CLR', '0', 'ENT'];
 
@@ -58,16 +58,32 @@ const pickNumber = () => 1 + Math.floor(Math.random() * 99);
 
 const Calculator = () => {
   const [game, dispatch] = useReducer(play, START);
+  // Set while the visitor tabs through the buttons and presses them.
+  const isTabbing = useRef(false);
   const press = (key: string) => dispatch({ key, roll: pickNumber() });
 
   const handleKeyDown = (event: KeyboardEvent) => {
     if (event.metaKey || event.ctrlKey || event.altKey) return;
-    if (/^\d$/.test(event.key)) press(event.key);
+    // Held down, it would go on to press the focused digit.
+    if (event.key === 'Enter' && event.repeat) {
+      event.preventDefault();
+      return;
+    }
+    if (/^\d$/.test(event.key)) {
+      isTabbing.current = false;
+      press(event.key);
+    }
     if (event.key === 'Backspace') press('DEL');
     // Enter sends a typed guess instead of pressing the focused digit again.
-    // On the action keys it does what it does on any button.
+    // On the action keys, and for whoever enters the digits by pressing their
+    // buttons with the keyboard, it does what it does on any button.
     const isAction = (event.target as Element).matches('.is-action');
-    if (event.key === 'Enter' && game.entry && !isAction) {
+    if (
+      event.key === 'Enter' &&
+      game.entry &&
+      !isAction &&
+      !isTabbing.current
+    ) {
       event.preventDefault();
       press('ENT');
     }
@@ -101,7 +117,11 @@ const Calculator = () => {
             type="button"
             className={/\d/.test(key) ? undefined : 'is-action'}
             aria-label={{ CLR: 'CLR (clear)', ENT: 'ENT (enter)' }[key]}
-            onClick={() => press(key)}
+            onClick={(event: MouseEvent) => {
+              // A click without a pointer comes from the keyboard.
+              isTabbing.current = event.detail === 0;
+              press(key);
+            }}
           >
             {key}
           </button>

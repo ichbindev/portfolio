@@ -49,6 +49,19 @@ describe('ContactForm', () => {
     expect(body.get('message')).toBe('Hello');
   });
 
+  // A disabled field would lose the focus of whoever sent the form with Enter.
+  it('locks the fields while sending without disabling them', async () => {
+    globalThis.fetch = vi.fn(() => new Promise<Response>(() => {}));
+    const user = userEvent.setup();
+    render(<ContactForm />);
+    await fill(user);
+    await user.type(screen.getByLabelText('Name'), '{Enter}');
+    for (const label of ['Name', 'Email', 'Message']) {
+      expect(screen.getByLabelText(label)).toBeEnabled();
+      expect(screen.getByLabelText(label)).toHaveAttribute('readonly');
+    }
+  });
+
   // Netlify drops any field its static copy of the form does not declare.
   it('has the same visible fields as the stub Netlify scans', () => {
     const { container } = render(<ContactForm />);

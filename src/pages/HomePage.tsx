@@ -22,11 +22,11 @@ interface HomePageProps {
 const HomePage = ({ section }: HomePageProps) => {
   useEffect(() => {
     // The demos have only just taken their final height, which moves whatever
-    // the browser scrolled to. On a reload it restores the position itself.
+    // the browser scrolled to. On a reload or Back it restores the position itself.
     const [visit] = (performance.getEntriesByType?.('navigation') ??
       []) as PerformanceNavigationTiming[];
-    const hash = visit?.type === 'navigate' && window.location.hash.slice(1);
-    const id = section ?? hash;
+    if (visit && visit.type !== 'navigate') return;
+    const id = window.location.hash.slice(1) || section;
     if (id) {
       document.getElementById(id)?.scrollIntoView({ behavior: 'instant' });
     }

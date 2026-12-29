@@ -22,6 +22,26 @@ describe('routing', () => {
     expect(scroll.mock.contexts[0]).toHaveAttribute('id', 'contact');
   });
 
+  it('prefers the hash over the route', () => {
+    const scroll = vi.fn();
+    Element.prototype.scrollIntoView = scroll;
+    window.location.hash = '#about';
+    renderAt('/contact');
+    window.location.hash = '';
+    expect(scroll.mock.contexts[0]).toHaveAttribute('id', 'about');
+  });
+
+  it('leaves the position to the browser on a reload', () => {
+    const scroll = vi.fn();
+    Element.prototype.scrollIntoView = scroll;
+    const original = performance.getEntriesByType;
+    performance.getEntriesByType = () =>
+      [{ type: 'reload' }] as unknown as PerformanceEntryList;
+    renderAt('/contact');
+    performance.getEntriesByType = original;
+    expect(scroll).not.toHaveBeenCalled();
+  });
+
   it('has a target for every link in the main navigation', () => {
     renderAt('/');
     const links = within(
