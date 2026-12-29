@@ -7,7 +7,7 @@ const OPERATORS: Record<string, [number, (a: number, b: number) => number]> = {
 
 /** Works out a sum such as `2+3*-4`. Returns null if it makes no sense. */
 export const calculate = (input: string): number | null => {
-  const tokens = input.match(/\d+\.?\d*|\.\d+|[-+*/]/g) ?? [];
+  const tokens = input.match(/\d+\.?\d*(?:e-?\d+)?|\.\d+|[-+*/]/g) ?? [];
   if (!tokens.length || tokens.join('') !== input) return null;
   let position = 0;
 

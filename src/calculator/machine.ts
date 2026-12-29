@@ -69,7 +69,9 @@ export const press = (machine: Machine, key: Key): Machine => {
   // Starting with an operator carries on from the last answer.
   const last = home.history.at(-1)?.answer ?? '';
   const carry =
-    !home.entry && '+-*/'.includes(key) && /^-?[\d.]+$/.test(last) ? last : '';
+    !home.entry && '+-*/'.includes(key) && /^-?[\d.]+(e-?\d+)?$/.test(last)
+      ? last
+      : '';
   return { ...home, entry: home.entry + carry + key };
 };
 

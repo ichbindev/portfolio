@@ -49,6 +49,8 @@ const Calculator = ({ intro }: { intro: () => string[] | null }) => {
   const [status, setStatus] = useState('');
   // A pointer acts on the way down, and its click must not act again.
   const handled = useRef(false);
+  // Set while the visitor tabs through the keys and presses them.
+  const isTabbing = useRef(false);
 
   useEffect(() => {
     if (!canvas.current) return;
@@ -61,8 +63,8 @@ const Calculator = ({ intro }: { intro: () => string[] | null }) => {
     let visible = true;
     const observer =
       'IntersectionObserver' in window
-        ? new IntersectionObserver(([entry]) => {
-            visible = entry.isIntersecting;
+        ? new IntersectionObserver((entries) => {
+            visible = entries.at(-1)?.isIntersecting ?? visible;
           })
         : null;
     observer?.observe(canvas.current);
@@ -111,10 +113,19 @@ const Calculator = ({ intro }: { intro: () => string[] | null }) => {
 
   // Typing is a shortcut for the buttons, which all work by themselves.
   const handleKeyDown = (event: KeyboardEvent) => {
-    if (event.metaKey || event.ctrlKey || event.altKey || event.repeat) return;
+    if (event.metaKey || event.ctrlKey || event.altKey) return;
     const { mode, entry, game } = machine.current;
+    // Held down, these would press the focused key again or scroll the page.
+    if (event.repeat) {
+      const isJump = mode === 'game' && event.key === 'ArrowUp';
+      if (isJump || event.key === ' ' || event.key === 'Enter')
+        event.preventDefault();
+      return;
+    }
     const playing = mode === 'game' && !game.over;
-    // Enter finishes a sum, unless the focus is on a key like CLEAR.
+    const isOver = mode === 'game' && game.over;
+    // Enter finishes a sum, unless the focus is on a key like CLEAR or the sum
+    // is being entered by pressing the keys with Enter.
     const isNumeric = (event.target as Element).matches(
       '.key--digit, .key--sum'
     );
@@ -125,11 +136,13 @@ const Calculator = ({ intro }: { intro: () => string[] | null }) => {
       // Enter and Space press the focused button, except where that is no use.
       ' ': playing ? '0' : '',
       ArrowUp: playing ? '0' : '',
-      Enter: isNumeric && (entry || game.over) ? 'ENTER' : '',
+      Enter:
+        isNumeric && (isOver || (entry && !isTabbing.current)) ? 'ENTER' : '',
     }[event.key];
     const key = typed ?? event.key;
     if (!isKey(key)) return;
     event.preventDefault();
+    isTabbing.current = false;
     handleKey(key);
   };
 
@@ -143,6 +156,7 @@ const Calculator = ({ intro }: { intro: () => string[] | null }) => {
     },
     onClick: (event: MouseEvent) => {
       // A click without a pointer comes from the keyboard.
+      isTabbing.current = event.detail === 0;
       if (!handled.current || event.detail === 0) handleKey(key);
       handled.current = false;
     },

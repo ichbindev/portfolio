@@ -14,6 +14,12 @@
   color: palette(ink);
   // Sideways swipes turn the page, everything else is the browser's.
   touch-action: pan-y pinch-zoom;
+
+  // Zoomed in, a finger has to be able to move in every direction.
+  &[data-zoomed] {
+    touch-action: auto;
+  }
+
   --ink: #{palette(ink)};
   --paper: var(--backlight);
 

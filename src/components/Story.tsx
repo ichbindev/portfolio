@@ -1,10 +1,19 @@
-import { useEffect, useRef, useState, type PointerEvent } from 'react';
+import {
+  useEffect,
+  useLayoutEffect,
+  useRef,
+  useState,
+  type PointerEvent,
+} from 'react';
 import story from '../content/story';
 import { startStage, type Stage } from '../lcd/stage';
 import Placeholder from './Placeholder';
 
 /** How far a finger has to go sideways to turn the page, in CSS pixels. */
 const SWIPE = 48;
+
+/** Zoomed in with two fingers, when one finger moves around the page. */
+const isZoomed = () => (window.visualViewport?.scale ?? 1) > 1.01;
 
 /**
  * The part that plays on the LCD: who Chris is, then the jobs backwards. One
@@ -13,7 +22,9 @@ const SWIPE = 48;
 const Story = ({ onEnd }: { onEnd: () => void }) => {
   const root = useRef<HTMLDivElement>(null);
   const canvas = useRef<HTMLCanvasElement>(null);
+  const row = useRef<HTMLDivElement>(null);
   const next = useRef<HTMLButtonElement>(null);
+  const hadFocus = useRef(false);
   const stage = useRef<Stage>(null);
   const swipe = useRef<{ x: number; y: number } | null>(null);
   /** 0 is the hero, 1 the first chapter. */
@@ -28,14 +39,29 @@ const Story = ({ onEnd }: { onEnd: () => void }) => {
     return () => stage.current?.stop();
   }, []);
 
+  useEffect(() => {
+    const viewport = window.visualViewport;
+    const update = () =>
+      root.current?.toggleAttribute('data-zoomed', isZoomed());
+    update();
+    viewport?.addEventListener('resize', update);
+    return () => viewport?.removeEventListener('resize', update);
+  }, []);
+
+  // Not every scene has every key, so the focused one may have just gone.
+  useLayoutEffect(() => {
+    if (hadFocus.current && !row.current?.contains(document.activeElement))
+      next.current?.focus({ preventScroll: true });
+    hadFocus.current = false;
+  }, [index]);
+
   const goTo = (to: number) => {
     if (to < 0) return;
     if (to > story.length) {
       onEnd();
       return;
     }
-    // The Back key is about to disappear.
-    if (to === 0) next.current?.focus({ preventScroll: true });
+    hadFocus.current = Boolean(row.current?.contains(document.activeElement));
     setIndex(to);
     setPlayed(false);
     stage.current?.show(to ? story[to - 1].scene : 'hero');
@@ -53,6 +79,8 @@ const Story = ({ onEnd }: { onEnd: () => void }) => {
     const handleKeyDown = (event: KeyboardEvent) => {
       const step = { ArrowLeft: -1, ArrowRight: 1 }[event.key];
       if (!step || event.metaKey || event.ctrlKey || event.altKey) return;
+      // Shift and an arrow select text.
+      if (event.shiftKey) return;
       // Only while the story is what the visitor is looking at.
       const { top } = root.current?.getBoundingClientRect() ?? { top: 0 };
       if (top < -window.innerHeight / 2) return;
@@ -66,7 +94,7 @@ const Story = ({ onEnd }: { onEnd: () => void }) => {
 
   const handlePointerDown = (event: PointerEvent) => {
     swipe.current =
-      event.pointerType === 'touch' && event.isPrimary
+      event.pointerType === 'touch' && event.isPrimary && !isZoomed()
         ? { x: event.clientX, y: event.clientY }
         : null;
   };
@@ -141,7 +169,7 @@ const Story = ({ onEnd }: { onEnd: () => void }) => {
             <span key={i} className={i <= index ? 'is-done' : undefined} />
           ))}
         </div>
-        <div className="story__row">
+        <div className="story__row" ref={row}>
           {chapter && (
             <button
               key="back"

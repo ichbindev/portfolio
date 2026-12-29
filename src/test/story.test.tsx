@@ -50,6 +50,28 @@ describe('Story', () => {
     expect(key(/Start/)).toHaveFocus();
   });
 
+  it('keeps the focus on a key when the focused one goes away', async () => {
+    const { current, key } = setUp();
+    await userEvent.keyboard('{ArrowRight}{ArrowRight}');
+    await userEvent.click(key(/Combine them/));
+    await userEvent.keyboard('{ArrowLeft}');
+    expect(current()).toEqual(['tanso']);
+    expect(key(/Next/)).toHaveFocus();
+  });
+
+  it('leaves the focus alone when it is elsewhere', async () => {
+    const { current } = setUp();
+    await userEvent.keyboard('{ArrowRight}{ArrowLeft}');
+    expect(current()).toEqual(['hero']);
+    expect(document.body).toHaveFocus();
+  });
+
+  it('leaves Shift and the arrow keys to text selection', async () => {
+    const { current } = setUp();
+    await userEvent.keyboard('{Shift>}{ArrowRight}{/Shift}');
+    expect(current()).toEqual(['hero']);
+  });
+
   it('offers to play a scene again, but starts the next one fresh', async () => {
     const { key } = setUp();
     await userEvent.click(key(/Start/));

@@ -37,6 +37,12 @@ describe('machine', () => {
     expect(machine.history.map(({ answer }) => answer)).toEqual(['42', '21']);
   });
 
+  it('carries on from an answer with an exponent', () => {
+    const big = press({ ...newMachine(), entry: '4e12' }, 'ENTER');
+    const machine = (['/', '2', 'ENTER'] as Key[]).reduce(press, big);
+    expect(machine.history.at(-1)?.answer).toBe('2.0000e12');
+  });
+
   it('shows something for every key', () => {
     const picture = (machine = newMachine()) => {
       const lcd = new Screen(96, 64);
@@ -104,6 +110,24 @@ describe('Calculator', () => {
     await userEvent.click(screen.getByRole('button', { name: '8' }));
     screen.getByRole('button', { name: 'CLEAR' }).focus();
     await userEvent.keyboard('{Enter}');
+    await userEvent.click(screen.getByRole('button', { name: '5' }));
+    await userEvent.click(screen.getByRole('button', { name: 'ENTER' }));
+    expect(status()).toHaveTextContent('5 = 5');
+  });
+
+  it('works by pressing every key with Enter', async () => {
+    render(<Calculator intro={() => null} />);
+    for (const name of ['4', 'plus', '5', 'ENTER']) {
+      screen.getByRole('button', { name }).focus();
+      await userEvent.keyboard('{Enter}');
+    }
+    expect(status()).toHaveTextContent('4+5 = 9');
+  });
+
+  it('does nothing more while Enter is held', async () => {
+    render(<Calculator intro={() => null} />);
+    screen.getByRole('button', { name: '9' }).focus();
+    await userEvent.keyboard('12/4{Enter>3/}');
     await userEvent.click(screen.getByRole('button', { name: '5' }));
     await userEvent.click(screen.getByRole('button', { name: 'ENTER' }));
     expect(status()).toHaveTextContent('5 = 5');

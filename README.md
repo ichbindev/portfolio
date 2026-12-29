@@ -61,7 +61,7 @@ calculator, and below that to the same career written out as a plain list.
 - `content/story.ts` holds the text of the scenes and `content/jobs.ts` the list on
   paper. The figures are real; anything made up says so.
 - All text is ordinary HTML. The LCD is decoration, hidden from screen readers.
-- With reduced motion, every scene shows how it ends and nothing moves.
+- With reduced motion nothing moves: playing a scene shows how it ends.
 - `<Placeholder>` marks a gap only Chris can fill. None should be left when this
   goes live.
 
