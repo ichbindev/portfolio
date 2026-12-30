@@ -1,20 +1,114 @@
 import type { Screen, Sprite } from './screen';
 
-const BODY: Sprite = [
-  '                   #    # ',
-  ' ##                ##  ## ',
-  '##                 ###### ',
-  '##                ########',
-  '##                ##.##.##',
-  ' ##               ########',
-  ' ###              ###..###',
-  '  ####################### ',
-  '   #####################  ',
-  '   ####################   ',
-  '   ####################   ',
-  '   ###################    ',
-  '    #################     ',
-];
+/** What a coat looks like: `#` is ink, `.` is light fur. */
+interface Coat {
+  /** Walking to the right, without the legs. */
+  body: Sprite;
+  /** One leg, from the top. */
+  leg: Sprite;
+  sit: Sprite;
+  sleep: Sprite;
+}
+
+/** Dark, with thin light stripes: Johnny and Cas. */
+const TABBY: Coat = {
+  body: [
+    '                   #    # ',
+    ' ##                ##  ## ',
+    '##                 ###### ',
+    '##                ########',
+    '##                ##.##.##',
+    ' ##               ########',
+    ' ###              ###..###',
+    '  ####################### ',
+    '   ###.##.##.##.########  ',
+    '   ###.##.##.##.#######   ',
+    '   ####.##.##.#########   ',
+    '   ###################    ',
+    '    #################     ',
+  ],
+  leg: ['##', '##', '##', '##'],
+  sit: [
+    '   #    #       ',
+    '   ##  ##       ',
+    '   ######       ',
+    '  ########      ',
+    '  ##.##.##      ',
+    '  ########      ',
+    '  ###..###      ',
+    '   ######       ',
+    '   #######      ',
+    '  ######..#     ',
+    '  ##########    ',
+    '  #####...##    ',
+    '  ##########  ##',
+    '  #####...##   #',
+    '  ########### ##',
+    '  ############# ',
+  ],
+  sleep: [
+    '   #   #    #######     ',
+    '   ## ##  ###########   ',
+    '   ###### ###.##.##.##  ',
+    '  ###########.##.##.### ',
+    '  ######## ##.##.##.####',
+    '  #..##..# ###.##.##.###',
+    '  ######## ###.##.##.###',
+    '   ######  #############',
+    ' ###################### ',
+    '  #################### ',
+  ],
+};
+
+/** Striped on top, with a white face, bib, belly and socks: Jackson. */
+const TUXEDO: Coat = {
+  body: [
+    '                   #    # ',
+    ' ##                ##  ## ',
+    '##                 ###### ',
+    '##                ###..###',
+    '##                #.#..#.#',
+    ' ##               #..##..#',
+    ' ###              ##....##',
+    '  ####################### ',
+    '   ###.##.##.##.##....##  ',
+    '   ###.##.##.##.#.....#   ',
+    '   ###.........#......#   ',
+    '   #.................#    ',
+    '    #################     ',
+  ],
+  leg: ['###', '#.#', '#.#', '###'],
+  sit: [
+    '   #    #       ',
+    '   ##  ##       ',
+    '   ######       ',
+    '  ###..###      ',
+    '  #.#..#.#      ',
+    '  #..##..#      ',
+    '  ##....##      ',
+    '   ######       ',
+    '   #....##      ',
+    '  #......##     ',
+    '  #......###    ',
+    '  #......#.#    ',
+    '  ##....####  ##',
+    '  #..##..#.#   #',
+    '  #..##..#### ##',
+    '  ############# ',
+  ],
+  sleep: [
+    '   #   #    #######     ',
+    '   ## ##  ###########   ',
+    '   ###### ###.##.##.##  ',
+    '  ###..######.##.##.### ',
+    '  ##....## ##.##.##.####',
+    '  ###..### ###.##.##.###',
+    '  #..##..# ###.##.##.###',
+    '   #....#  #############',
+    ' ##......############## ',
+    '  #################### ',
+  ],
+};
 
 // Where the four paws are, relative to where the legs start.
 const LEGS = [4, 8, 15, 19];
@@ -25,102 +119,33 @@ const STRIDES = [
   [1, -1, -1, 1],
 ];
 
-const SITTING: Sprite = [
-  '   #    #       ',
-  '   ##  ##       ',
-  '   ######       ',
-  '  ########      ',
-  '  ##.##.##      ',
-  '  ########      ',
-  '  ###..###      ',
-  '   ######       ',
-  '   #######      ',
-  '  #########     ',
-  '  ##########    ',
-  '  ##########    ',
-  '  ##########  ##',
-  '  ##########   #',
-  '  ########### ##',
-  '  ############# ',
-];
-
-const SLEEPING: Sprite = [
-  '   #   #    #######     ',
-  '   ## ##  ###########   ',
-  '   ###### ############  ',
-  '  #####################  ',
-  '  ######## #############',
-  '  #..##..# #############',
-  '  ######## #############',
-  '   ######  #############',
-  ' ###################### ',
-  '  #################### ',
-];
-
 export const CAT_WIDTH = 26;
 export const CAT_HEIGHT = 17;
 
-/** Keeps the outline and swaps the fur inside for stripes, except on the head. */
-const tabby = (
-  sprite: Sprite,
-  isHead: (x: number, y: number) => boolean
-): Sprite => {
-  const on = (x: number, y: number) => (sprite[y]?.[x] ?? ' ') !== ' ';
-  return sprite.map((row, y) =>
-    [...row]
-      .map((pixel, x) => {
-        if (pixel !== '#') return pixel === '.' ? '#' : pixel;
-        const inside =
-          on(x - 1, y) && on(x + 1, y) && on(x, y - 1) && on(x, y + 1);
-        const striped = !isHead(x, y) && (x + (y >> 1)) % 4 === 0;
-        return inside && !striped ? '.' : '#';
-      })
-      .join('')
-  );
-};
-
-const walking = (stride: number[] | null): Sprite => {
-  const legs = Array.from({ length: 4 }, (_, row) => {
+const walking = ({ body, leg }: Coat, stride?: number[]): Sprite => {
+  const legs = leg.map((pixels, row) => {
     const line = Array<string>(CAT_WIDTH).fill(' ');
-    LEGS.forEach((leg, i) => {
-      const x = leg + (stride ? Math.round((stride[i] * (row + 1)) / 4) : 0);
-      line[x] = '#';
-      line[x + 1] = '#';
+    LEGS.forEach((left, i) => {
+      const x = left + (stride ? Math.round((stride[i] * (row + 1)) / 4) : 0);
+      line.splice(x, pixels.length, ...pixels);
     });
     return line.join('');
   });
-  return [...BODY, ...legs];
+  return [...body, ...legs];
 };
 
-const poses = {
-  walk: STRIDES.map(walking),
-  stand: [walking(null)],
-  jump: [walking([-3, -3, 3, 3])],
-  sit: [SITTING],
-  sleep: [SLEEPING],
-};
+const poses = (coat: Coat) => ({
+  walk: STRIDES.map((stride) => walking(coat, stride)),
+  stand: [walking(coat)],
+  jump: [walking(coat, [-3, -3, 3, 3])],
+  sit: [coat.sit],
+  sleep: [coat.sleep],
+});
 
-export type Pose = keyof typeof poses;
-export type Fur = 'black' | 'tabby';
+const cats = { tabby: poses(TABBY), tuxedo: poses(TUXEDO) };
 
-const sideways = (x: number, y: number) => x > 17 && y < 8;
-const HEADS: Record<Pose, (x: number, y: number) => boolean> = {
-  walk: sideways,
-  stand: sideways,
-  jump: sideways,
-  sit: (_x, y) => y < 8,
-  sleep: (x) => x < 11,
-};
-
-const cats: Record<Fur, Record<Pose, Sprite[]>> = {
-  black: poses,
-  tabby: Object.fromEntries(
-    Object.entries(poses).map(([pose, frames]) => [
-      pose,
-      frames.map((sprite) => tabby(sprite, HEADS[pose as Pose])),
-    ])
-  ) as Record<Pose, Sprite[]>,
-};
+export type Fur = keyof typeof cats;
+export type Pose = keyof typeof cats.tabby;
 
 /** The first frame of a pose, for a cat outside the LCD. */
 export const catSprite = (fur: Fur, pose: Pose) => cats[fur][pose][0];

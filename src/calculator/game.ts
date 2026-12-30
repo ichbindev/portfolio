@@ -90,7 +90,7 @@ export const drawGame = (screen: Screen, game: Game) => {
   }
   drawCat(
     screen,
-    'black',
+    'tabby',
     game.y > 0 ? 'jump' : 'walk',
     CAT_X,
     FLOOR - game.y,

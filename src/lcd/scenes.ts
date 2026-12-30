@@ -26,7 +26,7 @@ export interface Scene {
   draw(screen: Screen, box: Box, moment: Moment): void;
   /** How many seconds it takes to play. Without this there is nothing to play. */
   seconds?: number;
-  /** Where Jackson can walk. Without a floor he stays away. */
+  /** Where Johnny can walk. Without a floor he stays away. */
   floor?(x: number, box: Box): number;
 }
 
@@ -103,7 +103,7 @@ const tanso: Scene = {
     const gap = 5;
     const width = Math.floor((box.width - gap * 2) / 3);
     const top = box.y + 14;
-    // Leaves room below for Jackson.
+    // Leaves room below for Johnny.
     const row = Math.min(38, Math.floor((box.height - 14 - 13 - 36) / 3));
     const scale = width >= 60 && row >= 32 ? 2 : 1;
     const others = UNITS - REGIONS[0].units;
@@ -337,7 +337,7 @@ const race: Scene = {
       const floor = top + lane - 24;
       drawCat(
         screen,
-        index ? 'black' : 'tabby',
+        index ? 'tabby' : 'tuxedo',
         finished ? 'sit' : clock ? 'walk' : 'stand',
         box.x + 26 + (track * seconds) / total,
         floor,
@@ -558,11 +558,11 @@ const checkout: Scene = {
   seconds: 3,
   draw(screen, box, { progress }) {
     const head = 16;
-    // Leaves room below for Jackson.
+    // Leaves room below for Johnny.
     const room = box.height - head - 36;
     const plan = (columns: number) => {
       const width = Math.min(34, Math.floor(box.width / columns));
-      // At least as tall as a shopper, even if Jackson then gets in the way.
+      // At least as tall as a shopper, even if Johnny then gets in the way.
       const height = clamp(Math.floor(room / (SHOPPERS / columns)), 17, 42);
       const scale = Math.max(
         1,
@@ -628,7 +628,7 @@ const backlog: Scene = {
     const blockHeight = 14;
     const head = 30;
     const columns = Math.max(1, Math.floor((box.width + 3) / blockWidth));
-    // Leaves room below for Jackson.
+    // Leaves room below for Johnny.
     const rows = Math.max(
       2,
       Math.min(12, Math.floor((box.height - head - 38) / blockHeight))
@@ -721,7 +721,7 @@ const BELT = { speed: 30, step: 5 };
 /** Vrbo: what the pipelines would have handled during this visit. */
 const pipelines: Scene = {
   draw(screen, box, { visit }) {
-    // Leaves room below for Jackson.
+    // Leaves room below for Johnny.
     const lane = Math.min(96, (box.height - 38) / PIPELINES.length);
     const scale = lane >= 58 ? 3 : 2;
     // In steps, because anything that glides is a blur on this screen.

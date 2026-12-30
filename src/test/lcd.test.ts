@@ -117,7 +117,7 @@ describe('scenes', () => {
 
 describe('Cat', () => {
   it('walks to where it is sent and climbs what is in the way', () => {
-    const cat = new Cat('black');
+    const cat = new Cat('tabby');
     cat.place(0, 100);
     const floor = (x: number) => (x > 50 ? 80 : 100);
     for (let i = 0; i < 300; i++) cat.step(1 / 60, 90, floor);

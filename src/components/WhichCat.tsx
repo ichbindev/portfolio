@@ -1,7 +1,7 @@
 import { useLayoutEffect, useRef, useState, type MouseEvent } from 'react';
 import { catSprite, type Fur, type Pose } from '../lcd/cat';
 
-const CATS: Record<Fur, string> = { black: 'Jackson', tabby: 'Johnny' };
+const CATS: Record<Fur, string> = { tabby: 'Cas', tuxedo: 'Jackson' };
 
 interface Picture {
   fur: Fur;
@@ -15,23 +15,23 @@ interface Picture {
 
 export const PICTURES: Picture[] = [
   {
-    fur: 'black',
+    fur: 'tuxedo',
     pose: 'sit',
-    alt: 'A black cat, sitting',
+    alt: 'A striped cat with a white face and bib, sitting',
     sure: 98,
     note: 'An easy one.',
   },
   {
     fur: 'tabby',
     pose: 'sleep',
-    alt: 'A striped cat, curled up asleep',
+    alt: 'A dark tabby, curled up asleep',
     sure: 91,
     note: 'Even curled up.',
   },
   {
     fur: 'tabby',
     pose: 'sit',
-    alt: 'A framed painting of a striped cat',
+    alt: 'A framed painting of a dark tabby',
     sure: 84,
     note: 'And that was a painting. The real app got that right too.',
     isPainting: true,
@@ -113,8 +113,8 @@ const WhichCat = () => {
             </>
           ) : (
             <>
-              <strong>Which cat is this?</strong> Jackson is black, Johnny has
-              stripes.
+              <strong>Which cat is this?</strong> Cas is dark all over, Jackson
+              has a white face and bib.
             </>
           )}
         </p>

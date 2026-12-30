@@ -109,7 +109,8 @@ export const startStage = (
   const panel = new Panel(canvas);
   const motion = window.matchMedia?.('(prefers-reduced-motion: reduce)');
   const palace = new Image();
-  const jackson = new Cat('black');
+  // Johnny shows the way and Jackson helps, mostly by sleeping.
+  const johnny = new Cat('tabby');
 
   let screen = new Screen(1, 1);
   let cell = 1;
@@ -238,7 +239,7 @@ export const startStage = (
 
       const scale = screen.width > 200 ? 2 : 1;
       if (isHero && (still || time > 1)) {
-        drawCat(screen, 'tabby', 'sleep', nap.x, nap.y, { scale });
+        drawCat(screen, 'tuxedo', 'sleep', nap.x, nap.y, { scale });
         if (!still) {
           const z = (time * 0.6) % 3;
           for (let i = 0; i < z; i++)
@@ -265,12 +266,12 @@ export const startStage = (
           // He walks in from the side where he left the last scene.
           const x = still
             ? goal
-            : clamp(jackson.x, box.x + margin, box.x + reach - margin);
-          jackson.place(x, floorAt(x));
+            : clamp(johnny.x, box.x + margin, box.x + reach - margin);
+          johnny.place(x, floorAt(x));
           arrived = false;
         }
-        jackson.step(still ? 0 : elapsed / 1000, goal, floorAt);
-        jackson.draw(screen, scale);
+        johnny.step(still ? 0 : elapsed / 1000, goal, floorAt);
+        johnny.draw(screen, scale);
       }
       if (!still) drawPress(now);
     }
@@ -292,14 +293,13 @@ export const startStage = (
     const y = (event.clientY - top) / cell;
     if (touching) {
       // A finger has no hover, so only a tap on the cat himself counts.
-      if (Math.hypot(x - jackson.x, y - (jackson.y - 14)) < REACH)
-        jackson.jump();
+      if (Math.hypot(x - johnny.x, y - (johnny.y - 14)) < REACH) johnny.jump();
       return;
     }
     const at = performance.now();
     pointer = { x, at };
     press = { x, y, at };
-    jackson.jump();
+    johnny.jump();
   };
 
   // Larger text or a late font moves things without resizing the window.
@@ -337,7 +337,7 @@ export const startStage = (
     },
     play() {
       playedAt = performance.now();
-      jackson.jump();
+      johnny.jump();
     },
     stop() {
       cancelAnimationFrame(frame);
