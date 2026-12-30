@@ -16,6 +16,8 @@ export interface Moment {
   progress: number;
   /** Seconds since the scene came on. */
   time: number;
+  /** Seconds since the visitor opened the page. */
+  visit: number;
   /** Nothing may move by itself: show the scene as it ends up. */
   still: boolean;
 }
@@ -450,6 +452,308 @@ const translations: Scene = {
   floor: bottom,
 };
 
+const LABEL = [
+  ['Condition', 'Like new'],
+  ['Batch', 'B-0417'],
+  ['Part', 'RJ-2231'],
+];
+const DAYS = { before: 8, after: 2 };
+const BARS = '# # ###  # ## #  ### # #  ## # ### ##  # # ## ###  #';
+
+/** Trove: a label with what the client's warehouse already worked with. */
+const label: Scene = {
+  seconds: 3.2,
+  draw(screen, box, { progress }) {
+    const width = Math.min(146, box.width - 10);
+    const height = 92;
+    const day = 15;
+    const daysWidth = DAYS.before * day - 3;
+    const beside = box.width >= width + daysWidth + 26;
+    const daysX = beside
+      ? box.x + 4
+      : box.x + Math.round((box.width - daysWidth) / 2);
+    const x = beside
+      ? box.x + box.width - width - 9
+      : box.x + Math.round((box.width - width) / 2);
+    const slot = box.y + (beside ? 13 : 46);
+
+    // It comes out of the printer, so whatever is still inside gets wiped.
+    const out = Math.round(ease(between(progress, 0, 0.5)) * (height + 5));
+    if (out > 0) {
+      const top = slot + out - height;
+      screen.frame(x, top, width, height);
+      screen.text('Rain jacket', x + 7, top + 8, width > 140 ? 2 : 1);
+      LABEL.forEach(([name, value], i) => {
+        const y = top + 29 + i * 11;
+        screen.text(name, x + 7, y);
+        screen.text(value, x + width - 7 - textWidth(value), y);
+      });
+      for (let i = 0; i < width - 14; i++)
+        if (BARS[i % BARS.length] === '#')
+          screen.fill(x + 7 + i, top + 65, 1, 20);
+      const beam = between(progress, 0.52, 0.72);
+      if (beam > 0 && beam < 1)
+        screen.invert(x + 7 + beam * (width - 18), top + 61, 4, 28);
+      screen.fill(x, slot - height, width, height, 0);
+    }
+    screen.fill(x - 8, slot - 13, width + 16, 13);
+    screen.text('LABEL PRINTER', x, slot - 10, 1, 0);
+
+    const saved = Math.floor(
+      between(progress, 0.7, 0.95) * (DAYS.before - DAYS.after)
+    );
+    const days = DAYS.before - saved;
+    screen.text(`Integration: ${days} days`, daysX, box.y + 3);
+    for (let i = 0; i < DAYS.before; i++) {
+      const left = daysX + i * day;
+      const top = box.y + 14;
+      if (i < days) {
+        screen.fill(left, top, 12, 14);
+        screen.text(`${i + 1}`, left + 4, top + 4, 1, 0);
+      } else {
+        screen.line(left + 3, top + 4, left + 8, top + 9);
+        screen.line(left + 8, top + 4, left + 3, top + 9);
+      }
+    }
+    ground(screen, box);
+  },
+  floor: bottom,
+};
+
+const SHOPPER: Sprite = [
+  '  ####  ',
+  '  ####  ',
+  '  ####  ',
+  '  ####  ',
+  '        ',
+  ' ###### ',
+  '########',
+  '########',
+  '########',
+  '# #### #',
+  '# #### #',
+  '  ####  ',
+  '  #  #  ',
+  '  #  #  ',
+  '  #  #  ',
+  ' ##  ## ',
+];
+/** The same person, but only the outline. */
+const hollow = SHOPPER.map((row, y) =>
+  [...row]
+    .map((pixel, x) => {
+      const on = (i: number, j: number) => SHOPPER[j]?.[i] === '#';
+      const inside =
+        on(x - 1, y) && on(x + 1, y) && on(x, y - 1) && on(x, y + 1);
+      return pixel === '#' && inside ? '.' : pixel;
+    })
+    .join('')
+);
+const SHOPPERS = 100;
+/** Out of a hundred on a phone. The result is 27% more, so a little over 25. */
+export const PAID = { before: 20, after: 25.4 };
+
+/** ZenBusiness: a hundred people on their phones, and how many check out. */
+const checkout: Scene = {
+  seconds: 3,
+  draw(screen, box, { progress }) {
+    const head = 16;
+    // Leaves room below for Jackson.
+    const room = box.height - head - 36;
+    const plan = (columns: number) => {
+      const width = Math.min(34, Math.floor(box.width / columns));
+      // At least as tall as a shopper, even if Jackson then gets in the way.
+      const height = clamp(Math.floor(room / (SHOPPERS / columns)), 17, 42);
+      const scale = Math.max(
+        1,
+        Math.min(Math.floor(width / 9), Math.floor(height / 17))
+      );
+      return { columns, width, height, scale };
+    };
+    const [wide, tall] = [plan(20), plan(10)];
+    const { columns, width, height, scale } =
+      box.width >= 180 && wide.scale >= tall.scale ? wide : tall;
+    const left = box.x + (box.width - columns * width) / 2;
+    const paid =
+      PAID.before + between(progress, 0.1, 0.9) * (PAID.after - PAID.before);
+
+    for (let i = 0; i < SHOPPERS; i++) {
+      const share = clamp(paid - i);
+      // They hop as they turn from one into the other.
+      const isTurning = share > 0 && share < 1 && progress < 0.9;
+      const hop = isTurning ? Math.sin(Math.PI * share) * 7 : 0;
+      const x = left + (i % columns) * width + (width - 8 * scale) / 2;
+      const y = box.y + head + Math.floor(i / columns) * height - hop;
+      screen.sprite(hollow, x, y, scale);
+      const empty = Math.round((1 - share) * SHOPPER.length);
+      screen.sprite(SHOPPER.slice(empty), x, y + empty * scale, scale);
+    }
+    screen.text(
+      `Checked out: ${Math.floor(paid)} of ${SHOPPERS}`,
+      left,
+      box.y + 2
+    );
+    const more = `+${Math.round((paid / PAID.before - 1) * 100)}%`;
+    if (progress > 0)
+      screen.text(more, left + columns * width - textWidth(more), box.y + 2);
+    ground(screen, box);
+  },
+  floor: bottom,
+};
+
+/** What one block in the queue asks for. The first three were in demand. */
+const PAIRS = ['FR>EN', 'FR>ES', 'FR>DE', 'RU>PT', 'ES>SV'];
+const MONTHS = { expected: 24, needed: 6 };
+
+/** The queue as it came in, and where each block goes once it is split. */
+export const planQueue = (total: number) => {
+  const queue = Array.from({ length: total }, (_, i) => {
+    const pair = ((i * 7919 + 3) % 101) % PAIRS.length;
+    return { pair: PAIRS[pair], isFrequent: pair < 3 };
+  });
+  const frequent = queue.filter(({ isFrequent }) => isFrequent).length;
+  let first = 0;
+  let last = frequent;
+  return queue.map((block) => ({
+    ...block,
+    place: block.isFrequent ? first++ : last++,
+  }));
+};
+
+/** Vrbo: one queue, split by language pair, so that it drains. */
+const backlog: Scene = {
+  seconds: 5,
+  draw(screen, box, { progress }) {
+    const blockWidth = 38;
+    const blockHeight = 14;
+    const head = 30;
+    const columns = Math.max(1, Math.floor((box.width + 3) / blockWidth));
+    // Leaves room below for Jackson.
+    const rows = Math.max(
+      2,
+      Math.min(12, Math.floor((box.height - head - 38) / blockHeight))
+    );
+    const width = columns * blockWidth - 3;
+    const left = box.x + Math.floor((box.width - width) / 2);
+    const top = box.y + head;
+    const total = columns * rows;
+    const drained = between(progress, 0.4, 0.95);
+    const done = Math.floor(drained * total);
+    const at = (place: number) => ({
+      x: left + (place % columns) * blockWidth,
+      y: top + Math.floor(place / columns) * blockHeight,
+    });
+
+    planQueue(total).forEach(({ pair, isFrequent, place }, i) => {
+      const from = at(i);
+      const to = at(place);
+      if (place < done) {
+        screen.fill(to.x + 16, to.y + 5, 2, 2);
+        return;
+      }
+      const t = ease(between(progress, 0.02 + (i / total) * 0.1, 0.3));
+      const x = from.x + (to.x - from.x) * t;
+      const y = from.y + (to.y - from.y) * t;
+      screen.fill(x, y, blockWidth - 3, blockHeight - 3, isFrequent ? 1 : 0);
+      if (!isFrequent) screen.frame(x, y, blockWidth - 3, blockHeight - 3);
+      screen.text(pair, x + 3, y + 2, 1, isFrequent ? 0 : 1);
+    });
+
+    if (drained === 1) {
+      const message = 'All done';
+      const scale = width > 190 ? 3 : 2;
+      const wide = textWidth(message, scale);
+      const x = left + (width - wide) / 2;
+      const y = top + (rows * blockHeight - 7 * scale) / 2;
+      screen.fill(x - 6, y - 6, wide + 12, 7 * scale + 12, 0);
+      screen.text(message, x, y, scale);
+    }
+
+    const month = drained * MONTHS.needed;
+    screen.text(`Month ${Math.ceil(month)}`, left, box.y + 2);
+    const plan = `${MONTHS.expected} expected`;
+    screen.text(plan, left + width - textWidth(plan), box.y + 2);
+    screen.frame(left, box.y + 13, width, 9);
+    screen.fill(left, box.y + 13, (width * month) / MONTHS.expected, 9);
+    for (let i = 1; i < MONTHS.expected; i++)
+      screen.fill(
+        left + (width * i) / MONTHS.expected,
+        box.y + 14,
+        1,
+        7,
+        i < month ? 0 : 1
+      );
+    ground(screen, box);
+  },
+  floor: bottom,
+};
+
+const PAGE: Sprite = [
+  '######  ',
+  '#....## ',
+  '#.##..##',
+  '#......#',
+  '#.####.#',
+  '#......#',
+  '#.####.#',
+  '#......#',
+  '########',
+];
+const PICTURE: Sprite = [
+  '#############',
+  '#...........#',
+  '#..##.......#',
+  '#..##...#...#',
+  '#......###..#',
+  '#..#..#####.#',
+  '#.#########.#',
+  '#...........#',
+  '#############',
+];
+const DAY = 86_400;
+const PIPELINES = [
+  { name: 'Content events', perDay: 250_000, sprite: PAGE },
+  { name: 'Images', perDay: 150_000, sprite: PICTURE },
+];
+/** How fast the belts go, in LCD pixels a second and per step. */
+const BELT = { speed: 30, step: 5 };
+
+/** Vrbo: what the pipelines would have handled during this visit. */
+const pipelines: Scene = {
+  draw(screen, box, { visit }) {
+    // Leaves room below for Jackson.
+    const lane = Math.min(96, (box.height - 38) / PIPELINES.length);
+    const scale = lane >= 58 ? 3 : 2;
+    // In steps, because anything that glides is a blur on this screen.
+    const moved = Math.round((visit * BELT.speed) / BELT.step) * BELT.step;
+    PIPELINES.forEach(({ name, perDay, sprite }, index) => {
+      const top = box.y + index * lane + 2;
+      const rate = perDay / DAY;
+      const handled = Math.floor(visit * rate);
+      const end = box.x + box.width - 16;
+      const belt = top + 7 * scale + 24;
+      screen.text(handled.toLocaleString('en-US'), box.x, top, scale);
+      screen.text(name, box.x + box.width - textWidth(name), top);
+
+      // Each one counts at the moment it reaches the end of the belt.
+      const width = sprite[0].length;
+      for (let i = handled + 1; ; i++) {
+        const x = end - (i / rate) * BELT.speed + moved;
+        if (x + width < box.x) break;
+        screen.sprite(sprite, x, belt - sprite.length);
+      }
+      screen.fill(box.x - width, belt - 12, width, 12, 0);
+      screen.fill(box.x, belt, box.width, 1);
+      for (let i = 0; i < box.width - 4; i += 8)
+        screen.fill(box.x + ((i + moved) % (box.width - 4)), belt + 2, 4, 1);
+      screen.fill(end, belt - 17, 16, 17);
+      screen.fill(end + 5, belt - 12, 6, 2, 0);
+    });
+    ground(screen, box);
+  },
+  floor: bottom,
+};
+
 /** The palace, one pixel for every shade it does not have. */
 const drawPalace = (
   screen: Screen,
@@ -518,7 +822,18 @@ export const createHero = (art: HeroArt, width: number): Scene => {
   };
 };
 
-const scenes = { tanso, returns, items, accounts, race, translations };
+const scenes = {
+  tanso,
+  returns,
+  items,
+  label,
+  accounts,
+  checkout,
+  race,
+  translations,
+  backlog,
+  pipelines,
+};
 
 export type SceneName = keyof typeof scenes | 'hero';
 

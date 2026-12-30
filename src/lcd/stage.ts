@@ -232,7 +232,9 @@ export const startStage = (
         progress = still
           ? 1
           : clamp((now - playedAt) / 1000 / (scene.seconds ?? 1));
-      scene.draw(screen, box, { progress, time, still });
+      // `performance` starts counting when the page opens.
+      const visit = (still ? since : now) / 1000;
+      scene.draw(screen, box, { progress, time, visit, still });
 
       const scale = screen.width > 200 ? 2 : 1;
       if (isHero && (still || time > 1)) {

@@ -74,7 +74,7 @@ const jobs: Job[] = [
       "Vrbo, called HomeAway when I joined, is Expedia's marketplace for vacation rentals. I worked on machine translation, image storage and serving, destination landing pages, and the service behind all of the property content.",
     results: [
       'Built a service that compares texts sentence by sentence and translates only what is new, freeing more than $750,000 for new content.',
-      'Cleared a two-year translation backlog in six months by changing how the work was prioritized.',
+      'Cleared a two-year translation backlog in six months, mainly by splitting the queue by language pair so the translations in demand went first.',
       'Built a content portal that let SEO writers update pages in less than half the time.',
       'Wrote pipelines that handled over 250,000 content events and 150,000 image transformations a day.',
     ],

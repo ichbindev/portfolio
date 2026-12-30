@@ -101,7 +101,7 @@ const poses = {
 };
 
 export type Pose = keyof typeof poses;
-type Fur = 'black' | 'tabby';
+export type Fur = 'black' | 'tabby';
 
 const sideways = (x: number, y: number) => x > 17 && y < 8;
 const HEADS: Record<Pose, (x: number, y: number) => boolean> = {
@@ -121,6 +121,9 @@ const cats: Record<Fur, Record<Pose, Sprite[]>> = {
     ])
   ) as Record<Pose, Sprite[]>,
 };
+
+/** The first frame of a pose, for a cat outside the LCD. */
+export const catSprite = (fur: Fur, pose: Pose) => cats[fur][pose][0];
 
 /** Draws a cat with its feet on `y`, centred on `x`. */
 export const drawCat = (

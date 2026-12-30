@@ -33,11 +33,25 @@ const story: Chapter[] = [
     action: 'Move them all',
   },
   {
+    scene: 'label',
+    company: 'Also at Trove',
+    headline: 'Eight days of setup, down to two.',
+    text: 'We wanted a new client, but not to retrain their warehouse. So I designed a label with their own batch and part numbers and their bar code format. They kept their process, and it helped win the contract. The item is made up.',
+    action: 'Print the label',
+  },
+  {
     scene: 'accounts',
     company: 'At ZenBusiness',
     headline: '120 hours a week, back.',
     text: 'I automated the creation of test accounts for developers across the company. That is how much time they got back.',
     action: 'Make accounts',
+  },
+  {
+    scene: 'checkout',
+    company: 'Also at ZenBusiness',
+    headline: '27% more people pay on their phones.',
+    text: 'Of every 100 people checking out on a phone, about 20 finished. I reworked checkout for mobile, and it became a little over 25.',
+    action: 'Rework it',
   },
   {
     scene: 'race',
@@ -52,6 +66,19 @@ const story: Chapter[] = [
     headline: 'Never pay for the same sentence twice.',
     text: 'We paid by the character, and one new sentence meant translating the whole paragraph again. My service compares the sentences and sends only the new ones, which freed more than $750,000 for new content. The listing is made up.',
     action: 'Add a sentence',
+  },
+  {
+    scene: 'backlog',
+    company: 'Also at Vrbo',
+    headline: 'Two years of waiting, gone in six months.',
+    text: 'Translations into 14 languages shared one queue, so French to English waited behind Russian to Portuguese. I split it by language pair, and the ones in demand got through months sooner. Paying only for new sentences and better budgeting did the rest.',
+    action: 'Split it up',
+  },
+  {
+    scene: 'pipelines',
+    company: 'Also at Vrbo',
+    headline: 'Nearly five a second, all day.',
+    text: 'My pipelines handled over 250,000 content events and 150,000 image transformations a day. This is what they would have done since you opened this page.',
   },
 ];
 

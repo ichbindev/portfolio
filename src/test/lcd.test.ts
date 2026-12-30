@@ -3,6 +3,8 @@ import { Cat } from '../lcd/cat';
 import scenes, {
   createHero,
   ITEMS,
+  PAID,
+  planQueue,
   planWarehouses,
   setParagraph,
 } from '../lcd/scenes';
@@ -11,7 +13,7 @@ import { Screen, type Box } from '../lcd/screen';
 const count = (screen: Screen) =>
   screen.pixels.reduce((sum, pixel) => sum + pixel, 0);
 
-const moment = { progress: 1, time: 0, still: true };
+const moment = { progress: 1, time: 0, visit: 0, still: true };
 
 describe('scenes', () => {
   // Art areas in LCD pixels: desktop, a narrow phone, and a phone.
@@ -47,7 +49,7 @@ describe('scenes', () => {
     const box = { x: 5, y: 5, width: 190, height: 200 };
     const at = (progress: number, time: number) => {
       const screen = new Screen(200, 210);
-      scene.draw(screen, box, { progress, time, still: false });
+      scene.draw(screen, box, { progress, time, visit: time, still: false });
       expect(count(screen)).toBeGreaterThan(50);
       return screen.pixels.join('');
     };
@@ -66,6 +68,24 @@ describe('scenes', () => {
     expect(setParagraph(26, 0).letters.some(({ isNew }) => isNew)).toBe(false);
   });
 
+  it('puts the language pairs in demand first, and keeps every block', () => {
+    const queue = planQueue(60);
+    const places = queue.map(({ place }) => place);
+    expect([...places].sort((a, b) => a - b)).toEqual([...places.keys()]);
+    const split = [...queue].sort((a, b) => a.place - b.place);
+    const firstRare = split.findIndex(({ isFrequent }) => !isFrequent);
+    expect(firstRare).toBeGreaterThan(0);
+    expect(split.slice(firstRare).some(({ isFrequent }) => isFrequent)).toBe(
+      false
+    );
+    // Before that they really are mixed up.
+    expect(places).not.toEqual([...places.keys()]);
+  });
+
+  it('shows 27% more people checking out', () => {
+    expect(PAID.after / PAID.before).toBeCloseTo(1.27);
+  });
+
   it('plots the name from left to right', () => {
     const width = 40;
     const hero = createHero(
@@ -81,7 +101,12 @@ describe('scenes', () => {
     );
     const drawn = (time: number) => {
       const screen = new Screen(width, 60);
-      hero.draw(screen, boxes[0], { progress: 0.5, time, still: false });
+      hero.draw(screen, boxes[0], {
+        ...moment,
+        progress: 0.5,
+        time,
+        still: false,
+      });
       return screen;
     };
     expect(drawn(0.6).get(2, 8)).toBe(1);

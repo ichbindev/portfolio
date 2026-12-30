@@ -1,4 +1,5 @@
 import projects from '../content/projects';
+import WhichCat from './WhichCat';
 
 const Projects = () => (
   <section id="projects" className="projects" aria-labelledby="projects-title">
@@ -14,6 +15,7 @@ const Projects = () => (
           </div>
           <div>
             <p>{description}</p>
+            {name === 'whichCat' && <WhichCat />}
             <p className="projects__links">
               {link && link !== code && (
                 <a href={link} target="_blank" rel="noreferrer">
