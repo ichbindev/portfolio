@@ -12,17 +12,17 @@ describe('WhichCat', () => {
     const status = screen.getByRole('status');
     expect(status).toHaveTextContent('Which cat is this?');
 
-    await press('Johnny');
-    expect(status).toHaveTextContent('Jackson, 98% sure. You said Johnny.');
+    await press('Cas');
+    expect(status).toHaveTextContent('Jackson, 98% sure. You said Cas.');
     expect(screen.getByRole('button', { name: 'Next picture' })).toHaveFocus();
 
     await press('Next picture');
     expect(status).toHaveTextContent('Which cat is this?');
-    expect(screen.getByRole('button', { name: 'Jackson' })).toHaveFocus();
-    await press('Johnny');
+    expect(screen.getByRole('button', { name: 'Cas' })).toHaveFocus();
+    await press('Cas');
     await press('Next picture');
     expect(screen.getByRole('img', { name: /painting/ })).toBeInTheDocument();
-    await press('Johnny');
+    await press('Cas');
     expect(status).toHaveTextContent('that was a painting');
 
     await press('Start over');
