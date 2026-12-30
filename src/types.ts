@@ -11,17 +11,21 @@ export interface WorkItem {
   code?: string;
 }
 
-/** A job, told through one result the visitor can try. */
-export interface Job {
-  id: string;
-  name: string;
-  link: string;
+/** The text that goes with a result the visitor can try. */
+export interface Demo {
   /** The result the demo is about. */
   headline: string;
   /** What the demo shows and what is real about it. */
   demoNote: string;
+}
+
+/** A job, told through results the visitor can try. */
+export interface Job extends Demo {
+  id: string;
+  name: string;
+  link: string;
   description: string;
-  /** Results other than the one in the demo. */
+  /** Results that have no demo. */
   results: string[];
   tech: string[];
 }

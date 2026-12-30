@@ -40,6 +40,24 @@
     max-width: size(text);
   }
 
+  // One more demo on the same poster, a size down from the main one.
+  &__extra {
+    margin-top: clamp(3rem, 7vw, 6rem);
+    padding-top: clamp(2rem, 4vw, 3.5rem);
+    border-top: 2px solid var(--ink);
+
+    .job__top {
+      margin-bottom: clamp(1.5rem, 3vw, 2.5rem);
+    }
+
+    .job__top h3 {
+      font-size: clamp(2rem, 4vw, 3.5rem);
+      letter-spacing: -0.03em;
+      line-height: 1;
+      text-wrap: balance;
+    }
+  }
+
   &__more {
     display: grid;
     grid-template-columns: 1fr 1fr;

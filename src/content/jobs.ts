@@ -1,4 +1,4 @@
-import type { Job } from '../types';
+import type { Demo, Job } from '../types';
 
 type JobId = 'tanso' | 'trove' | 'zenbusiness' | 'cvent' | 'vrbo';
 
@@ -31,7 +31,6 @@ const jobs: Record<JobId, Job> = {
     description:
       'Trove builds resale and returns software for retail brands, so used and returned products get sold again instead of going to waste. I worked on the warehouse management system, the in-house device software for scanning, picking and shipping, and online storefronts for used goods.',
     results: [
-      "Designed an inventory label around a prospective client's existing workflow, cutting warehouse integration from 8 days to 2 and helping win a high-value contract.",
       'Improved search in the in-house CRM, cutting support tickets from the customer service team by 17%.',
       'Combined five separate pop-ups in the customer service return process into one. That is the demo at the top of this page.',
     ],
@@ -48,7 +47,6 @@ const jobs: Record<JobId, Job> = {
       'ZenBusiness helps people start, protect and run a small business. I worked on customer registration, checkout, the business dashboards, and a chat service I designed that became the main way customers talked to us. I was promoted to Staff Engineer and set technical direction for a team of 11.',
     results: [
       'Built the front end of an A/B test that led directly to an 8.5% increase in yearly revenue.',
-      'Reworked checkout for mobile, raising conversion by 14% overall and 27% on mobile devices.',
       'Made more than 15 payment pages PCI compliant with Stripe, a month ahead of schedule. The work passed investor due diligence for our Series C.',
     ],
     tech: [
@@ -86,12 +84,34 @@ const jobs: Record<JobId, Job> = {
     description:
       "Vrbo, called HomeAway when I joined, is Expedia's marketplace for vacation rentals. I worked on machine translation, image storage and serving, destination landing pages, and the service behind all of the property content.",
     results: [
-      'Cleared a two-year translation backlog in six months by changing how the work was prioritized.',
       'Built a content portal that let SEO writers update pages in less than half the time.',
-      'Wrote pipelines that handled over 250,000 content events and 150,000 image transformations a day.',
     ],
     tech: ['Java', 'Spring', 'Mongo', 'Kafka', 'AWS', 'Scala', 'Python'],
   },
 };
+
+/** Further results with a demo of their own, below the main one of their job. */
+export const extras = {
+  label: {
+    headline: 'Eight days of setup, down to two.',
+    demoNote:
+      'We wanted a new client, but not to retrain their warehouse. So I designed an inventory label with their own batch and part numbers and their bar code format. They kept their process, and it helped win a high-value contract. The item is made up.',
+  },
+  checkout: {
+    headline: '27% more people pay on their phones.',
+    demoNote:
+      'Of every 100 people checking out on a phone, about 20 finished. I reworked checkout for mobile, and it became a little over 25. Across all devices, conversion went up 14%.',
+  },
+  backlog: {
+    headline: 'Two years of waiting, gone in six months.',
+    demoNote:
+      'Translations into 14 languages shared one queue, so French to English waited behind Russian to Portuguese. I split it by language pair, and the ones in demand got through months sooner. Paying only for new sentences and better budgeting did the rest. The queue is an example.',
+  },
+  pipelines: {
+    headline: 'Nearly five a second, all day.',
+    demoNote:
+      'I wrote pipelines that handled over 250,000 content events and 150,000 image transformations a day. This is what they would have done since you opened this page.',
+  },
+} satisfies Record<string, Demo>;
 
 export default jobs;

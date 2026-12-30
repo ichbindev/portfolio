@@ -9,6 +9,12 @@ import LoadRace from '../components/demos/LoadRace';
 import TranslationMemory, {
   PARAGRAPH,
 } from '../components/demos/TranslationMemory';
+import InventoryLabel from '../components/demos/InventoryLabel';
+import MobileCheckout, { PAID } from '../components/demos/MobileCheckout';
+import TranslationBacklog, {
+  planQueue,
+} from '../components/demos/TranslationBacklog';
+import PipelineCounter from '../components/demos/PipelineCounter';
 import Calculator, { play } from '../components/demos/Calculator';
 
 const status = () => screen.getByRole('status');
@@ -216,6 +222,74 @@ describe('TranslationMemory', () => {
 
     await press('Take it out again');
     expect(status()).toHaveTextContent('Nothing to translate.');
+  });
+});
+
+describe('InventoryLabel', () => {
+  it('takes integration from 8 days to 2', async () => {
+    const { container } = render(<InventoryLabel />);
+    expect(status()).toHaveTextContent('8 days');
+    await press('Print their label');
+    expect(status()).toHaveTextContent('2 days');
+    expect(container.querySelectorAll('.is-saved')).toHaveLength(6);
+    await press('Take the label away');
+    expect(container.querySelectorAll('.is-saved')).toHaveLength(0);
+  });
+});
+
+describe('MobileCheckout', () => {
+  it('fills in a little over 25 people instead of 20', async () => {
+    const { container } = render(<MobileCheckout />);
+    const paid = () =>
+      [...container.querySelectorAll('li')].reduce(
+        (sum, person) =>
+          sum + 1 - parseFloat(person.style.getPropertyValue('--rest')) / 100,
+        0
+      );
+    expect(paid()).toBeCloseTo(20);
+    await press('Rework the checkout');
+    expect(paid()).toBeCloseTo(25.4);
+    expect(PAID.after / PAID.before).toBeCloseTo(1.27);
+    expect(status()).toHaveTextContent('27% more');
+  });
+});
+
+describe('TranslationBacklog', () => {
+  it('puts the pairs in demand first, and keeps every block', () => {
+    const queue = planQueue(40);
+    const places = queue.map(({ place }) => place);
+    expect([...places].sort((a, b) => a - b)).toEqual([...places.keys()]);
+    const split = [...queue].sort((a, b) => a.place - b.place);
+    const firstRare = split.findIndex(({ isFrequent }) => !isFrequent);
+    expect(firstRare).toBeGreaterThan(0);
+    expect(split.slice(firstRare).some(({ isFrequent }) => isFrequent)).toBe(
+      false
+    );
+  });
+
+  it('is done in 6 months once it is split', async () => {
+    render(<TranslationBacklog />);
+    expect(status()).toHaveTextContent('24 months');
+    await press('Split it by language pair');
+    expect(status()).toHaveTextContent('6 months');
+    await press('Back to one queue');
+    expect(status()).toHaveTextContent('24 months');
+  });
+});
+
+describe('PipelineCounter', () => {
+  it('counts along with the visit, or for a fixed time', async () => {
+    vi.useFakeTimers();
+    vi.spyOn(performance, 'now').mockReturnValue(60_000);
+    render(<PipelineCounter />);
+    act(() => vi.advanceTimersByTime(250));
+    expect(screen.getByText('173')).toBeInTheDocument();
+    expect(screen.getByText('104')).toBeInTheDocument();
+    act(() => screen.getByRole('button', { name: 'In a day' }).click());
+    expect(screen.getByText('250,000')).toBeInTheDocument();
+    expect(screen.getByText('150,000')).toBeInTheDocument();
+    vi.useRealTimers();
+    vi.restoreAllMocks();
   });
 });
 

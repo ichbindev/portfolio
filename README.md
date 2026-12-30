@@ -46,7 +46,7 @@ hydration mismatch. Every route here is entered by direct URL, so the build owns
 ## Design
 
 One long page, told backwards from the current job to a graphing calculator. Each
-job is a flat poster about one real result, with a small demo of it to try. The
+job is a flat poster about real results, with small demos of them to try. The
 palette follows Otl Aicher's posters for the 1972 Olympics in Munich, and the
 palace is a photo of Nymphenburg reduced to those colours.
 

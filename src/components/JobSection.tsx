@@ -5,15 +5,18 @@ interface JobSectionProps {
   job: Job;
   /** The demo of the headline result. */
   children: ReactNode;
+  /** Demos of other results, as `ExtraDemo`s. */
+  more?: ReactNode;
 }
 
-const JobSection = ({ job, children }: JobSectionProps) => (
+const JobSection = ({ job, children, more }: JobSectionProps) => (
   <section className={`job job--${job.id}`} aria-labelledby={`${job.id}-title`}>
     <div className="job__top">
       <h2 id={`${job.id}-title`}>{job.headline}</h2>
       <p className="job__note">{job.demoNote}</p>
     </div>
     <div className="job__demo">{children}</div>
+    {more}
     <div className="job__more">
       <div>
         <h3>
