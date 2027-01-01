@@ -1,0 +1,62 @@
+@use 'sass:map';
+@use '../abstracts' as *;
+
+.which-cat {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1rem 1.5rem;
+  max-width: size(text);
+  margin-top: 1.25rem;
+  padding: 1rem;
+  border: 2px solid var(--ink);
+  background: palette('white');
+
+  &__picture {
+    flex: 0 1 12rem;
+    width: 12rem;
+    max-width: 100%;
+    background: map.get($backlights, hero);
+    fill: palette(ink);
+
+    @include breakpoint(small) {
+      flex-basis: 100%;
+      max-height: 11rem;
+    }
+
+    &--painting {
+      border: 0.75rem ridge palette('yellow');
+      background: map.get($backlights, race);
+    }
+  }
+
+  &__fur {
+    fill: palette('white');
+  }
+
+  &__side {
+    flex: 1 1 min(14rem, 100%);
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.75rem;
+  }
+
+  // As tall with the answer as with the question.
+  [role='status'] {
+    min-height: 4.5em;
+
+    strong {
+      font-weight: font(weight-bold);
+    }
+  }
+
+  &__buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+  }
+
+  &__note {
+    font-size: 1rem;
+  }
+}

@@ -1,0 +1,61 @@
+@use '../abstracts' as *;
+
+// Follows the last scene as a close-up of its screen, and turns out to be a
+// calculator on graph paper.
+.beginnings {
+  @include graph-paper;
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  min-height: 100vh;
+  min-height: 100svh;
+  padding-top: size(nav-height);
+  overflow: clip;
+  // It has to fill the window for the close-up, with the menu on top.
+  scroll-margin-top: calc(-1 * #{size(nav-height)});
+
+  @include breakpoint(stacked) {
+    grid-template-columns: minmax(0, 1fr);
+    align-items: start;
+  }
+
+  @include breakpoint(short) {
+    align-items: start;
+  }
+
+  &__device {
+    grid-area: 1 / 2;
+    z-index: 1;
+    display: grid;
+    place-items: center;
+    padding-block: 0.75rem 1.5rem;
+
+    @include breakpoint(stacked) {
+      grid-area: auto;
+    }
+  }
+
+  &__text {
+    @include transition(base, opacity);
+    grid-area: 1 / 1;
+    display: grid;
+    gap: 1.25rem;
+    max-width: 38rem;
+    padding: 2rem 0 2rem size(gutter);
+
+    @include breakpoint(stacked) {
+      grid-area: auto;
+      padding: 0 size(gutter);
+    }
+  }
+
+  h2:focus {
+    outline: none;
+  }
+
+  // Still inside the screen, so there is no paper to write on yet.
+  &.is-near .beginnings__text {
+    opacity: 0;
+  }
+}

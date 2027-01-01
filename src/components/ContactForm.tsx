@@ -1,4 +1,4 @@
-import { useId, useRef, useState } from 'react';
+import { useEffect, useId, useRef, useState } from 'react';
 import type { FormEvent } from 'react';
 
 /**
@@ -70,6 +70,20 @@ const ContactForm = () => {
   const emailRef = useRef<HTMLInputElement>(null);
   const messageRef = useRef<HTMLTextAreaElement>(null);
 
+  const successRef = useRef<HTMLDivElement>(null);
+  const shouldFocusName = useRef(false);
+
+  // The form and its confirmation replace each other, taking the focused
+  // button with them, so focus has to be carried across by hand.
+  useEffect(() => {
+    if (status === 'success') {
+      successRef.current?.focus();
+    } else if (shouldFocusName.current) {
+      shouldFocusName.current = false;
+      nameRef.current?.focus();
+    }
+  }, [status]);
+
   const reset = () => {
     setName('');
     setEmail('');
@@ -127,15 +141,23 @@ const ContactForm = () => {
 
   if (status === 'success') {
     return (
-      <div style={{ margin: '30px 0' }} role="status">
+      <div
+        ref={successRef}
+        className="form__success"
+        role="status"
+        tabIndex={-1}
+      >
         <p>Thank you for reaching out. I will be in touch as soon as I can.</p>
-        <ul className="actions">
-          <li>
-            <button type="button" onClick={() => setStatus('idle')}>
-              Send another
-            </button>
-          </li>
-        </ul>
+        <button
+          type="button"
+          className="button"
+          onClick={() => {
+            shouldFocusName.current = true;
+            setStatus('idle');
+          }}
+        >
+          Send another
+        </button>
       </div>
     );
   }
@@ -143,7 +165,13 @@ const ContactForm = () => {
   const submitting = status === 'submitting';
 
   return (
-    <form name={FORM_NAME} method="post" onSubmit={onSubmit} noValidate>
+    <form
+      className="form"
+      name={FORM_NAME}
+      method="post"
+      onSubmit={onSubmit}
+      noValidate
+    >
       {/* Netlify matches the submission to the stub form by this field. */}
       <input type="hidden" name="form-name" value={FORM_NAME} />
 
@@ -161,7 +189,9 @@ const ContactForm = () => {
         </label>
       </p>
 
-      <div className="field half first">
+      {/* Fields are read-only while sending, not `disabled`, which would drop
+          the focus of whoever sent the form with Enter. */}
+      <div className="field field--half">
         <label htmlFor={nameId}>Name</label>
         <input
           type="text"
@@ -169,7 +199,7 @@ const ContactForm = () => {
           id={nameId}
           autoComplete="name"
           value={name}
-          disabled={submitting}
+          readOnly={submitting}
           aria-invalid={Boolean(errors.name)}
           aria-describedby={errors.name ? `${nameId}-error` : undefined}
           ref={nameRef}
@@ -182,7 +212,7 @@ const ContactForm = () => {
         )}
       </div>
 
-      <div className="field half">
+      <div className="field field--half">
         <label htmlFor={emailId}>Email</label>
         <input
           type="email"
@@ -190,7 +220,7 @@ const ContactForm = () => {
           id={emailId}
           autoComplete="email"
           value={email}
-          disabled={submitting}
+          readOnly={submitting}
           aria-invalid={Boolean(errors.email)}
           aria-describedby={errors.email ? `${emailId}-error` : undefined}
           ref={emailRef}
@@ -210,7 +240,7 @@ const ContactForm = () => {
           id={messageId}
           rows={4}
           value={message}
-          disabled={submitting}
+          readOnly={submitting}
           aria-invalid={Boolean(errors.message)}
           aria-describedby={errors.message ? `${messageId}-error` : undefined}
           ref={messageRef}
@@ -229,18 +259,27 @@ const ContactForm = () => {
           'Something went wrong sending your message. Please try again, or email me directly.'}
       </p>
 
-      <ul className="actions">
-        <li>
-          <button type="submit" className="special" disabled={submitting}>
-            {submitting ? 'Sending…' : 'Send Message'}
-          </button>
-        </li>
-        <li>
-          <button type="button" onClick={reset} disabled={submitting}>
-            Reset
-          </button>
-        </li>
-      </ul>
+      <div className="form__actions">
+        <button
+          type="submit"
+          className="button"
+          // Not `disabled`, which would drop focus. onSubmit ignores repeats.
+          aria-disabled={submitting}
+        >
+          {submitting ? 'Sending…' : 'Send Message'}
+        </button>
+        <button
+          type="button"
+          className="button button--quiet"
+          onClick={() => {
+            reset();
+            setStatus('idle');
+          }}
+          disabled={submitting}
+        >
+          Reset
+        </button>
+      </div>
     </form>
   );
 };

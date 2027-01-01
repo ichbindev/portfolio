@@ -1,0 +1,146 @@
+@use '../abstracts' as *;
+
+.paper {
+  @include graph-paper;
+  position: relative;
+}
+
+.resume,
+.projects,
+.about,
+.contact {
+  padding: size(section) size(gutter);
+}
+
+.resume > ol,
+.projects > ul {
+  margin-top: clamp(2rem, 4vw, 3.5rem);
+
+  > li {
+    display: grid;
+    grid-template-columns: 1fr 2.4fr;
+    gap: 1rem 3rem;
+    padding-block: 2rem;
+    border-top: 2px solid palette(pen);
+
+    @include breakpoint(small) {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+}
+
+.resume {
+  h3 {
+    font-size: 2rem;
+  }
+
+  p {
+    max-width: 46rem;
+  }
+
+  &__tech {
+    margin-top: 0.5rem;
+    font-size: 1rem;
+  }
+
+  ul {
+    display: grid;
+    gap: 0.625rem;
+    max-width: 46rem;
+    margin-top: 1.25rem;
+    padding-left: 1.25rem;
+    list-style: square;
+
+    ::marker {
+      color: palette(shell);
+    }
+  }
+}
+
+.projects {
+  > ul > li {
+    grid-template-columns: 13.75rem 1fr 2fr;
+
+    @include breakpoint(medium) {
+      grid-template-columns: 13.75rem 1fr;
+
+      > :last-child {
+        grid-column: 1 / -1;
+      }
+    }
+
+    @include breakpoint(small) {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+
+  &__tech {
+    margin-top: 0.5rem;
+    font-size: 1rem;
+  }
+
+  &__links {
+    display: flex;
+    gap: 1.5rem;
+    margin-top: 0.5rem;
+
+    a {
+      display: flex;
+      align-items: center;
+      min-height: 2.75rem;
+      font-weight: font(weight-medium);
+    }
+  }
+}
+
+.about {
+  display: grid;
+  grid-template-columns: minmax(12rem, 25rem) 1fr;
+  align-items: start;
+  gap: 2.5rem 5rem;
+
+  @include breakpoint(small) {
+    grid-template-columns: minmax(0, 1fr);
+
+    img {
+      width: 14rem;
+    }
+  }
+
+  p {
+    max-width: size(text);
+    margin-top: 1.25rem;
+  }
+}
+
+.contact {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 3rem 5rem;
+
+  @include breakpoint(medium) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  h2 {
+    margin-bottom: 2rem;
+  }
+}
+
+.footer {
+  @include surface(pen, paper);
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0 2rem;
+  padding: 1rem size(gutter);
+  font-size: 1rem;
+
+  a {
+    display: flex;
+    align-items: center;
+    min-height: 2.75rem;
+  }
+}

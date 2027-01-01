@@ -1,6 +1,6 @@
 # Portfolio
 
-Welcome to my portfolio. It's a simple business-card site built with Vite, React and
+Welcome to my portfolio. It plays on the screen of a graphing calculator, and is built with Vite, React and
 TypeScript. You can visit it live on the web at [mlin.ac](https://www.mlin.ac).
 
 ## Requirements
@@ -43,21 +43,33 @@ markup and expects them there when hydrating, while a client render hoists them 
 `<head>` — so rendering metadata through React and relocating it for crawlers causes a
 hydration mismatch. Every route here is entered by direct URL, so the build owns it.
 
-## Stylesheets
+## Design
 
-The theme is HTML5 UP's "Dimension". Its original `libs/skel` framework has been
-removed in favour of plain Sass modules under `abstracts/`:
+The whole site plays on the screen of a graphing calculator. The jobs come by
+backwards on a full-window LCD, one screen that is worked by keys below it: Back,
+one that plays the scene, and Next. Swiping sideways and the arrow keys do the
+same. After the last scene the camera pulls back to show the calculator it was all
+on. Scrolling is never animated or taken over. It goes straight to the
+calculator, and below that to the same career written out as a plain list.
 
-- `abstracts/_variables.scss` holds the design tokens and breakpoints.
-- `abstracts/_functions.scss` exposes `palette()`, `size()`, `duration()` and
-  `font()`. These are deliberately not prefixed with `_`, which would make them
-  private to their module and invisible to `@use`.
-- `abstracts/_mixins.scss` has `breakpoint()` and `padding()`.
-- `base/_reset.scss` is the reset skel used to generate, emitted verbatim.
+- `src/lcd/` is the display. `screen.ts` is a one-bit pixel buffer, `panel.ts` shows
+  it with the slow fade of a real LCD, `scenes.ts` draws one scene per result, and
+  `stage.ts` shows and plays the one that `Story.tsx` asks for. There are at least 100,000 LCD
+  pixels in any window, so the 20,000 items in one scene always fit.
+- `src/calculator/` is the calculator at the end: arithmetic, a graph and a game,
+  as pure functions. Every key has to do something.
+- `content/story.ts` holds the text of the scenes and `content/jobs.ts` the list on
+  paper. The figures are real; anything made up says so.
+- All text is ordinary HTML. The LCD is decoration, hidden from screen readers.
+- With reduced motion nothing moves: playing a scene shows how it ends.
 
-Partials pull all of that in with `@use '../abstracts' as *;`. Vendor prefixes
-are no longer generated: only `-webkit-user-select` and `-webkit-appearance` are
-written by hand, because those are still required by shipping Safari versions.
+Plain Sass, no framework:
+
+- `abstracts/_variables.scss` holds the design tokens and the backlight colour of
+  each scene. `_functions.scss` exposes the tokens as `palette()`, `size()`,
+  `font()` and `motion()`. A misspelt key fails the build.
+- `surface()` in `abstracts/_mixins.scss` sets a background and the ink on it.
+  Buttons and focus rings pick both up through `--ink` and `--paper`.
 
 ## Deployment
 

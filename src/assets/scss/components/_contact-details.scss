@@ -1,0 +1,21 @@
+@use '../abstracts' as *;
+
+// Every value is a finger-sized row, since most of them are links.
+.contact-details {
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  column-gap: 1.5rem;
+
+  dt,
+  dd,
+  a {
+    display: flex;
+    align-items: center;
+    min-height: 2.75rem;
+  }
+
+  dd {
+    font-weight: font(weight-medium);
+    overflow-wrap: anywhere;
+  }
+}
