@@ -1,31 +1,30 @@
-/*
-	Dimension by HTML5 UP
-	html5up.net | @ajlkn
-	Free for personal and commercial use under the CCA 3.0 license (html5up.net/license)
-*/
-
 // Base.
-@use 'base/tokens';
 @use 'base/reset';
+@use 'base/tokens';
 @use 'base/page';
 @use 'base/typography';
 
 // Components.
-@use 'components/form';
-@use 'components/box';
-@use 'components/icon';
-@use 'components/image';
-@use 'components/list';
-@use 'components/table';
 @use 'components/button';
-@use 'components/work';
+@use 'components/form';
+@use 'components/contact-details';
+
+// Demos.
+@use 'demos/pop-ups';
+@use 'demos/region-access';
+@use 'demos/move-items';
+@use 'demos/test-accounts';
+@use 'demos/load-race';
+@use 'demos/translation-memory';
+@use 'demos/inventory-label';
+@use 'demos/mobile-checkout';
+@use 'demos/translation-backlog';
+@use 'demos/pipeline-counter';
+@use 'demos/which-cat';
+@use 'demos/calculator';
 
 // Layout.
-@use 'layout/bg';
-@use 'layout/wrapper';
-@use 'layout/header';
-@use 'layout/main';
-@use 'layout/footer';
-
-// Last, so it can override the theme's own transitions.
-@use 'layout/motion';
+@use 'layout/hero';
+@use 'layout/job';
+@use 'layout/sections';
+@use 'layout/static-page';

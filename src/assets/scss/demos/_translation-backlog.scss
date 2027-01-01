@@ -1,0 +1,89 @@
+@use '../abstracts' as *;
+
+$sort: 900ms;
+$drain: 3000ms;
+
+.backlog {
+  &__queue {
+    --columns: 10;
+    --row: 2.75rem;
+    position: relative;
+    height: calc(4 * var(--row));
+    margin-bottom: 1.25rem;
+
+    @include breakpoint(small) {
+      --columns: 5;
+      --row: 2.25rem;
+      height: calc(8 * var(--row));
+    }
+
+    li {
+      --x: var(--wide-x);
+      --y: var(--wide-y);
+      position: absolute;
+      top: calc(var(--y) * var(--row));
+      left: calc(var(--x) * 100% / var(--columns));
+      display: grid;
+      place-items: center;
+      width: calc(100% / var(--columns) - 0.375rem);
+      height: calc(var(--row) - 0.375rem);
+      border: 2px solid palette(ink);
+      background: palette('lime');
+      font-size: 0.9375rem;
+      font-weight: font(weight-medium);
+      line-height: 1;
+      white-space: nowrap;
+      transition:
+        top motion(combine) motion(ease),
+        left motion(combine) motion(ease),
+        opacity motion(base);
+
+      @include breakpoint(small) {
+        --x: var(--narrow-x);
+        --y: var(--narrow-y);
+        font-size: 0.6875rem;
+      }
+    }
+
+    .is-frequent {
+      background: palette(ink);
+      color: palette('white');
+    }
+  }
+
+  // First they line up again, then they leave one after another.
+  &.is-split &__queue li {
+    opacity: 0.2;
+    transition-delay: 0s, 0s, calc(#{$sort} + var(--place) * #{$drain} / 40);
+  }
+
+  &__months {
+    display: grid;
+    grid-template-columns: repeat(24, minmax(0, 1fr));
+    gap: 0.25rem;
+    margin-bottom: 1.5rem;
+
+    @include breakpoint(small) {
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+    }
+
+    li {
+      padding-block: 0.25rem;
+      border: 2px solid palette(ink);
+      font-size: 0.875rem;
+      font-weight: font(weight-medium);
+      line-height: 1.25rem;
+      text-align: center;
+    }
+  }
+
+  &.is-split .is-needed {
+    background: palette('yellow');
+    transition: background-color motion(base);
+    transition-delay: calc(#{$sort} + var(--month) * #{$drain} / 6);
+  }
+
+  &.is-split &__months li:not(.is-needed) {
+    opacity: 0.4;
+  }
+}

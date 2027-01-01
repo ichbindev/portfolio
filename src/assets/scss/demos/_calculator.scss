@@ -1,0 +1,80 @@
+@use '../abstracts' as *;
+
+.calculator {
+  width: 100%;
+  max-width: 23rem;
+  padding: 1.5rem;
+  border-radius: 1.25rem 1.25rem 2.5rem 2.5rem;
+  background: palette(ink);
+  color: palette('white');
+  --ink: #{palette('white')};
+
+  &__screen {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    min-height: 11rem;
+    margin-bottom: 1.5rem;
+    padding: 0.75rem 1rem;
+    border-radius: 0.375rem;
+    // The grey-green of an old LCD, the one colour that is not from the poster.
+    background: #b9c7a5;
+    color: #1c2618;
+    font-family: font(family-screen);
+    font-size: min(2.125rem, 9vw);
+    line-height: 1.05;
+  }
+
+  &__entry {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    min-height: 1em;
+
+    i {
+      width: 0.45em;
+      height: 0.7em;
+      margin-left: 0.1em;
+      background: currentcolor;
+      animation: blink 1s steps(1) infinite;
+    }
+  }
+
+  &__keys {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.625rem;
+
+    button {
+      @include transition(fast, background-color, translate);
+      min-height: 3.25rem;
+      border-radius: 0.5rem;
+      background: #2c4061;
+      font-size: 1.25rem;
+      font-weight: font(weight-medium);
+
+      &:hover {
+        background: #3d5479;
+      }
+
+      &:active {
+        translate: 0 2px;
+      }
+    }
+
+    .is-action {
+      background: palette(sky);
+      color: palette(ink);
+
+      &:hover {
+        background: palette('white');
+      }
+    }
+  }
+}
+
+@keyframes blink {
+  50% {
+    opacity: 0;
+  }
+}

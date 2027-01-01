@@ -1,11 +1,15 @@
 import Layout from '../components/Layout';
+import StaticCard from '../components/StaticCard';
 
 const FcPage = () => (
   <Layout>
-    <div style={{ fontSize: '32px', textAlign: 'center' }}>
-      <div>CasAttack512</div>
-      <div>8078 5301 2925</div>
-    </div>
+    <StaticCard>
+      <h1>Friend Code</h1>
+      <div>
+        <p>CasAttack512</p>
+        <p className="friend-code">8078 5301 2925</p>
+      </div>
+    </StaticCard>
   </Layout>
 );
 

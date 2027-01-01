@@ -1,0 +1,44 @@
+@use '../abstracts' as *;
+
+.checkout {
+  &__people {
+    display: grid;
+    grid-template-columns: repeat(20, minmax(0, 1fr));
+    gap: 1rem clamp(0.5rem, 1.5vw, 1.5rem);
+    max-width: 60rem;
+    margin-bottom: 2rem;
+
+    @include breakpoint(small) {
+      gap: 0.75rem 0.375rem;
+    }
+
+    li {
+      display: grid;
+    }
+
+    svg {
+      grid-area: 1 / 1;
+      width: 100%;
+      fill: palette('yellow');
+    }
+
+    // Everyone is there twice: as a faint shape, and filled in on top.
+    svg:first-child {
+      fill: palette('white');
+      opacity: 0.3;
+    }
+
+    svg:last-child {
+      @include transition(base, clip-path);
+      transition-delay: calc(var(--turn) * 120ms);
+      clip-path: inset(var(--rest) 0 0);
+    }
+  }
+}
+
+// Forced colours leave the fill alone, but not the background under it.
+@media (forced-colors: active) {
+  .checkout__people svg {
+    fill: canvastext;
+  }
+}
