@@ -98,6 +98,14 @@
     }
   }
 
+  .work-card-highlights {
+    margin-bottom: 0.8rem;
+
+    li + li {
+      margin-top: 0.3rem;
+    }
+  }
+
   .work-card-tech {
     margin-bottom: 0;
     color: palette(fg-muted);

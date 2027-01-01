@@ -24,6 +24,8 @@ export interface WorkItem {
   link?: string;
   image: string;
   description: string;
+  /** Results worth calling out, shown as a short list under the description. */
+  highlights?: string[];
   tech: string[];
   /** Optional link to the source repository. */
   code?: string;

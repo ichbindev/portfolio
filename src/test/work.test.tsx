@@ -16,12 +16,15 @@ const button = (name: string) =>
   screen.getByRole('button', { name, hidden: true });
 
 describe('Work', () => {
-  it('shows every company description without needing a hover', () => {
+  it('shows every company description and highlight without needing a hover', () => {
     renderWork();
 
-    for (const { name, description, tech } of companies) {
+    for (const { name, description, highlights = [], tech } of companies) {
       expect(screen.getByText(name)).toBeInTheDocument();
       expect(screen.getByText(description)).toBeInTheDocument();
+      for (const highlight of highlights) {
+        expect(screen.getByText(highlight)).toBeInTheDocument();
+      }
       expect(screen.getAllByText(tech.join(' · '))).not.toHaveLength(0);
     }
   });
