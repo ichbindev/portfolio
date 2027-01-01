@@ -3,7 +3,12 @@ updates:
   - package-ecosystem: npm
     directory: /
     schedule:
-      interval: weekly
+      interval: monthly
+    # Minor and patch PRs merge themselves (see dependabot-auto-merge.yml), so
+    # leave a week for a bad or compromised release to be caught and pulled.
+    # Security updates skip this wait.
+    cooldown:
+      default-days: 7
     open-pull-requests-limit: 10
     groups:
       # Every group below is restricted to minor and patch updates. Majors are
@@ -57,3 +62,5 @@ updates:
     directory: /
     schedule:
       interval: monthly
+    cooldown:
+      default-days: 7

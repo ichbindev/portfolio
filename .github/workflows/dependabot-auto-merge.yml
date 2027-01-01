@@ -1,0 +1,39 @@
+name: Dependabot auto-merge
+
+# Queues Dependabot's minor and patch PRs to merge once CI passes. Majors are
+# left for a person to review.
+#
+# This only waits for CI because the "Require CI on main" ruleset makes
+# `verify (22)` and `verify (24)` required checks. Without required checks there
+# is nothing to wait for and a PR could merge untested. If the Node matrix in
+# ci.yml changes, update the ruleset to match.
+
+on: pull_request
+
+permissions: {}
+
+jobs:
+  auto-merge:
+    # The PR's author, not github.actor, which is whoever triggered this run.
+    if: >-
+      github.event.pull_request.user.login == 'dependabot[bot]' &&
+      github.repository == 'ichbindev/portfolio'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      pull-requests: write
+
+    steps:
+      # Never check out or run the PR's code here: this job can write to main.
+      - id: metadata
+        uses: dependabot/fetch-metadata@25dd0e34f4fe68f24cc83900b1fe3fe149efef98 # v3.1.0
+
+      # For a grouped PR, update-type is the largest change in the group.
+      - if: >-
+          steps.metadata.outputs.update-type == 'version-update:semver-minor' ||
+          steps.metadata.outputs.update-type == 'version-update:semver-patch'
+        run: gh pr merge "$PR_URL" --auto --squash --match-head-commit "$HEAD_SHA"
+        env:
+          PR_URL: ${{ github.event.pull_request.html_url }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+          GH_TOKEN: ${{ github.token }}
