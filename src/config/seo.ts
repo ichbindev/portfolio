@@ -31,7 +31,7 @@ const escapeAttr = (value: string) =>
  * there when hydrating, whereas a client render hoists them into <head> — so
  * rendering metadata through React and then relocating it into <head> for
  * crawlers produces a guaranteed hydration mismatch. Every route here is
- * entered by direct URL (the site has no internal links), so the build is the
+ * entered by direct URL (links between pages are full page loads), so the build is the
  * right place to own this.
  */
 export function renderMetaTags(pathname: string): string {

@@ -1,22 +1,4 @@
-import type { ReactNode } from 'react';
-
-/** The article panels rendered inside <Main />. */
-export type ArticleName = 'intro' | 'work' | 'about' | 'contact' | '';
-
-/**
- * Shared shape for every article panel. These used to arrive via a `{...props}`
- * spread of Main's entire prop bag; they are now passed explicitly.
- */
-export interface ArticleProps {
-  /** Which article is currently selected. */
-  article: ArticleName;
-  /** Drives the CSS `timeout` class that runs the panel's fade animation. */
-  articleTimeout: boolean;
-  /** The shared close button element. */
-  close: ReactNode;
-}
-
-/** An entry in either the "Companies" or "Projects" grid. */
+/** Something Chris made or worked on outside his main jobs. */
 export interface WorkItem {
   id: number;
   name: string;
@@ -27,4 +9,42 @@ export interface WorkItem {
   tech: string[];
   /** Optional link to the source repository. */
   code?: string;
+}
+
+export type DemoId =
+  | 'access'
+  | 'items'
+  | 'returns'
+  | 'label'
+  | 'accounts'
+  | 'checkout'
+  | 'race'
+  | 'translations'
+  | 'backlog'
+  | 'pipelines';
+
+/** The text that goes with a result the visitor can try. */
+export interface Demo {
+  id: DemoId;
+  /** A few words for its tab. */
+  tab: string;
+  /** The result the demo is about. */
+  headline: string;
+  /** What the demo shows and what is real about it. */
+  demoNote: string;
+}
+
+/** A job, told through results the visitor can try. */
+export interface Job {
+  id: string;
+  name: string;
+  /** The heading of its poster. */
+  when: string;
+  link: string;
+  /** The first one is what the poster opens with. */
+  demos: [Demo, ...Demo[]];
+  description: string;
+  /** Results that have no demo. */
+  results: string[];
+  tech: string[];
 }

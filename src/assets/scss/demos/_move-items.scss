@@ -1,0 +1,15 @@
+@use '../abstracts' as *;
+
+.move-items {
+  canvas {
+    display: block;
+    width: 100%;
+    // The script sets the exact height; this holds about that much room.
+    aspect-ratio: 3.7;
+    margin-bottom: 1.5rem;
+
+    @media (max-width: 55.5em) {
+      aspect-ratio: 0.57;
+    }
+  }
+}

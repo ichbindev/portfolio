@@ -1,6 +1,6 @@
 # Portfolio
 
-Welcome to my portfolio. It's a simple business-card site built with Vite, React and
+Welcome to my portfolio. It's one page of small demos, built with Vite, React and
 TypeScript. You can visit it live on the web at [mlin.ac](https://www.mlin.ac).
 
 ## Requirements
@@ -43,21 +43,35 @@ markup and expects them there when hydrating, while a client render hoists them 
 `<head>` — so rendering metadata through React and relocating it for crawlers causes a
 hydration mismatch. Every route here is entered by direct URL, so the build owns it.
 
-## Stylesheets
+## Design
 
-The theme is HTML5 UP's "Dimension". Its original `libs/skel` framework has been
-removed in favour of plain Sass modules under `abstracts/`:
+One long page, told backwards from the current job to a graphing calculator. It
+opens as that calculator's screen, which dissolves into a poster. Each job is a
+flat poster too, with a tab for every result that can be tried. The palette
+follows Otl Aicher's posters for the 1972 Olympics in Munich, and the palace is a
+photo of Nymphenburg reduced to those colours.
 
-- `abstracts/_variables.scss` holds the design tokens and breakpoints.
-- `abstracts/_functions.scss` exposes `palette()`, `size()`, `duration()` and
-  `font()`. These are deliberately not prefixed with `_`, which would make them
-  private to their module and invisible to `@use`.
-- `abstracts/_mixins.scss` has `breakpoint()` and `padding()`.
-- `base/_reset.scss` is the reset skel used to generate, emitted verbatim.
+Two cats live on it. Jackson sleeps. Johnny walks on the name and on the line each
+job stands on, follows the mouse, and jumps onto whatever gets pressed.
 
-Partials pull all of that in with `@use '../abstracts' as *;`. Vendor prefixes
-are no longer generated: only `-webkit-user-select` and `-webkit-appearance` are
-written by hand, because those are still required by shipping Safari versions.
+- `content/jobs.ts` holds the text and figures for each job. The figures are real;
+  where a demo makes something up, its `demoNote` says so.
+- `components/demos/` has one component per demo. Each one has to make sense before
+  it is touched, work by keyboard and respect reduced motion.
+- `lcd/` draws everything made of big pixels: `hero.ts` the calculator on top of the
+  poster, `walk.ts` Johnny on a job's line (he can stand on any `data-perch`), and
+  `screen.ts` and `panel.ts` the calculator's screen. It is all decoration, hidden
+  from screen readers, and it stands still with reduced motion.
+- `calculator/` is the calculator itself, with a game on PRGM.
+- `data-surface` marks the sections that the menu takes its colours from.
+
+Plain Sass, no framework:
+
+- `abstracts/_variables.scss` holds the design tokens and `_functions.scss` exposes
+  them as `palette()`, `size()`, `font()` and `motion()`. A misspelt key fails the
+  build.
+- `poster()` in `abstracts/_mixins.scss` sets a background and the ink on it.
+  Buttons and focus rings pick both up through `--ink` and `--paper`.
 
 ## Deployment
 

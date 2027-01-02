@@ -1,0 +1,126 @@
+@use '../abstracts' as *;
+
+// A poster in layers: sky, then the name, then the palace in front of it.
+.hero {
+  @include poster(azure);
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  flex-direction: column;
+  min-height: max(100vh, 48rem);
+  min-height: max(100svh, 48rem);
+  overflow: clip;
+
+  // Room for the cats, who walk on top of the name.
+  --headroom: #{clamp(1rem, 3.5vw, 4rem)};
+  padding-top: calc(#{size(nav-height)} + var(--headroom));
+
+  h1 {
+    z-index: -2;
+    padding-inline: calc(#{size(gutter)} - 0.05em);
+    color: palette('white');
+    // Fills the space between the gutters: the factor is measured to fit.
+    font-size: calc((100vw - 2 * #{size(gutter)}) * 0.178);
+    font-stretch: 100%;
+    font-weight: 800;
+    letter-spacing: -0.05em;
+    line-height: 0.85;
+    white-space: nowrap;
+  }
+
+  &__palace {
+    position: absolute;
+    inset: auto 0 0;
+    z-index: -1;
+    width: 100%;
+    // Tucks the roofs just over the foot of the name.
+    height: calc(100% - 3.5rem - var(--headroom) - 8vw);
+    max-width: none;
+    object-fit: cover;
+    object-position: 50% 0;
+  }
+
+  // Only the cats stay once the poster is there.
+  &__lcd {
+    position: absolute;
+    top: 0;
+    left: 0;
+    z-index: 1;
+    pointer-events: none;
+    image-rendering: pixelated;
+
+    // Covers the poster until the script can draw the calculator, so that it
+    // does not flash by first. Gives up if the script never comes.
+    @media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
+      &:not(.is-ready) {
+        width: 100%;
+        height: 100%;
+        background: palette(lcd);
+        animation: give-up 1ms 3s forwards;
+      }
+    }
+  }
+
+  &__intro {
+    z-index: 2;
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    width: min(38rem, 50vw);
+    padding: 2rem 2.5rem 2.25rem size(gutter);
+    background: palette('white');
+
+    p:first-child {
+      margin-bottom: 0.75rem;
+      font-size: clamp(1.375rem, 2vw, 1.75rem);
+      font-weight: font(weight-medium);
+      letter-spacing: -0.015em;
+      line-height: 1.25;
+    }
+  }
+
+  // There is nothing to see without motion.
+  @media (prefers-reduced-motion: reduce) {
+    &__hint {
+      display: none;
+    }
+  }
+
+  // Not enough width to lay everything over the palace, so it stacks: name,
+  // palace, who this is, then the demo on open water.
+  @include breakpoint(medium) {
+    min-height: 0;
+
+    &__palace {
+      position: static;
+      height: auto;
+      margin-top: -5vw;
+    }
+
+    &__intro {
+      position: static;
+      width: 100%;
+      padding: 1.5rem size(gutter) 1.75rem;
+    }
+  }
+
+  @include breakpoint(small) {
+    h1 {
+      font-size: 29vw;
+      line-height: 0.8;
+      white-space: normal;
+    }
+
+    // Cropped to the roofline and facade, to keep the text on the first screen.
+    &__palace {
+      height: 58vw;
+      margin-top: -4vw;
+    }
+  }
+}
+
+@keyframes give-up {
+  to {
+    visibility: hidden;
+  }
+}
