@@ -26,7 +26,7 @@ const RegionAccess = () => {
       <div className="access__ways">
         {ways.map(({ name, count, isOpen }) => (
           <div key={name}>
-            <h3>{name}</h3>
+            <h4>{name}</h4>
             <p className="access__count">
               <strong>{count}</strong> of {TOTAL} business units open
             </p>

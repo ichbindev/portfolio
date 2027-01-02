@@ -1,6 +1,8 @@
 @use '../abstracts' as *;
 
 html {
+  // Sections that are linked to end up below the menu.
+  scroll-padding-top: size(nav-height);
   background: palette(sky);
   scroll-behavior: smooth;
 }
@@ -46,13 +48,12 @@ img {
   .popup,
   .popups__form,
   .popups__button,
-  .popups__caption,
   .test-accounts li,
   .memory__listings > li,
   .race__track span,
   .calculator,
-  .calculator__screen,
-  .calculator button {
+  .calculator__bezel,
+  .key {
     border: 1px solid;
   }
 }

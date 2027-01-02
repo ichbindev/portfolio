@@ -1,7 +1,12 @@
 import headshot from '../images/headshot.webp';
 
 const About = () => (
-  <section id="about" className="about" aria-labelledby="about-title">
+  <section
+    id="about"
+    className="about"
+    aria-labelledby="about-title"
+    data-surface
+  >
     <img
       src={headshot}
       alt="Chris, a white man with brown hair and a beard, smiling"

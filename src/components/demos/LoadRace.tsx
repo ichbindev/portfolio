@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
+import PixelCat from '../PixelCat';
 
 /** Seconds. The two totals are real; how they split into calls is not. */
 const LONGEST = 6.4;
@@ -12,6 +13,7 @@ const CALLS = [
 const LANES = [
   {
     name: 'One after another',
+    fur: 'tuxedo' as const,
     total: 6.4,
     bars: [PAGE, ...CALLS].map((bar, index, all) => ({
       ...bar,
@@ -20,6 +22,7 @@ const LANES = [
   },
   {
     name: 'Page, then the rest together',
+    fur: 'tabby' as const,
     total: 4.8,
     bars: [
       { ...PAGE, start: 0 },
@@ -62,34 +65,49 @@ const LoadRace = () => {
 
   return (
     <div className="race">
-      {LANES.map(({ name, total, bars }) => {
+      {LANES.map(({ name, fur, total, bars }) => {
         const done = elapsed >= total;
+        // Both run the same distance, and each takes as long as its page.
+        const way = reduced && !done ? 0 : clamp(elapsed / total);
         return (
           <div
             key={name}
             className={done ? 'race__lane is-done' : 'race__lane'}
           >
             <div className="race__label">
-              <h3>{name}</h3>
+              <h4>{name}</h4>
               <span className="race__time">
                 {Math.min(elapsed, total).toFixed(1)}
                 <small>s</small>
               </span>
             </div>
-            <div className="race__track" aria-hidden="true">
-              {bars.map((bar, row) => (
-                <span
-                  key={bar.name}
-                  style={{
-                    gridRow: row + 1,
-                    left: `${(bar.start / LONGEST) * 100}%`,
-                    width: `${(bar.length / LONGEST) * 100}%`,
-                    clipPath: `inset(0 ${(1 - shown(bar)) * 100}% 0 0)`,
-                  }}
+            <div aria-hidden="true">
+              <div className="race__course">
+                <div
+                  style={{ left: `${way * 100}%`, translate: `-${way * 100}%` }}
                 >
-                  {bar.name}
-                </span>
-              ))}
+                  <PixelCat
+                    fur={fur}
+                    pose={done ? 'sit' : way ? 'walk' : 'stand'}
+                    frame={done ? 0 : elapsed * 14}
+                  />
+                </div>
+              </div>
+              <div className="race__track">
+                {bars.map((bar, row) => (
+                  <span
+                    key={bar.name}
+                    style={{
+                      gridRow: row + 1,
+                      left: `${(bar.start / LONGEST) * 100}%`,
+                      width: `${(bar.length / LONGEST) * 100}%`,
+                      clipPath: `inset(0 ${(1 - shown(bar)) * 100}% 0 0)`,
+                    }}
+                  >
+                    {bar.name}
+                  </span>
+                ))}
+              </div>
             </div>
           </div>
         );

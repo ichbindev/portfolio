@@ -1,5 +1,6 @@
 import { useLayoutEffect, useRef, useState, type MouseEvent } from 'react';
-import sprites, { type Fur, type Pose } from './catSprites';
+import { catSprite, type Fur, type Pose } from '../../lcd/cat';
+import { plot } from '../PixelCat';
 
 const CATS: Record<Fur, string> = { tabby: 'Cas', tuxedo: 'Jackson' };
 
@@ -38,18 +39,8 @@ export const PICTURES: Picture[] = [
   },
 ];
 
-/** Turns the rows of a sprite into one path, a unit per pixel. */
-const plot = (sprite: readonly string[], ink: string) =>
-  sprite
-    .flatMap((row, y) =>
-      [...row].map((pixel, x) =>
-        ink.includes(pixel) ? `M${x} ${y}h1v1h-1z` : ''
-      )
-    )
-    .join('');
-
 const CatPicture = ({ fur, pose, alt, isPainting }: Picture) => {
-  const sprite = sprites[fur][pose];
+  const sprite = catSprite(fur, pose);
   const width = Math.max(...sprite.map((row) => row.length));
   const x = (width - 32) / 2;
   const y = sprite.length - 22;

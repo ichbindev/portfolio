@@ -45,15 +45,25 @@ hydration mismatch. Every route here is entered by direct URL, so the build owns
 
 ## Design
 
-One long page, told backwards from the current job to a graphing calculator. Each
-job is a flat poster about real results, with small demos of them to try. The
-palette follows Otl Aicher's posters for the 1972 Olympics in Munich, and the
-palace is a photo of Nymphenburg reduced to those colours.
+One long page, told backwards from the current job to a graphing calculator. It
+opens as that calculator's screen, which dissolves into a poster. Each job is a
+flat poster too, with a tab for every result that can be tried. The palette
+follows Otl Aicher's posters for the 1972 Olympics in Munich, and the palace is a
+photo of Nymphenburg reduced to those colours.
+
+Two cats live on it. Jackson sleeps. Johnny walks on the name and on the line each
+job stands on, follows the mouse, and jumps onto whatever gets pressed.
 
 - `content/jobs.ts` holds the text and figures for each job. The figures are real;
   where a demo makes something up, its `demoNote` says so.
 - `components/demos/` has one component per demo. Each one has to make sense before
   it is touched, work by keyboard and respect reduced motion.
+- `lcd/` draws everything made of big pixels: `hero.ts` the calculator on top of the
+  poster, `walk.ts` Johnny on a job's line (he can stand on any `data-perch`), and
+  `screen.ts` and `panel.ts` the calculator's screen. It is all decoration, hidden
+  from screen readers, and it stands still with reduced motion.
+- `calculator/` is the calculator itself, with a game on PRGM.
+- `data-surface` marks the sections that the menu takes its colours from.
 
 Plain Sass, no framework:
 

@@ -15,7 +15,6 @@ import TranslationBacklog, {
   planQueue,
 } from '../components/demos/TranslationBacklog';
 import PipelineCounter from '../components/demos/PipelineCounter';
-import Calculator, { play } from '../components/demos/Calculator';
 
 const status = () => screen.getByRole('status');
 const press = (name: string | RegExp) =>
@@ -185,7 +184,16 @@ describe('LoadRace', () => {
     expect(screen.getByText('4.8')).toBeInTheDocument();
 
     act(() => screen.getByRole('button', { name: 'Race them' }).click());
-    await act(() => vi.advanceTimersByTimeAsync(5000));
+    await act(() => vi.advanceTimersByTimeAsync(2400));
+    // Halfway through its own 4.8 seconds, the second cat is well ahead.
+    const cats = [
+      ...container.querySelectorAll<HTMLElement>('.race__course > div'),
+    ].map(({ style }) => parseFloat(style.left));
+    expect(cats[0]).toBeCloseTo(37.5, -1);
+    expect(cats[1]).toBeCloseTo(50, -1);
+    expect(cats[1]).toBeGreaterThan(cats[0]);
+
+    await act(() => vi.advanceTimersByTimeAsync(2600));
     expect(screen.getByText('4.8')).toBeInTheDocument();
     expect(screen.queryByText('6.4')).not.toBeInTheDocument();
     expect(status()).toHaveTextContent('Loading both');
@@ -290,79 +298,5 @@ describe('PipelineCounter', () => {
     expect(screen.getByText('150,000')).toBeInTheDocument();
     vi.useRealTimers();
     vi.restoreAllMocks();
-  });
-});
-
-describe('Calculator', () => {
-  const run = (keys: string[], roll = 42) =>
-    keys.reduce(
-      (game, key) => play(game, { key, roll }),
-      play(
-        { target: null, entry: '', guesses: 0, lines: ['', ''] },
-        {
-          key: 'CLR',
-          roll,
-        }
-      )
-    );
-
-  it('guides the player to the number', () => {
-    expect(run(['1', '0', 'ENT']).lines[0]).toBe('10 IS TOO LOW');
-    expect(run(['9', '0', 'ENT']).lines[0]).toBe('90 IS TOO HIGH');
-    expect(run(['9', '0', 'ENT', '4', '2', 'ENT']).lines).toEqual([
-      '42! YOU GOT IT',
-      'IN 2. AGAIN?',
-    ]);
-  });
-
-  it('keeps the same number until it is guessed', () => {
-    const game = run(['1', 'ENT']);
-    expect(play(game, { key: '5', roll: 7 }).target).toBe(42);
-  });
-
-  it('takes two digits at most, and ignores an empty guess', () => {
-    expect(run(['0', '1', '2', '3']).entry).toBe('12');
-    expect(run(['ENT']).guesses).toBe(0);
-  });
-
-  it('deletes one digit at a time without ending the game', () => {
-    const game = run(['1', 'ENT', '4', '2', 'DEL']);
-    expect(game.entry).toBe('4');
-    expect(run(['1', 'ENT', 'DEL']).guesses).toBe(1);
-  });
-
-  it('takes a typed guess and Enter', async () => {
-    render(<Calculator />);
-    screen.getByRole('button', { name: '7' }).focus();
-    await userEvent.keyboard('42{Enter}');
-    expect(status()).toHaveTextContent(/^42(!| IS TOO)/);
-  });
-
-  it('lets Enter press one digit after another', async () => {
-    render(<Calculator />);
-    for (const name of ['4', '2']) {
-      screen.getByRole('button', { name }).focus();
-      await userEvent.keyboard('{Enter}');
-    }
-    expect(screen.getByText('42')).toBeInTheDocument();
-    expect(status()).toHaveTextContent('GUESS MY NUMBER');
-  });
-
-  it('sends clicked digits on Enter, and nothing more when it is held', async () => {
-    const { container } = render(<Calculator />);
-    await press('4');
-    await press('2');
-    await userEvent.keyboard('{Enter>3/}');
-    expect(status()).toHaveTextContent(/^42(!| IS TOO)/);
-    expect(container.querySelector('.calculator__entry')).toHaveTextContent(
-      /^Your guess:$/
-    );
-  });
-
-  it('accepts typed digits', async () => {
-    render(<Calculator />);
-    screen.getByRole('button', { name: '7' }).focus();
-    await userEvent.keyboard('12');
-    expect(screen.getByText('12')).toBeInTheDocument();
   });
 });

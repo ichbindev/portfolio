@@ -11,9 +11,6 @@ importers:
       '@fontsource-variable/archivo':
         specifier: ^6.0.0
         version: 6.0.1
-      '@fontsource/jersey-10':
-        specifier: ^6.0.0
-        version: 6.0.0
       react:
         specifier: ^19.3.1
         version: 19.3.1
@@ -383,9 +380,6 @@ packages:
 
   '@fontsource-variable/archivo@6.0.1':
     resolution: {integrity: sha512-e28Wt+ngitAEXLJ71rhouPdTuZx9NPD7rN8jOwEk4Y5ptb7dkXnnK6jsU3tGoN8HcGiFSBiSwPtW4UL7CQHyXw==}
-
-  '@fontsource/jersey-10@6.0.0':
-    resolution: {integrity: sha512-sIXYDsjuZK6TGO6BvnAWdwU9l7CoE0okADkQ0mgxzFgHRXO8IACy0HJ3bcDGmRER0E0G+iLSTjoW1YbHJVQbBQ==}
 
   '@humanfs/core@0.19.2':
     resolution: {integrity: sha512-UhXNm+CFMWcbChXywFwkmhqjs3PRCmcSa/hfBgLIb7oQ5HNb1wS0icWsGtSAUNgefHeI+eBrA8I1fxmbHsGdvA==}
@@ -2306,8 +2300,6 @@ snapshots:
   '@exodus/bytes@1.16.0': {}
 
   '@fontsource-variable/archivo@6.0.1': {}
-
-  '@fontsource/jersey-10@6.0.0': {}
 
   '@humanfs/core@0.19.2':
     dependencies:

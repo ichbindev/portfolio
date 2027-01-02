@@ -6,10 +6,14 @@ $window-width: 15.5rem;
 $window-height: 8.5rem;
 
 .popups {
-  @include poster('white');
-  width: 26rem;
-  max-width: 100%;
-  background: none;
+  display: grid;
+  grid-template-columns: minmax(0, 26rem) minmax(0, 24rem);
+  align-items: center;
+  gap: 2rem 5rem;
+
+  @include breakpoint(medium) {
+    grid-template-columns: minmax(0, 26rem);
+  }
 
   &__stage {
     position: relative;
@@ -27,6 +31,7 @@ $window-height: 8.5rem;
     height: 21rem;
     padding: 1.125rem 1.25rem;
     background: palette('white');
+    color: palette(ink);
     box-shadow: 0 1rem 2.5rem rgb(10 30 62 / 0.35);
     font-size: 1.25rem;
     font-weight: font(weight-bold);
@@ -44,18 +49,22 @@ $window-height: 8.5rem;
   }
 
   &__caption {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 1rem;
-    min-height: 6.5rem;
-    padding: 1rem 1.25rem;
-    background: palette('white');
-    font-size: 1rem;
-    line-height: 1.35;
+    display: grid;
+    justify-items: start;
+    gap: 1.25rem;
 
-    .button {
-      flex: none;
+    p {
+      // As tall with the answer as with the question.
+      min-height: 4.5em;
+      font-size: 1.25rem;
+      font-weight: font(weight-medium);
+      line-height: 1.4;
+    }
+
+    @include breakpoint(medium) {
+      p {
+        min-height: 4.2em;
+      }
     }
   }
 
@@ -88,7 +97,7 @@ $window-height: 8.5rem;
   $windows: (
     1: (
       0rem,
-      'orange',
+      'sky',
       ink,
     ),
     2: (

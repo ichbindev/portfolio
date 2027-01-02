@@ -4,12 +4,15 @@
 $breakpoints: (
   small: '(max-width: 45em)',
   medium: '(max-width: 64em)',
+  // A phone on its side.
+  short: '(max-height: 30em) and (orientation: landscape)',
 );
 
 $size: (
   gutter: clamp(1.25rem, 5vw, 5rem),
   section: clamp(4rem, 9vw, 8rem),
   control-height: 3rem,
+  nav-height: 3rem,
   text: 38rem,
 );
 
@@ -18,10 +21,6 @@ $font: (
     'Archivo Variable',
     system-ui,
     sans-serif,
-  ),
-  family-screen: (
-    'Jersey 10',
-    monospace,
   ),
   weight: 430,
   weight-medium: 600,
@@ -50,4 +49,10 @@ $palette: (
   'lime': #8cc63f,
   'yellow': #ffd400,
   error: #a3201a,
+  // The calculator: its screen, the ink on that, and the paper it lies on.
+  lcd: #c0d199,
+  lcd-ink: #14231c,
+  paper: #fbfbf6,
+  grid: #d3e3f3,
+  key: #f4f1e6,
 );

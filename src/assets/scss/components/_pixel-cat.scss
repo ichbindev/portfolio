@@ -1,0 +1,21 @@
+@use '../abstracts' as *;
+
+.pixel-cat {
+  width: 100%;
+  overflow: visible;
+
+  &__dark {
+    fill: palette(ink);
+  }
+
+  &__light {
+    fill: palette('white');
+  }
+
+  // Keeps a dark cat readable on a dark poster.
+  &__edge {
+    fill: palette('white');
+    stroke: palette('white');
+    stroke-width: 2;
+  }
+}

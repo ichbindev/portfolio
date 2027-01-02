@@ -8,6 +8,8 @@
 @use 'components/button';
 @use 'components/form';
 @use 'components/contact-details';
+@use 'components/pixel-cat';
+@use 'components/calculator';
 
 // Demos.
 @use 'demos/pop-ups';
@@ -21,9 +23,9 @@
 @use 'demos/translation-backlog';
 @use 'demos/pipeline-counter';
 @use 'demos/which-cat';
-@use 'demos/calculator';
 
 // Layout.
+@use 'layout/site-nav';
 @use 'layout/hero';
 @use 'layout/job';
 @use 'layout/sections';

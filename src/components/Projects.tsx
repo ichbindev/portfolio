@@ -2,7 +2,12 @@ import projects from '../content/projects';
 import WhichCat from './demos/WhichCat';
 
 const Projects = () => (
-  <section id="projects" className="projects" aria-labelledby="projects-title">
+  <section
+    id="projects"
+    className="projects"
+    aria-labelledby="projects-title"
+    data-surface
+  >
     <h2 id="projects-title">Side projects</h2>
     <ul>
       {projects.map(({ id, name, link, image, description, tech, code }) => (

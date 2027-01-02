@@ -8,7 +8,14 @@
 }
 
 .beginnings {
-  @include poster('silver');
+  @include poster(paper);
+  // Squared, the kind that comes with math homework.
+  background-image:
+    linear-gradient(palette(grid) 1px, transparent 1px),
+    linear-gradient(90deg, palette(grid) 1px, transparent 1px);
+  background-size: 1.5rem 1.5rem;
+  // Leaves the calculator enough height to fit the window.
+  padding-block: 3rem;
   display: grid;
   grid-template-columns: 1fr auto;
   align-items: center;
@@ -24,12 +31,20 @@
     margin-top: 1.5rem;
   }
 
-  .calculator {
-    width: 23rem;
-    max-width: 100%;
+  // Jackson sleeps on anything warm.
+  &__device {
+    position: relative;
+    margin-top: 2.5rem;
 
-    p {
-      margin: 0;
+    @include breakpoint(medium) {
+      justify-self: center;
+    }
+
+    .pixel-cat {
+      position: absolute;
+      right: 12%;
+      bottom: 100%;
+      width: 6rem;
     }
   }
 }

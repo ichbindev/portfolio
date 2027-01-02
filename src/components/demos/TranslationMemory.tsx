@@ -45,7 +45,7 @@ const TranslationMemory = () => {
       <div className="memory__ways">
         {ways.map(({ name, note, isSent, characters }) => (
           <div key={name}>
-            <h3>{name}</h3>
+            <h4>{name}</h4>
             <p className="memory__count">
               <strong>{characters}</strong> characters translated
             </p>
